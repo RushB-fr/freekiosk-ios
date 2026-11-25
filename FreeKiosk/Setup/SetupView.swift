@@ -1,34 +1,48 @@
 import SwiftUI
 
 /// First-launch screen: asks for the page to display.
+/// Layout follows the Android PIN screen (`PinInput.tsx`): centred title, subtitle, input, button.
 struct SetupView: View {
     @EnvironmentObject private var settings: KioskSettings
     @State private var urlText = ""
     @State private var showsError = false
 
     var body: some View {
-        VStack(spacing: 16) {
-            Text("FreeKiosk")
-                .font(.largeTitle.bold())
-            Text("Enter the address of the page to display.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            TextField("https://example.com", text: $urlText)
-                .textFieldStyle(.roundedBorder)
-                .keyboardType(.URL)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.go)
-                .onSubmit(start)
-            if showsError {
+        ZStack {
+            Colors.background.ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                Text("FreeKiosk")
+                    .textStyle(Typography.title)
+                    .padding(.bottom, Spacing.sm)
+                Text("Enter the address of the page to display.")
+                    .textStyle(Typography.bodyLarge)
+                    .multilineTextAlignment(.center)
+                    .padding(.bottom, Spacing.xxxl)
+
+                TextField("https://example.com", text: $urlText)
+                    .textFieldStyle(InputFieldStyle(hasError: showsError))
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.go)
+                    .onSubmit(start)
+                    .onChange(of: urlText) { _ in showsError = false }
+
                 Text("Enter a valid http or https address.")
-                    .foregroundStyle(.red)
+                    .textStyle(TextStyle(size: FontSizes.md, weight: .semibold, color: Colors.error))
+                    .padding(.top, Spacing.sm)
+                    .opacity(showsError ? 1 : 0)
+                    .accessibilityHidden(!showsError)
+
+                Button("Start", action: start)
+                    .buttonStyle(.primary)
+                    .disabled(urlText.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .padding(.top, Spacing.lg)
             }
-            Button("Start", action: start)
-                .buttonStyle(.borderedProminent)
+            .padding(Spacing.screenVertical)
+            .frame(maxWidth: 480)
         }
-        .padding(24)
-        .frame(maxWidth: 480)
     }
 
     private func start() {

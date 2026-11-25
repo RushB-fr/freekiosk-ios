@@ -1,0 +1,45 @@
+import SwiftUI
+
+/// Filled brand button, as on the Android PIN and settings screens.
+struct PrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(Typography.button.font)
+            .foregroundStyle(Typography.button.color)
+            .padding(.vertical, Spacing.buttonPadding)
+            .padding(.horizontal, 50)
+            .frame(minWidth: 200)
+            .background(
+                RoundedRectangle(cornerRadius: Spacing.buttonRadius)
+                    .fill(isEnabled ? Colors.primary : Colors.textDisabled)
+            )
+            .opacity(configuration.isPressed ? 0.8 : 1)
+    }
+}
+
+extension ButtonStyle where Self == PrimaryButtonStyle {
+    static var primary: PrimaryButtonStyle { PrimaryButtonStyle() }
+}
+
+/// Text field with the brand border, as on the Android PIN screen. Red border on error.
+struct InputFieldStyle: TextFieldStyle {
+    var hasError = false
+
+    func _body(configuration: TextField<Self._Label>) -> some View {
+        configuration
+            .font(.system(size: FontSizes.lg))
+            .foregroundStyle(Colors.textPrimary)
+            .padding(.horizontal, Spacing.inputPadding)
+            .frame(height: Spacing.inputHeight)
+            .background(
+                RoundedRectangle(cornerRadius: Spacing.inputRadius)
+                    .fill(Colors.surface)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Spacing.inputRadius)
+                    .stroke(hasError ? Colors.error : Colors.primary, lineWidth: 2)
+            )
+    }
+}

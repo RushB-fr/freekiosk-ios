@@ -31,6 +31,7 @@ compiler. Every change goes through a PR and must pass CI before review.
 | `FreeKiosk/App/` | App entry point, root view, settings storage |
 | `FreeKiosk/Kiosk/` | The kiosk web view |
 | `FreeKiosk/Setup/` | First-launch setup |
+| `FreeKiosk/Theme/` | Design tokens (colours, type, spacing) and shared components |
 | `FreeKioskTests/` | Unit tests (XCTest) |
 
 ## Rules
@@ -41,6 +42,10 @@ compiler. Every change goes through a PR and must pass CI before review.
 - **Config keys mirror the Android `exportConfig` names** (`general.url`, `display.zoom`...), so
   config sync maps them without translation. Keys the iOS app does not support are round-tripped
   verbatim, never dropped.
+- **Same design as the Android app.** `FreeKiosk/Theme/` mirrors `freekiosk/src/theme/`
+  (`colors.ts`, `typography.ts`, `spacing.ts`) with the same names and values. Build screens from
+  these tokens, never with hard-coded colours or sizes, and copy the Android layout of the
+  equivalent screen.
 - **Be honest about iOS limits.** A command iOS cannot execute (reboot, volume, APK install)
   returns `status: "error"`, never a fake success. Capabilities sent to the cloud list only what
   works.
