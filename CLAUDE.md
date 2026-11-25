@@ -16,7 +16,7 @@ in GitHub issues, one milestone per phase.
 ```bash
 make setup      # once per Mac: installs XcodeGen
 make open       # regenerate the project from project.yml and open Xcode
-make test       # unit tests on a simulator, like CI
+make test       # unit and UI tests on a simulator, like CI
 ```
 
 Full Mac setup (signing, running on a device): [`docs/development.md`](docs/development.md).
@@ -29,10 +29,13 @@ compiler. Every change goes through a PR and must pass CI before review.
 | Path | Content |
 |---|---|
 | `FreeKiosk/App/` | App entry point, root view, settings storage |
-| `FreeKiosk/Kiosk/` | The kiosk web view |
+| `FreeKiosk/Kiosk/` | The kiosk web view, its loading and error screens, injected scripts |
+| `FreeKiosk/Security/` | Admin PIN (PBKDF2, Keychain), secret tap gesture, PIN screen |
+| `FreeKiosk/Settings/` | Settings screen (tabs and cards, as on Android) |
 | `FreeKiosk/Setup/` | First-launch setup |
 | `FreeKiosk/Theme/` | Design tokens (colours, type, spacing) and shared components |
 | `FreeKioskTests/` | Unit tests (XCTest) |
+| `FreeKioskUITests/` | End-to-end UI tests (XCUITest): setup, PIN, secret gesture, settings |
 
 ## Rules
 

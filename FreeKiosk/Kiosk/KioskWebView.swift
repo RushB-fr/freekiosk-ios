@@ -14,9 +14,11 @@ struct KioskWebView: UIViewRepresentable {
     let disableOverscroll: Bool
     let customUserAgent: String
     @ObservedObject var page: KioskPage
+    /// Every tap on the page, in view coordinates: feeds the secret gesture.
+    let onTap: (CGPoint) -> Void
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(page: page)
+        Coordinator(page: page, onTap: onTap)
     }
 
     func makeUIView(context: Context) -> WKWebView {
@@ -38,6 +40,14 @@ struct KioskWebView: UIViewRepresentable {
         webView.scrollView.bounces = !disableOverscroll
         webView.scrollView.pinchGestureRecognizer?.isEnabled = !disableUserZoom
         webView.allowsLinkPreview = false
+
+        // Watches taps without taking them from the page.
+        let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped(_:)))
+        tap.cancelsTouchesInView = false
+        tap.delaysTouchesBegan = false
+        tap.delaysTouchesEnded = false
+        tap.delegate = context.coordinator
+        webView.addGestureRecognizer(tap)
         if !customUserAgent.isEmpty {
             webView.customUserAgent = customUserAgent
         }
@@ -59,12 +69,26 @@ struct KioskWebView: UIViewRepresentable {
         return "Version/\(major).0 Mobile/15E148 Safari/604.1"
     }
 
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, UIGestureRecognizerDelegate {
         let page: KioskPage
+        let onTap: (CGPoint) -> Void
         var reloadToken = 0
 
-        init(page: KioskPage) {
+        init(page: KioskPage, onTap: @escaping (CGPoint) -> Void) {
             self.page = page
+            self.onTap = onTap
+        }
+
+        @objc func tapped(_ recognizer: UITapGestureRecognizer) {
+            onTap(recognizer.location(in: recognizer.view))
+        }
+
+        /// Recognize alongside WebKit's own gestures, so the page still gets every tap.
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+        ) -> Bool {
+            true
         }
 
         /// Schemes that stay inside the web view. Anything else (tel:, mailto:, itms-apps:...)

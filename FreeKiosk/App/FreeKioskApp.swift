@@ -4,37 +4,109 @@ import UIKit
 @main
 struct FreeKioskApp: App {
     @StateObject private var settings = KioskSettings()
+    @StateObject private var pinStore = PinStore()
+
+    init() {
+        #if DEBUG
+        // UI tests start from a blank install: no settings, no PIN.
+        if ProcessInfo.processInfo.arguments.contains("-uiTestingReset") {
+            if let domain = Bundle.main.bundleIdentifier {
+                UserDefaults.standard.removePersistentDomain(forName: domain)
+            }
+            KeychainStore().set(nil, for: "pin.hash")
+        }
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            RootView(pinStore: pinStore)
                 .environmentObject(settings)
+        }
+    }
+}
+
+/// What covers the kiosk page. The page stays loaded underneath.
+enum AdminRoute: Identifiable {
+    /// First setup, or no PIN yet: the operator must choose one.
+    case createPIN(thenSettings: Bool)
+    case unlock
+    case settings
+
+    var id: String {
+        switch self {
+        case .createPIN: "createPIN"
+        case .unlock: "unlock"
+        case .settings: "settings"
         }
     }
 }
 
 struct RootView: View {
     @EnvironmentObject private var settings: KioskSettings
+    @ObservedObject var pinStore: PinStore
     @Environment(\.scenePhase) private var scenePhase
+    @State private var route: AdminRoute?
 
     var body: some View {
         Group {
             if let url = settings.startURL {
-                KioskScreen(url: url)
+                KioskScreen(url: url, openAdmin: openAdmin)
             } else {
                 SetupView()
             }
+        }
+        .fullScreenCover(item: $route) { route in
+            admin(route)
+                .environmentObject(settings)
+                .persistentSystemOverlays(.hidden)
         }
         .persistentSystemOverlays(.hidden)
         .defersSystemGestures(on: .all)
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
             applyBrightness()
+            requirePINIfMissing()
         }
+        .onChange(of: settings.startURL) { _ in requirePINIfMissing() }
         // iOS restores the system brightness when the device is unlocked: apply it again.
         .onChange(of: scenePhase) { if $0 == .active { applyBrightness() } }
         .onChange(of: settings.brightnessManagement) { _ in applyBrightness() }
         .onChange(of: settings.defaultBrightness) { _ in applyBrightness() }
+    }
+
+    @ViewBuilder
+    private func admin(_ route: AdminRoute) -> some View {
+        switch route {
+        case .createPIN(let thenSettings):
+            // Mandatory: there is no default PIN, so this screen cannot be dismissed.
+            PinView(mode: .create, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
+                    onSuccess: { self.route = thenSettings ? .settings : nil }, onCancel: nil)
+        case .unlock:
+            PinView(mode: .unlock, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
+                    onSuccess: { self.route = .settings }, onCancel: { self.route = nil })
+        case .settings:
+            SettingsView(pinStore: pinStore, close: {
+                pinStore.endAuthorization()
+                self.route = nil
+            })
+        }
+    }
+
+    /// The secret gesture: PIN (unless just entered), then settings.
+    private func openAdmin() {
+        guard route == nil else { return }
+        if !pinStore.hasPIN {
+            route = .createPIN(thenSettings: true)
+        } else {
+            route = pinStore.isAuthorized ? .settings : .unlock
+        }
+    }
+
+    private func requirePINIfMissing() {
+        if settings.startURL != nil, !pinStore.hasPIN, route == nil {
+            route = .createPIN(thenSettings: false)
+        }
     }
 
     private func applyBrightness() {

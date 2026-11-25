@@ -52,5 +52,8 @@ Guided Access and Autonomous Single App Mode cannot be tested in the Simulator: 
 ## Current state
 
 What works and what comes next is tracked in GitHub issues, one milestone per phase. The app
-today: first-launch URL screen, then the page full screen. There is no way back to the setup
-screen yet (it comes with the PIN gesture, #8): to change the URL, delete and reinstall the app.
+today: first-launch URL screen, mandatory PIN, then the page full screen. Tap 5 times at the same
+spot (or 5 times on the gear of the loading/error screen) to open the PIN screen and the settings.
+
+Tests are signed ad hoc (`CODE_SIGN_IDENTITY=-`): an unsigned build cannot use the Keychain, so
+the PIN would not be stored and the UI tests would fail.

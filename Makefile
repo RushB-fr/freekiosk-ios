@@ -14,7 +14,7 @@ open: generate  ## Regenerate and open the project in Xcode
 
 test: generate  ## Run the unit tests on a simulator, like CI
 	xcodebuild test -project FreeKiosk.xcodeproj -scheme FreeKiosk \
-		-destination "platform=iOS Simulator,name=$(SIMULATOR)" -quiet CODE_SIGNING_ALLOWED=NO
+		-destination "platform=iOS Simulator,name=$(SIMULATOR)" -quiet CODE_SIGN_IDENTITY=-
 
 clean:  ## Remove generated files
 	rm -rf FreeKiosk.xcodeproj FreeKiosk/Info.plist DerivedData build
