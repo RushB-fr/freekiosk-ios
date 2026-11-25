@@ -1,38 +1,71 @@
 import SwiftUI
+import UIKit
 import WebKit
 
 /// Full-screen web view showing the kiosk page. Nothing in the page may take the user out of the app.
+///
+/// The view is built once from the settings; `RootView` recreates it (`.id`) when a setting that
+/// shapes it changes (URL, zoom, user agent, overscroll).
 struct KioskWebView: UIViewRepresentable {
     let url: URL
+    let zoomLevel: Int
+    let zoomMode: ZoomMode
+    let disableUserZoom: Bool
+    let disableOverscroll: Bool
+    let customUserAgent: String
+    @ObservedObject var page: KioskPage
 
     func makeCoordinator() -> Coordinator {
-        Coordinator()
+        Coordinator(page: page)
     }
 
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
+        // Default user agent reads as Safari, so sites serve their normal mobile/tablet version.
+        configuration.applicationNameForUserAgent = Self.safariApplicationName
+        if let script = WebScripts.zoom(level: zoomLevel, mode: zoomMode, disableUserZoom: disableUserZoom) {
+            configuration.userContentController.addUserScript(
+                WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true)
+            )
+        }
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.scrollView.bounces = !disableOverscroll
+        webView.scrollView.pinchGestureRecognizer?.isEnabled = !disableUserZoom
         webView.allowsLinkPreview = false
+        if !customUserAgent.isEmpty {
+            webView.customUserAgent = customUserAgent
+        }
 
-        context.coordinator.loadedURL = url
+        context.coordinator.reloadToken = page.reloadToken
         webView.load(URLRequest(url: url))
         return webView
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
-        guard context.coordinator.loadedURL != url else { return }
-        context.coordinator.loadedURL = url
-        webView.load(URLRequest(url: url))
+        guard context.coordinator.reloadToken != page.reloadToken else { return }
+        context.coordinator.reloadToken = page.reloadToken
+        webView.load(URLRequest(url: page.reloadURL ?? url))
+    }
+
+    /// `Version/<iOS major> Mobile/15E148 Safari/604.1`, appended by WebKit to its own user agent.
+    static var safariApplicationName: String {
+        let major = UIDevice.current.systemVersion.split(separator: ".").first ?? "18"
+        return "Version/\(major).0 Mobile/15E148 Safari/604.1"
     }
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
-        var loadedURL: URL?
+        let page: KioskPage
+        var reloadToken = 0
+
+        init(page: KioskPage) {
+            self.page = page
+        }
 
         /// Schemes that stay inside the web view. Anything else (tel:, mailto:, itms-apps:...)
         /// would hand over to another app.
@@ -45,6 +78,54 @@ struct KioskWebView: UIViewRepresentable {
         ) {
             let scheme = navigationAction.request.url?.scheme?.lowercased() ?? ""
             decisionHandler(Self.allowedSchemes.contains(scheme) ? .allow : .cancel)
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            decidePolicyFor navigationResponse: WKNavigationResponse,
+            decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void
+        ) {
+            if navigationResponse.isForMainFrame,
+               let response = navigationResponse.response as? HTTPURLResponse,
+               KioskPage.isFatal(httpStatus: response.statusCode) {
+                decisionHandler(.cancel)
+                let reason = "HTTP \(response.statusCode)"
+                let url = response.url
+                Task { @MainActor in self.page.didFail(reason: reason, url: url) }
+                return
+            }
+            decisionHandler(.allow)
+        }
+
+        func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
+            Task { @MainActor in self.page.didStartLoading() }
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            Task { @MainActor in self.page.didFinishLoading() }
+        }
+
+        func webView(
+            _ webView: WKWebView,
+            didFailProvisionalNavigation navigation: WKNavigation!,
+            withError error: Error
+        ) {
+            report(error, url: (error as NSError).userInfo[NSURLErrorFailingURLErrorKey] as? URL)
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            report(error, url: webView.url)
+        }
+
+        /// The web content process died (memory pressure): reload instead of leaving a blank page.
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            webView.reload()
+        }
+
+        private func report(_ error: Error, url: URL?) {
+            guard KioskPage.isFatal(error) else { return }
+            let reason = error.localizedDescription
+            Task { @MainActor in self.page.didFail(reason: reason, url: url) }
         }
 
         /// `target="_blank"` and `window.open`: load in the same view instead of a new window.

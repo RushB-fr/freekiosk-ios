@@ -62,8 +62,8 @@ enum Typography {
                                 monospaced: true)
 }
 
-extension Text {
-    /// Applies a theme text style (font, colour, tracking).
+extension View {
+    /// Applies a theme text style (font, colour, tracking) to this view's text.
     func textStyle(_ style: TextStyle) -> some View {
         font(style.font)
             .foregroundStyle(style.color)
