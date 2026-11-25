@@ -16,11 +16,16 @@ struct KioskWebView: UIViewRepresentable {
     let pullToRefresh: Bool
     @ObservedObject var page: KioskPage
     let certificates: CertificateTrust
+    let urlFilter: UrlFilter
+    let urlFilterShowFeedback: Bool
+    /// HTTP Basic/Digest credentials for a host, or nil.
+    let basicAuthCredential: (String) -> URLCredential?
     /// Every tap on the page, in view coordinates: feeds the secret gesture.
     let onTap: (CGPoint) -> Void
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(page: page, certificates: certificates, onTap: onTap)
+        Coordinator(page: page, certificates: certificates, basicAuthCredential: basicAuthCredential,
+                    urlFilter: urlFilter, urlFilterShowFeedback: urlFilterShowFeedback, onTap: onTap)
     }
 
     func makeUIView(context: Context) -> WKWebView {
@@ -70,11 +75,18 @@ struct KioskWebView: UIViewRepresentable {
         }
 
         context.coordinator.reloadToken = page.reloadToken
+        context.coordinator.shownURL = url
         page.load(url)
         return webView
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
+        // Planner or rotation moved to another page.
+        if context.coordinator.shownURL != url {
+            context.coordinator.shownURL = url
+            page.load(url)
+            return
+        }
         guard context.coordinator.reloadToken != page.reloadToken else { return }
         context.coordinator.reloadToken = page.reloadToken
         page.load(page.reloadURL ?? url)
@@ -89,12 +101,21 @@ struct KioskWebView: UIViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, UIGestureRecognizerDelegate {
         let page: KioskPage
         let certificates: CertificateTrust
+        let basicAuthCredential: (String) -> URLCredential?
+        let urlFilter: UrlFilter
+        let urlFilterShowFeedback: Bool
         let onTap: (CGPoint) -> Void
         var reloadToken = 0
+        /// The page asked of this web view (start, rotation or planner page).
+        var shownURL: URL?
 
-        init(page: KioskPage, certificates: CertificateTrust, onTap: @escaping (CGPoint) -> Void) {
+        init(page: KioskPage, certificates: CertificateTrust, basicAuthCredential: @escaping (String) -> URLCredential?,
+             urlFilter: UrlFilter, urlFilterShowFeedback: Bool, onTap: @escaping (CGPoint) -> Void) {
             self.page = page
             self.certificates = certificates
+            self.basicAuthCredential = basicAuthCredential
+            self.urlFilter = urlFilter
+            self.urlFilterShowFeedback = urlFilterShowFeedback
             self.onTap = onTap
         }
 
@@ -105,7 +126,17 @@ struct KioskWebView: UIViewRepresentable {
             didReceive challenge: URLAuthenticationChallenge,
             completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
         ) {
-            guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
+            let method = challenge.protectionSpace.authenticationMethod
+            // Website authentication (401): configured credentials, once. A second challenge means
+            // they were refused: let the page show the server's 401 instead of looping.
+            if method == NSURLAuthenticationMethodHTTPBasic || method == NSURLAuthenticationMethodHTTPDigest {
+                let host = challenge.protectionSpace.host
+                let credential = challenge.previousFailureCount == 0
+                    ? MainActor.assumeIsolated { basicAuthCredential(host) } : nil
+                return credential.map { completionHandler(.useCredential, $0) }
+                    ?? completionHandler(.performDefaultHandling, nil)
+            }
+            guard method == NSURLAuthenticationMethodServerTrust,
                   let trust = challenge.protectionSpace.serverTrust else {
                 return completionHandler(.performDefaultHandling, nil)
             }
@@ -164,6 +195,17 @@ struct KioskWebView: UIViewRepresentable {
         ) {
             let scheme = navigationAction.request.url?.scheme?.lowercased() ?? ""
             guard Self.allowedSchemes.contains(scheme) else { return decisionHandler(.cancel) }
+
+            // URL filter, on the main frame (new windows load here too, see createWebViewWith).
+            if navigationAction.targetFrame?.isMainFrame != false, scheme == "http" || scheme == "https",
+               let target = navigationAction.request.url, urlFilter.isBlocked(target.absoluteString) {
+                decisionHandler(.cancel)
+                if urlFilterShowFeedback {
+                    let host = target.host ?? target.absoluteString
+                    MainActor.assumeIsolated { page.showBlocked(host: host) }
+                }
+                return
+            }
 
             // Always load from the network: a page navigation (link, script) is replaced by a load
             // that clears the web cache first, so its images, scripts and styles are fetched again.

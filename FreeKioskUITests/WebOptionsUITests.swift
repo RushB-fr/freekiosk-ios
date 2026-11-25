@@ -18,6 +18,9 @@ final class WebOptionsUITests: XCTestCase {
             </script>
             """), false),
         "/cached": (page("<h1>CACHED PAGE</h1><a href=\"/cached\">same page</a>"), true),
+        "/r1": (page("<h1>ROTATION ONE</h1>"), false),
+        "/r2": (page("<h1>ROTATION TWO</h1>"), false),
+        "/planned": (page("<h1>PLANNED PAGE</h1>"), false),
     ]
 
     private static func page(_ body: String) -> String {
@@ -122,6 +125,40 @@ final class WebOptionsUITests: XCTestCase {
         }
         // The page says "cache me for an hour": only the option makes the app ask the server again.
         XCTAssertGreaterThanOrEqual(server.count("/cached"), 3)
+    }
+
+    // #22
+    func testUrlFilterBlocksALinkAndSaysSo() {
+        startKiosk("/", ["security.urlFilter.enabled": "YES", "security.urlFilter.mode": "blacklist",
+                         "security.urlFilter.list": "(\"*second*\")", "security.urlFilter.showFeedback": "YES"])
+        XCTAssertTrue(pageText("START PAGE").waitForExistence(timeout: 10))
+        app.webViews.links["to second"].tap()
+        let toast = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Blocked by the URL filter'")).firstMatch
+        XCTAssertTrue(toast.waitForExistence(timeout: 5), "feedback shown")
+        XCTAssertTrue(pageText("START PAGE").exists, "the page did not change")
+        XCTAssertFalse(pageText("SECOND PAGE").exists)
+        XCTAssertEqual(server.count("/second"), 0, "the blocked page was never requested")
+    }
+
+    // #24
+    func testRotationCyclesThroughTheList() {
+        startKiosk("/", ["general.urlRotation.enabled": "YES",
+                         "general.urlRotation.list": "(\"\(server.url("/r1"))\", \"\(server.url("/r2"))\")",
+                         "general.urlRotation.interval": "5"])
+        XCTAssertTrue(pageText("ROTATION ONE").waitForExistence(timeout: 10), "starts with the first URL")
+        XCTAssertTrue(pageText("ROTATION TWO").waitForExistence(timeout: 12), "next URL after 5 s")
+        XCTAssertTrue(pageText("ROTATION ONE").waitForExistence(timeout: 12), "back to the first")
+    }
+
+    // #24
+    func testPlannerEventReplacesTheMainPage() {
+        let event = #"[{"id":"evt_ui","type":"recurring","url":"\#(server.url("/planned"))","name":"All day","enabled":true,"priority":1,"days":[0,1,2,3,4,5,6],"startTime":"00:00","endTime":"23:59"}]"#
+        // Launch arguments are parsed as property lists: JSON text must be a quoted plist string.
+        let quoted = "\"" + event.replacingOccurrences(of: "\"", with: "\\\"") + "\""
+        startKiosk("/", ["general.urlPlanner.enabled": "YES", "general.urlPlanner.events": quoted])
+        XCTAssertTrue(pageText("PLANNED PAGE").waitForExistence(timeout: 10), "the active event wins over the main URL")
+        sleep(3)
+        XCTAssertFalse(pageText("START PAGE").exists, "and stays on it")
     }
 
     // #45

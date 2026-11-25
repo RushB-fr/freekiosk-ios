@@ -235,3 +235,74 @@ struct SettingsRadioGroup<Value: Hashable>: View {
         }
     }
 }
+
+/// Editable list of URLs or patterns (`UrlListEditor.tsx`): add field, entries with a delete button.
+struct UrlListEditor: View {
+    @Binding var items: [String]
+    var placeholder: LocalizedStringKey = "https://example.com"
+    var emptyHint: LocalizedStringKey = "No URLs added yet"
+    /// Returns the entry to store, or nil when the text is not acceptable.
+    var validate: (String) -> String? = { $0 }
+    var maxItems = 50
+
+    @State private var newItem = ""
+    @State private var invalid = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            if items.isEmpty {
+                Text(emptyHint).textStyle(Typography.hint)
+            }
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                HStack {
+                    Text(verbatim: item)
+                        .textStyle(Typography.body)
+                        .lineLimit(2)
+                        .truncationMode(.middle)
+                    Spacer()
+                    Button { items.remove(at: index) } label: {
+                        Image(systemName: "trash").foregroundStyle(Colors.error)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Remove")
+                }
+                .padding(.vertical, Spacing.xs)
+                Divider()
+            }
+            HStack(spacing: Spacing.sm) {
+                TextField(placeholder, text: $newItem)
+                    .font(.system(size: FontSizes.lg))
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .padding(.horizontal, Spacing.inputPadding)
+                    .frame(minHeight: Spacing.inputHeight)
+                    .background(RoundedRectangle(cornerRadius: Spacing.inputRadius).fill(Colors.surfaceVariant))
+                    .overlay(RoundedRectangle(cornerRadius: Spacing.inputRadius)
+                        .stroke(invalid ? Colors.error : Colors.border, lineWidth: invalid ? 2 : 1))
+                    .onSubmit(add)
+                    .onChange(of: newItem) { _ in invalid = false }
+                Button(action: add) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(Colors.textOnPrimary)
+                        .frame(width: Spacing.inputHeight, height: Spacing.inputHeight)
+                        .background(RoundedRectangle(cornerRadius: Spacing.inputRadius).fill(Colors.primary))
+                }
+                .accessibilityLabel("Add")
+                .disabled(items.count >= maxItems)
+            }
+        }
+        .padding(.bottom, Spacing.md)
+    }
+
+    private func add() {
+        let text = newItem.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, let entry = validate(text), !items.contains(entry) else {
+            invalid = !text.isEmpty
+            return
+        }
+        items.append(entry)
+        newItem = ""
+    }
+}

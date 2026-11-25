@@ -27,6 +27,19 @@ struct SettingsDraft: Equatable {
     var inactivityClearCache: Bool
     var inactivityScrollTop: Bool
     var screenOrientation: ScreenOrientation
+    var basicAuthUsername: String
+    var basicAuthPassword: String
+    var urlFilterEnabled: Bool
+    var rotationEnabled: Bool
+    var rotationList: [String]
+    var rotationInterval: Int
+    var rotationPauseOnTouch: Bool
+    var rotationResumeDelay: Int
+    var plannerEnabled: Bool
+    var plannerEvents: [ScheduledEvent]
+    var urlFilterMode: UrlFilter.Mode
+    var urlFilterList: [String]
+    var urlFilterShowFeedback: Bool
 
     @MainActor
     init(_ settings: KioskSettings) {
@@ -55,6 +68,19 @@ struct SettingsDraft: Equatable {
         inactivityClearCache = settings.inactivityClearCache
         inactivityScrollTop = settings.inactivityScrollTop
         screenOrientation = settings.screenOrientation
+        basicAuthUsername = settings.basicAuthUsername
+        basicAuthPassword = settings.basicAuthPassword
+        urlFilterEnabled = settings.urlFilterEnabled
+        rotationEnabled = settings.rotationEnabled
+        rotationList = settings.rotationList
+        rotationInterval = settings.rotationInterval
+        rotationPauseOnTouch = settings.rotationPauseOnTouch
+        rotationResumeDelay = settings.rotationResumeDelay
+        plannerEnabled = settings.plannerEnabled
+        plannerEvents = settings.plannerEvents
+        urlFilterMode = settings.urlFilterMode
+        urlFilterList = settings.urlFilterList
+        urlFilterShowFeedback = settings.urlFilterShowFeedback
     }
 
     var isURLValid: Bool { KioskSettings.normalizedURL(url) != nil }
@@ -88,6 +114,20 @@ struct SettingsDraft: Equatable {
         settings.inactivityClearCache = inactivityClearCache
         settings.inactivityScrollTop = inactivityScrollTop
         settings.screenOrientation = screenOrientation
+        // Password first: the page reloads when the username changes, and must find both.
+        settings.setBasicAuthPassword(basicAuthPassword)
+        settings.basicAuthUsername = basicAuthUsername.trimmingCharacters(in: .whitespacesAndNewlines)
+        settings.urlFilterEnabled = urlFilterEnabled
+        settings.rotationEnabled = rotationEnabled
+        settings.rotationList = rotationList
+        settings.rotationInterval = rotationInterval
+        settings.rotationPauseOnTouch = rotationPauseOnTouch
+        settings.rotationResumeDelay = rotationResumeDelay
+        settings.plannerEnabled = plannerEnabled
+        settings.plannerEvents = plannerEvents
+        settings.urlFilterMode = urlFilterMode
+        settings.urlFilterList = urlFilterList
+        settings.urlFilterShowFeedback = urlFilterShowFeedback
         return true
     }
 }

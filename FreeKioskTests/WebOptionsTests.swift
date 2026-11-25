@@ -87,3 +87,29 @@ final class WebOptionsSettingsTests: XCTestCase {
         XCTAssertTrue(JSONSerialization.isValidJSONObject(restarted.exportConfig()))
     }
 }
+
+@MainActor
+final class BasicAuthTests: XCTestCase {
+    func testCredentialsOnlyForConfiguredHostsAndNeverExported() throws {
+        let name = "BasicAuth-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let secrets = InMemorySecretStore()
+        let settings = KioskSettings(defaults: defaults, secrets: secrets)
+        settings.setURL("https://ha.local:8123/lovelace")
+        XCTAssertNil(settings.basicAuthCredential(forHost: "ha.local"), "no username: disabled")
+
+        settings.basicAuthUsername = "kiosk"
+        XCTAssertTrue(settings.setBasicAuthPassword("s3cret"))
+        let credential = try XCTUnwrap(settings.basicAuthCredential(forHost: "HA.local"))
+        XCTAssertEqual(credential.user, "kiosk")
+        XCTAssertEqual(credential.password, "s3cret")
+        XCTAssertNil(settings.basicAuthCredential(forHost: "evil.example"), "never sent to another host")
+
+        let restarted = KioskSettings(defaults: defaults, secrets: secrets)
+        XCTAssertEqual(restarted.basicAuthPassword, "s3cret", "kept in the secret store")
+        let exported = String(data: try JSONSerialization.data(withJSONObject: restarted.exportConfig()), encoding: .utf8)!
+        XCTAssertFalse(exported.contains("s3cret"), "the password is never in the config")
+        XCTAssertFalse(String(data: try KioskBackup.export(restarted), encoding: .utf8)!.contains("s3cret"))
+    }
+}

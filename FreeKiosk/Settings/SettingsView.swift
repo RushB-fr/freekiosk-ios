@@ -142,7 +142,23 @@ private struct GeneralTab: View {
                           error: showsURLError && !draft.isURLValid ? "Enter a valid http or https address." : nil,
                           keyboard: .URL, text: $draft.url)
         }
+        SettingsSection(title: "Website Authentication", icon: "person.badge.key") {
+            SettingsInput(label: "Username", placeholder: "Leave empty to disable",
+                          hint: "Username for HTTP Basic Auth (401 challenges)", text: $draft.basicAuthUsername)
+            Text("Password").textStyle(Typography.label).padding(.bottom, Spacing.sm)
+            SecureField("Password", text: $draft.basicAuthPassword)
+                .font(.system(size: FontSizes.lg))
+                .padding(.horizontal, Spacing.inputPadding)
+                .frame(minHeight: Spacing.inputHeight)
+                .background(RoundedRectangle(cornerRadius: Spacing.inputRadius).fill(Colors.surfaceVariant))
+                .overlay(RoundedRectangle(cornerRadius: Spacing.inputRadius).stroke(Colors.border, lineWidth: 1))
+                .accessibilityIdentifier("basicAuthPassword")
+            Text("Stored in the device Keychain (not in plain text)").textStyle(Typography.hint).padding(.top, Spacing.xs)
+            SettingsInfoBox(kind: .info, text: "When a website returns a 401 Unauthorized response, FreeKiosk will automatically reply with these credentials. Leave username empty to disable.")
+        }
         CertificatesSection()
+        RotationSection(draft: $draft)
+        PlannerSection(draft: $draft)
         SettingsSection(title: "Auto Reload", icon: "arrow.clockwise") {
             SettingsSwitch(label: "Reload on Error",
                            hint: "Automatically reload the page on network error",
@@ -288,6 +304,28 @@ private struct SecurityTab: View {
                            range: Double(KioskSettings.tapTimeoutRange.lowerBound)...Double(KioskSettings.tapTimeoutRange.upperBound),
                            step: 250, format: { "\(($0 / 1000).formatted(.number.precision(.fractionLength(0...2)))) s" },
                            value: Binding(get: { Double(draft.returnTapTimeout) }, set: { draft.returnTapTimeout = Int($0) }))
+        }
+        SettingsSection(title: "URL Filtering", icon: "line.3.horizontal.decrease.circle") {
+            SettingsSwitch(label: "Enable URL Filtering",
+                           hint: "Control which URLs can be accessed in the kiosk browser",
+                           isOn: $draft.urlFilterEnabled)
+            if draft.urlFilterEnabled {
+                SettingsModeSelector(label: "Filter Mode",
+                                     options: [(.blacklist, "Blacklist", "nosign"), (.whitelist, "Whitelist", "checkmark.circle")],
+                                     hint: draft.urlFilterMode == .blacklist
+                                         ? "URLs matching these patterns will be blocked. The main kiosk URL is always allowed, even if it matches a pattern."
+                                         : "Only the main kiosk URL and URLs matching these patterns will be allowed. With an empty list, only your kiosk URL can be accessed.",
+                                     selection: $draft.urlFilterMode)
+                UrlListEditor(items: $draft.urlFilterList, placeholder: "*example.com*",
+                              emptyHint: draft.urlFilterMode == .blacklist
+                                  ? "Add URL patterns to block"
+                                  : "Only your main kiosk URL is currently allowed. Add patterns to allow more URLs.",
+                              validate: { UrlFilter.compile($0) == nil ? nil : $0 })
+                SettingsInfoBox(kind: .info, text: "Use * as wildcard to match any characters.\n\nExamples:\n• *facebook.com* → matches any URL containing facebook.com\n• */privacy* → matches any path containing /privacy\n• https://example.com/admin/* → matches all admin pages")
+                SettingsSwitch(label: "Show Blocked Notification",
+                               hint: "Briefly display a toast message when a URL is blocked",
+                               isOn: $draft.urlFilterShowFeedback)
+            }
         }
         SettingsSection(title: "PIN Code", icon: "key.fill") {
             SettingsSlider(label: "Attempts Before Lockout",

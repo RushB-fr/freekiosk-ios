@@ -34,6 +34,19 @@ final class KioskPage: ObservableObject {
     /// Last touch on the page, or page load when `inactivityResetOnNav`.
     private(set) var lastActivity = Date()
     @Published private(set) var canGoBack = false
+    /// Host of the page the URL filter just blocked, shown for 2 s (Android toast).
+    @Published private(set) var blockedHost: String?
+    private var blockedTask: Task<Void, Never>?
+
+    func showBlocked(host: String) {
+        blockedHost = host
+        blockedTask?.cancel()
+        blockedTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            self?.blockedHost = nil
+        }
+    }
 
     func noteActivity(at date: Date = Date()) {
         lastActivity = date

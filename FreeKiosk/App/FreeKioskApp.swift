@@ -18,6 +18,7 @@ struct FreeKioskApp: App {
             }
             KeychainStore().set(nil, for: "pin.hash")
             UserDefaults.standard.removeObject(forKey: "ios.trustedCertificates")
+            KeychainStore().set(nil, for: KioskSettings.Key.basicAuthPassword)
         }
         #endif
     }

@@ -65,6 +65,18 @@ enum KioskBackup {
         })
     }
 
+    /// Android stores lists as JSON text (`["a","b"]`).
+    @MainActor
+    private static func stringList(_ key: String, _ path: ReferenceWritableKeyPath<KioskSettings, [String]>) -> Field {
+        Field(key: key, read: { settings in
+            (try? JSONSerialization.data(withJSONObject: settings[keyPath: path])).flatMap { String(data: $0, encoding: .utf8) }
+        }, write: { settings, text in
+            guard let list = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String] else { return false }
+            settings[keyPath: path] = list
+            return true
+        })
+    }
+
     @MainActor
     private static var fields: [Field] {
         [
@@ -97,6 +109,29 @@ enum KioskBackup {
             bool("@kiosk_inactivity_return_reset_on_nav", \.inactivityResetOnNav),
             bool("@kiosk_inactivity_return_clear_cache", \.inactivityClearCache),
             bool("@kiosk_inactivity_return_scroll_top", \.inactivityScrollTop),
+            bool("@kiosk_url_rotation_enabled", \.rotationEnabled),
+            stringList("@kiosk_url_rotation_list", \.rotationList),
+            int("@kiosk_url_rotation_interval", \.rotationInterval),
+            bool("@kiosk_url_rotation_pause_on_touch", \.rotationPauseOnTouch),
+            int("@kiosk_url_rotation_resume_delay", \.rotationResumeDelay),
+            bool("@kiosk_url_planner_enabled", \.plannerEnabled),
+            Field(key: "@kiosk_url_planner_events", read: { settings in
+                (try? JSONEncoder().encode(settings.plannerEvents)).flatMap { String(data: $0, encoding: .utf8) }
+            }, write: { settings, text in
+                guard let events = try? JSONDecoder().decode([ScheduledEvent].self, from: Data(text.utf8)) else { return false }
+                settings.plannerEvents = events
+                return true
+            }),
+            bool("@kiosk_url_filter_enabled", \.urlFilterEnabled),
+            Field(key: "@kiosk_url_filter_mode", read: { $0.urlFilterMode.rawValue }, write: { settings, text in
+                guard let mode = UrlFilter.Mode(rawValue: text) else { return false }
+                settings.urlFilterMode = mode
+                return true
+            }),
+            stringList("@kiosk_url_filter_list", \.urlFilterList),
+            bool("@kiosk_url_filter_show_feedback", \.urlFilterShowFeedback),
+            Field(key: "@kiosk_http_basic_auth_username", read: { $0.basicAuthUsername },
+                  write: { $0.basicAuthUsername = $1; return true }),
             Field(key: "@kiosk_screen_orientation", read: { $0.screenOrientation.rawValue }, write: { settings, text in
                 guard let orientation = ScreenOrientation(rawValue: text) else { return false }
                 settings.screenOrientation = orientation

@@ -28,12 +28,112 @@
         }
       }
     },
+    "*example.com*": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "*example.com*"
+          }
+        }
+      }
+    },
+    "1 = Highest priority, 5 = Lowest • One-time events take priority over recurring": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 = Priorité la plus haute, 5 = La plus basse • Les événements ponctuels sont prioritaires sur les récurrents"
+          }
+        }
+      }
+    },
     "4 to 12 digits. It protects the kiosk settings: keep it somewhere safe.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "4 à 12 chiffres. Il protège les réglages du kiosque : conservez-le en lieu sûr."
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actif"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter"
+          }
+        }
+      }
+    },
+    "Add One-Time Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un événement ponctuel"
+          }
+        }
+      }
+    },
+    "Add Recurring Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un événement récurrent"
+          }
+        }
+      }
+    },
+    "Add URL patterns to block": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez des motifs d'URL à bloquer"
+          }
+        }
+      }
+    },
+    "Add URLs below to start rotation": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez des URL ci-dessous pour démarrer la rotation"
+          }
+        }
+      }
+    },
+    "Add at least 2 URLs to enable rotation": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez au moins 2 URL pour activer la rotation"
+          }
+        }
+      }
+    },
+    "Add recurring or one-time events to display\ndifferent URLs at specific times.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez des événements récurrents ou ponctuels pour afficher\ndifférentes URL à des horaires précis."
           }
         }
       }
@@ -54,6 +154,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Après ce nombre de codes PIN erronés, l'écran du code PIN est bloqué pendant 15 minutes."
+          }
+        }
+      }
+    },
+    "All Day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute la journée"
+          }
+        }
+      }
+    },
+    "All day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toute la journée"
           }
         }
       }
@@ -148,6 +268,16 @@
         }
       }
     },
+    "Automatically cycle through multiple URLs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire défiler automatiquement plusieurs URL"
+          }
+        }
+      }
+    },
     "Automatically navigate back to the start URL when the screen hasn't been touched for a set duration": {
       "localizations": {
         "fr": {
@@ -194,6 +324,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sauvegarde et restauration"
+          }
+        }
+      }
+    },
+    "Blacklist": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste noire"
+          }
+        }
+      }
+    },
+    "Blocked by the URL filter: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqué par le filtre d'URL : %@"
+          }
+        }
+      }
+    },
+    "Briefly display a toast message when a URL is blocked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher brièvement un message toast quand une URL est bloquée"
           }
         }
       }
@@ -308,6 +468,16 @@
         }
       }
     },
+    "Control which URLs can be accessed in the kiosk browser": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôler quelles URL peuvent être accédées dans le navigateur kiosque"
+          }
+        }
+      }
+    },
     "Custom UA active. Clear the field to use the default.": {
       "localizations": {
         "fr": {
@@ -328,12 +498,32 @@
         }
       }
     },
+    "Date Range": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plage de dates"
+          }
+        }
+      }
+    },
     "Default (Safari)": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Par défaut (Safari)"
+          }
+        }
+      }
+    },
+    "Delete Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer l'événement"
           }
         }
       }
@@ -368,12 +558,42 @@
         }
       }
     },
+    "Display specific URLs at scheduled times": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher des URL spécifiques à des horaires programmés"
+          }
+        }
+      }
+    },
     "Drag down from the top of the page to reload it, as in a browser. Does nothing when the page or the list under your finger is scrolled.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Tirer vers le bas depuis le haut de la page la recharge, comme dans un navigateur. Sans effet quand la page ou la liste sous le doigt est défilée."
+          }
+        }
+      }
+    },
+    "Edit One-Time Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier l'événement ponctuel"
+          }
+        }
+      }
+    },
+    "Edit Recurring Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier l'événement récurrent"
           }
         }
       }
@@ -388,6 +608,26 @@
         }
       }
     },
+    "Enable Rotation": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer la rotation"
+          }
+        }
+      }
+    },
+    "Enable Scheduled URLs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer les URL planifiées"
+          }
+        }
+      }
+    },
     "Enable Session Reset Button": {
       "localizations": {
         "fr": {
@@ -398,12 +638,62 @@
         }
       }
     },
+    "Enable URL Filtering": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer le filtrage d'URL"
+          }
+        }
+      }
+    },
+    "End Date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date de fin"
+          }
+        }
+      }
+    },
+    "End Time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de fin"
+          }
+        }
+      }
+    },
+    "End date cannot be before start date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La date de fin ne peut pas être avant la date de début"
+          }
+        }
+      }
+    },
     "End the current session?": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Terminer la session en cours ?"
+          }
+        }
+      }
+    },
+    "End time must be after start time for single-day events": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'heure de fin doit être après l'heure de début pour les événements d'un seul jour"
           }
         }
       }
@@ -448,6 +738,36 @@
         }
       }
     },
+    "Event Details": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Détails de l'événement"
+          }
+        }
+      }
+    },
+    "Event Enabled": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Événement activé"
+          }
+        }
+      }
+    },
+    "Event Name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de l'événement"
+          }
+        }
+      }
+    },
     "Export": {
       "localizations": {
         "fr": {
@@ -464,6 +784,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Télécharge à nouveau chaque image, script et feuille de style à chaque chargement, pour qu'un site mis à jour n'affiche jamais d'anciens fichiers. Consomme plus de données, et la page ne peut plus s'afficher depuis le cache quand le réseau est coupé."
+          }
+        }
+      }
+    },
+    "Filter Mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode de filtrage"
           }
         }
       }
@@ -604,6 +934,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masquer l'URL sur l'écran d'erreur"
+          }
+        }
+      }
+    },
+    "Hold the rotation while the page is being touched or typed into": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspend la rotation tant que quelqu'un touche la page ou y tape du texte"
           }
         }
       }
@@ -758,6 +1098,16 @@
         }
       }
     },
+    "Leave empty to disable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisser vide pour désactiver"
+          }
+        }
+      }
+    },
     "Leave empty to use the default Safari user agent.": {
       "localizations": {
         "fr": {
@@ -838,12 +1188,72 @@
         }
       }
     },
+    "New One-Time Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvel événement ponctuel"
+          }
+        }
+      }
+    },
+    "New Recurring Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvel événement récurrent"
+          }
+        }
+      }
+    },
+    "No Scheduled Events": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun événement programmé"
+          }
+        }
+      }
+    },
+    "No URLs added yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune URL ajoutée pour l'instant"
+          }
+        }
+      }
+    },
     "On iPad, the system decides the orientation. To keep the kiosk in one orientation, turn on Rotation Lock in Control Center.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sur iPad, c'est le système qui décide de l'orientation. Pour garder le kiosque dans une orientation, activez le verrouillage de la rotation dans le Centre de contrôle."
+          }
+        }
+      }
+    },
+    "Only the main kiosk URL and URLs matching these patterns will be allowed. With an empty list, only your kiosk URL can be accessed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seules l'URL kiosque principale et les URL correspondant à ces motifs seront autorisées. Avec une liste vide, seule votre URL kiosque est accessible."
+          }
+        }
+      }
+    },
+    "Only your main kiosk URL is currently allowed. Add patterns to allow more URLs.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seule votre URL kiosque principale est actuellement autorisée. Ajoutez des motifs pour autoriser plus d'URL."
           }
         }
       }
@@ -878,6 +1288,16 @@
         }
       }
     },
+    "Options": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
+          }
+        }
+      }
+    },
     "PIN Code": {
       "localizations": {
         "fr": {
@@ -894,6 +1314,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bords de la page"
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mot de passe"
+          }
+        }
+      }
+    },
+    "Pause while someone uses the page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause pendant l'utilisation de la page"
+          }
+        }
+      }
+    },
+    "Please enter a URL": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veuillez saisir une URL"
+          }
+        }
+      }
+    },
+    "Please enter an event name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veuillez saisir un nom d'événement"
+          }
+        }
+      }
+    },
+    "Please select at least one day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veuillez sélectionner au moins un jour"
           }
         }
       }
@@ -944,6 +1414,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Empêche le pincement et le double-tap pour zoomer sur la page web. Le niveau de zoom administrateur ci-dessus reste appliqué."
+          }
+        }
+      }
+    },
+    "Priority (for overlapping events)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priorité (pour les événements qui se chevauchent)"
           }
         }
       }
@@ -1068,12 +1548,32 @@
         }
       }
     },
+    "Resume after (seconds)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre après (secondes)"
+          }
+        }
+      }
+    },
     "Return to Start Page on Inactivity": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Retour à la page de démarrage sur inactivité"
+          }
+        }
+      }
+    },
+    "Rotation Interval (seconds)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intervalle de rotation (secondes)"
           }
         }
       }
@@ -1098,6 +1598,26 @@
         }
       }
     },
+    "Schedule": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planification"
+          }
+        }
+      }
+    },
+    "Scheduled events take priority over URL Rotation.\nOne-time events take priority over recurring events.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les événements planifiés sont prioritaires sur la rotation d'URL.\nLes événements ponctuels sont prioritaires sur les événements récurrents."
+          }
+        }
+      }
+    },
     "Screen Orientation": {
       "localizations": {
         "fr": {
@@ -1114,6 +1634,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remonter en haut sur la page de démarrage"
+          }
+        }
+      }
+    },
+    "Seconds without a touch before the rotation goes on (minimum 5)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secondes sans toucher avant que la rotation reprenne (minimum 5)"
           }
         }
       }
@@ -1174,6 +1704,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accès aux réglages"
+          }
+        }
+      }
+    },
+    "Show Blocked Notification": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher la notification de blocage"
           }
         }
       }
@@ -1248,6 +1788,26 @@
         }
       }
     },
+    "Start Date": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date de début"
+          }
+        }
+      }
+    },
+    "Start Time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de début"
+          }
+        }
+      }
+    },
     "Start the Kiosk": {
       "localizations": {
         "fr": {
@@ -1268,12 +1828,32 @@
         }
       }
     },
+    "Start time and end time cannot be the same": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'heure de début et l'heure de fin ne peuvent pas être identiques"
+          }
+        }
+      }
+    },
     "Still in Guided Access settings, set Display Auto-Lock to the longest value offered (Never if available).": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Toujours dans les réglages de l'Accès guidé, réglez le verrouillage automatique de l'écran sur la durée la plus longue proposée (Jamais si disponible)."
+          }
+        }
+      }
+    },
+    "Stored in the device Keychain (not in plain text)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stocké dans le trousseau de l'appareil (pas en texte brut)"
           }
         }
       }
@@ -1458,6 +2038,16 @@
         }
       }
     },
+    "Time between each URL change (minimum 5 seconds)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délai entre chaque changement d'URL (minimum 5 secondes)"
+          }
+        }
+      }
+    },
     "Time in seconds before returning to start page (5-3600)": {
       "localizations": {
         "fr": {
@@ -1548,6 +2138,46 @@
         }
       }
     },
+    "URL Filtering": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtrage d'URL"
+          }
+        }
+      }
+    },
+    "URL Planner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planificateur d'URL"
+          }
+        }
+      }
+    },
+    "URL Rotation": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotation d'URL"
+          }
+        }
+      }
+    },
+    "URL to Display": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL à afficher"
+          }
+        }
+      }
+    },
     "URL: %@": {
       "localizations": {
         "fr": {
@@ -1558,12 +2188,62 @@
         }
       }
     },
+    "URLs matching these patterns will be blocked. The main kiosk URL is always allowed, even if it matches a pattern.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les URL correspondant à ces motifs seront bloquées. L'URL kiosque principale est toujours autorisée, même si elle correspond à un motif."
+          }
+        }
+      }
+    },
+    "Unnamed Event": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Événement sans nom"
+          }
+        }
+      }
+    },
+    "Use * as wildcard to match any characters.\n\nExamples:\n• *facebook.com* → matches any URL containing facebook.com\n• */privacy* → matches any path containing /privacy\n• https://example.com/admin/* → matches all admin pages": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez * comme joker pour correspondre à n'importe quels caractères.\n\nExemples :\n• *facebook.com* → correspond à toute URL contenant facebook.com\n• */privacy* → correspond à tout chemin contenant /privacy\n• https://exemple.com/admin/* → correspond à toutes les pages admin"
+          }
+        }
+      }
+    },
     "User Agent": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "User-Agent"
+          }
+        }
+      }
+    },
+    "Username": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom d'utilisateur"
+          }
+        }
+      }
+    },
+    "Username for HTTP Basic Auth (401 challenges)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom d'utilisateur pour l'authentification HTTP Basic (défis 401)"
           }
         }
       }
@@ -1624,6 +2304,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zoom de la page web"
+          }
+        }
+      }
+    },
+    "Website Authentication": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authentification du site"
+          }
+        }
+      }
+    },
+    "When a website returns a 401 Unauthorized response, FreeKiosk will automatically reply with these credentials. Leave username empty to disable.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand un site renvoie une réponse 401 Non autorisé, FreeKiosk répondra automatiquement avec ces identifiants. Laisser le nom d'utilisateur vide pour désactiver."
+          }
+        }
+      }
+    },
+    "Whitelist": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste blanche"
           }
         }
       }

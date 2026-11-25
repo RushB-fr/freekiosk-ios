@@ -48,6 +48,20 @@ final class KioskSettings: ObservableObject {
         static let inactivityClearCache = "general.inactivityReturn.clearCache"
         static let inactivityScrollTop = "general.inactivityReturn.scrollTop"
         static let screenOrientation = "general.screenOrientation"
+        static let basicAuthUsername = "general.httpBasicAuth.username"
+        static let rotationEnabled = "general.urlRotation.enabled"
+        static let rotationList = "general.urlRotation.list"
+        static let rotationInterval = "general.urlRotation.interval"
+        static let rotationPauseOnTouch = "general.urlRotation.pauseOnTouch"
+        static let rotationResumeDelay = "general.urlRotation.resumeDelay"
+        static let plannerEnabled = "general.urlPlanner.enabled"
+        static let plannerEvents = "general.urlPlanner.events"
+        static let urlFilterEnabled = "security.urlFilter.enabled"
+        static let urlFilterMode = "security.urlFilter.mode"
+        static let urlFilterList = "security.urlFilter.list"
+        static let urlFilterShowFeedback = "security.urlFilter.showFeedback"
+        /// Keychain item (secret store), never in the config nor in a backup.
+        static let basicAuthPassword = "httpBasicAuth.password"
     }
 
     /// Inactivity delay bounds in seconds (Android: 5 to 3600).
@@ -158,8 +172,82 @@ final class KioskSettings: ObservableObject {
         didSet { defaults.set(screenOrientation.rawValue, forKey: Key.screenOrientation) }
     }
 
-    init(defaults: UserDefaults = .standard) {
+    // URL rotation (`general.urlRotation`), Android defaults: 30 s, pause off, resume after 60 s.
+    @Published var rotationEnabled: Bool { didSet { defaults.set(rotationEnabled, forKey: Key.rotationEnabled) } }
+    @Published var rotationList: [String] { didSet { defaults.set(rotationList, forKey: Key.rotationList) } }
+    @Published var rotationInterval: Int {
+        didSet {
+            let clamped = max(5, rotationInterval)
+            guard clamped == rotationInterval else { rotationInterval = clamped; return }
+            defaults.set(rotationInterval, forKey: Key.rotationInterval)
+        }
+    }
+    @Published var rotationPauseOnTouch: Bool { didSet { defaults.set(rotationPauseOnTouch, forKey: Key.rotationPauseOnTouch) } }
+    @Published var rotationResumeDelay: Int {
+        didSet {
+            let clamped = max(5, rotationResumeDelay)
+            guard clamped == rotationResumeDelay else { rotationResumeDelay = clamped; return }
+            defaults.set(rotationResumeDelay, forKey: Key.rotationResumeDelay)
+        }
+    }
+    // URL planner (`general.urlPlanner`).
+    @Published var plannerEnabled: Bool { didSet { defaults.set(plannerEnabled, forKey: Key.plannerEnabled) } }
+    @Published var plannerEvents: [ScheduledEvent] {
+        didSet { defaults.set(try? JSONEncoder().encode(plannerEvents), forKey: Key.plannerEvents) }
+    }
+
+    var rotation: UrlRotation {
+        UrlRotation(enabled: rotationEnabled, list: rotationList.compactMap(Self.normalizedURL),
+                    interval: TimeInterval(rotationInterval), pauseOnTouch: rotationPauseOnTouch,
+                    resumeDelay: TimeInterval(rotationResumeDelay))
+    }
+
+    @Published var urlFilterEnabled: Bool { didSet { defaults.set(urlFilterEnabled, forKey: Key.urlFilterEnabled) } }
+    @Published var urlFilterMode: UrlFilter.Mode { didSet { defaults.set(urlFilterMode.rawValue, forKey: Key.urlFilterMode) } }
+    /// Glob patterns (`*` = any characters).
+    @Published var urlFilterList: [String] { didSet { defaults.set(urlFilterList, forKey: Key.urlFilterList) } }
+    /// Briefly show "Blocked by the URL filter" when a page is blocked.
+    @Published var urlFilterShowFeedback: Bool {
+        didSet { defaults.set(urlFilterShowFeedback, forKey: Key.urlFilterShowFeedback) }
+    }
+
+    /// HTTP Basic Auth username (`general.httpBasicAuth.username`); empty disables it.
+    @Published var basicAuthUsername: String { didSet { defaults.set(basicAuthUsername, forKey: Key.basicAuthUsername) } }
+    /// Bumped when the password changes, so the page loads again with the new credentials.
+    @Published private(set) var basicAuthRevision = 0
+    private let secrets: SecretStore
+
+    var basicAuthPassword: String {
+        secrets.data(for: Key.basicAuthPassword).flatMap { String(data: $0, encoding: .utf8) } ?? ""
+    }
+
+    /// Stores the password in the Keychain. Returns false when the Keychain refuses it.
+    @discardableResult
+    func setBasicAuthPassword(_ password: String) -> Bool {
+        guard password != basicAuthPassword else { return true }
+        let ok = secrets.set(password.isEmpty ? nil : Data(password.utf8), for: Key.basicAuthPassword)
+        if ok { basicAuthRevision += 1 }
+        return ok
+    }
+
+    /// Credentials for an HTTP auth challenge from `host`: only for the hosts of the pages this
+    /// kiosk is configured to show, so the password is never sent to a site a link leads to.
+    func basicAuthCredential(forHost host: String) -> URLCredential? {
+        guard !basicAuthUsername.isEmpty,
+              configuredHosts.contains(host.lowercased()) else { return nil }
+        // Not kept by WebKit: a changed password is used at once, never an old one from its cache.
+        return URLCredential(user: basicAuthUsername, password: basicAuthPassword, persistence: .none)
+    }
+
+    /// Hosts of the configured pages.
+    var configuredHosts: Set<String> {
+        let urls = [startURL] + rotationList.map(Self.normalizedURL) + plannerEvents.map { Self.normalizedURL($0.url) }
+        return Set(urls.compactMap { $0?.host?.lowercased() })
+    }
+
+    init(defaults: UserDefaults = .standard, secrets: SecretStore = KeychainStore()) {
         self.defaults = defaults
+        self.secrets = secrets
         startURL = defaults.string(forKey: Key.url).flatMap(Self.normalizedURL)
         autoReload = defaults.boolValue(Key.autoReload) ?? false
         zoomLevel = Self.zoomRange.clamped(defaults.intValue(Key.zoomLevel) ?? 100)
@@ -185,6 +273,26 @@ final class KioskSettings: ObservableObject {
         inactivityClearCache = defaults.boolValue(Key.inactivityClearCache) ?? false
         inactivityScrollTop = defaults.boolValue(Key.inactivityScrollTop) ?? true
         screenOrientation = defaults.string(forKey: Key.screenOrientation).flatMap(ScreenOrientation.init) ?? .auto
+        basicAuthUsername = defaults.string(forKey: Key.basicAuthUsername) ?? ""
+        rotationEnabled = defaults.boolValue(Key.rotationEnabled) ?? false
+        rotationList = defaults.stringArray(forKey: Key.rotationList) ?? []
+        rotationInterval = max(5, defaults.intValue(Key.rotationInterval) ?? 30)
+        rotationPauseOnTouch = defaults.boolValue(Key.rotationPauseOnTouch) ?? false
+        rotationResumeDelay = max(5, defaults.intValue(Key.rotationResumeDelay) ?? 60)
+        plannerEnabled = defaults.boolValue(Key.plannerEnabled) ?? false
+        // Stored as JSON data; JSON text (launch arguments, imports) is accepted too.
+        let eventsData = defaults.data(forKey: Key.plannerEvents)
+            ?? defaults.string(forKey: Key.plannerEvents).map { Data($0.utf8) }
+        plannerEvents = eventsData.flatMap { try? JSONDecoder().decode([ScheduledEvent].self, from: $0) } ?? []
+        urlFilterEnabled = defaults.boolValue(Key.urlFilterEnabled) ?? false
+        urlFilterMode = defaults.string(forKey: Key.urlFilterMode).flatMap(UrlFilter.Mode.init) ?? .blacklist
+        urlFilterList = defaults.stringArray(forKey: Key.urlFilterList) ?? []
+        urlFilterShowFeedback = defaults.boolValue(Key.urlFilterShowFeedback) ?? false
+    }
+
+    /// The filter for a page shown as the kiosk's main page.
+    func urlFilter(mainURL: URL) -> UrlFilter {
+        UrlFilter(enabled: urlFilterEnabled, mode: urlFilterMode, list: urlFilterList, mainURL: mainURL.absoluteString)
     }
 
     /// Saves the page to display. Returns false when `raw` is not a usable http(s) address.
@@ -199,7 +307,10 @@ final class KioskSettings: ObservableObject {
     /// Settings that change how the web view is built. When this changes, the web view is recreated.
     var webViewIdentity: String {
         [startURL?.absoluteString ?? "", "\(zoomLevel)", zoomMode.rawValue, "\(disableUserZoom)",
-         "\(disableOverscroll)", customUserAgent, "\(pullToRefresh)"].joined(separator: "|")
+         "\(disableOverscroll)", customUserAgent, "\(pullToRefresh)",
+         basicAuthUsername, "\(basicAuthRevision)",
+         "\(urlFilterEnabled)", urlFilterMode.rawValue, urlFilterList.joined(separator: " "),
+         "\(urlFilterShowFeedback)"].joined(separator: "|")
     }
 
     /// The settings in the cloud config shape (`general` / `display` / `security`), as the Android
@@ -234,12 +345,32 @@ final class KioskSettings: ObservableObject {
                     "scrollTop": inactivityScrollTop,
                 ],
                 "screenOrientation": screenOrientation.rawValue,
+                // The password is sensitive: never in the config (Android sends it apart).
+                "httpBasicAuth": ["username": basicAuthUsername],
+                "urlRotation": [
+                    "enabled": rotationEnabled,
+                    "list": rotationList,
+                    "interval": rotationInterval,
+                    "pauseOnTouch": rotationPauseOnTouch,
+                    "resumeDelay": rotationResumeDelay,
+                ],
+                "urlPlanner": [
+                    "enabled": plannerEnabled,
+                    "events": (try? JSONEncoder().encode(plannerEvents))
+                        .flatMap { try? JSONSerialization.jsonObject(with: $0) } ?? [],
+                ],
             ],
             "display": [
                 "brightnessManagement": brightnessManagement,
                 "defaultBrightness": defaultBrightness,
             ],
             "security": [
+                "urlFilter": [
+                    "enabled": urlFilterEnabled,
+                    "mode": urlFilterMode.rawValue,
+                    "list": urlFilterList,
+                    "showFeedback": urlFilterShowFeedback,
+                ],
                 "returnMode": "tap_anywhere",
                 "returnTapCount": returnTapCount,
                 "returnTapTimeout": returnTapTimeout,

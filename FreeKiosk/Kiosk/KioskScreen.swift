@@ -9,17 +9,27 @@ struct KioskScreen: View {
     @StateObject private var page = KioskPage()
     @State private var taps = TapSequence(count: 5, timeout: 1.5)
     @State private var confirmsSessionReset = false
+    /// Planner and rotation: which page to show now.
+    @StateObject private var content: KioskContent
+    /// The main page (`general.url`).
     let url: URL
     /// True while the PIN or settings screens cover the kiosk: the inactivity timer waits.
     var paused = false
     let openAdmin: () -> Void
+
+    init(url: URL, paused: Bool = false, openAdmin: @escaping () -> Void) {
+        self.url = url
+        self.paused = paused
+        self.openAdmin = openAdmin
+        _content = StateObject(wrappedValue: KioskContent(start: url))
+    }
 
     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         ZStack {
             KioskWebView(
-                url: url,
+                url: content.url,
                 zoomLevel: settings.zoomLevel,
                 zoomMode: settings.zoomMode,
                 disableUserZoom: settings.disableUserZoom,
@@ -28,9 +38,13 @@ struct KioskScreen: View {
                 pullToRefresh: settings.pullToRefresh,
                 page: page,
                 certificates: certificates,
+                urlFilter: settings.urlFilter(mainURL: content.url),
+                urlFilterShowFeedback: settings.urlFilterShowFeedback,
+                basicAuthCredential: { settings.basicAuthCredential(forHost: $0) },
                 onTap: { registerTap(at: $0) }
             )
-            .id(settings.webViewIdentity)
+            // A planner event starts on a fresh web view (the previous page's audio and scripts stop).
+            .id(settings.webViewIdentity + "|" + (content.plannerEvent?.id ?? ""))
             .ignoresSafeArea()
 
             if settings.backButtonEnabled && page.canGoBack && page.errorReason == nil {
@@ -41,17 +55,31 @@ struct KioskScreen: View {
                 SessionResetButton { confirmsSessionReset = true }
             }
 
+            if let host = page.blockedHost {
+                VStack {
+                    Spacer()
+                    Text("Blocked by the URL filter: \(host)")
+                        .font(.system(size: FontSizes.md, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, Spacing.xl)
+                        .padding(.vertical, Spacing.sm + 2)
+                        .background(Capsule().fill(Color.black.opacity(0.8)))
+                        .padding(.bottom, 40)
+                }
+                .allowsHitTesting(false)
+                .transition(.opacity)
+            }
             if page.isLoading {
                 LoadingOverlay(gear: registerGearTap)
             }
             if let reason = page.errorReason {
-                ErrorOverlay(url: settings.hideErrorUrl ? nil : page.reloadURL ?? url, reason: reason,
+                ErrorOverlay(url: settings.hideErrorUrl ? nil : page.reloadURL ?? content.url, reason: reason,
                              autoReload: settings.autoReload, reload: page.reload, gear: registerGearTap)
             }
         }
         .alert("End the current session?", isPresented: $confirmsSessionReset) {
             Button("Cancel", role: .cancel) {}
-            Button("Reset session", role: .destructive) { page.resetSession(home: url) }
+            Button("Reset session", role: .destructive) { page.resetSession(home: content.url) }
         } message: {
             Text("This clears cookies, cache and stored data of the web page, then returns to the start page.")
         }
@@ -66,15 +94,33 @@ struct KioskScreen: View {
         .onChange(of: settings.inactivityResetOnNav) { page.inactivityResetOnNav = $0 }
         // Leaving the settings counts as activity: the timer starts again from there.
         .onChange(of: paused) { _ in page.noteActivity() }
-        .onReceive(tick) { now in checkInactivity(now) }
+        .onReceive(tick) { now in
+            updateContent(now)
+            checkInactivity(now)
+        }
+        .onAppear { updateContent(Date(), force: true) }
+        .onChange(of: scheduleSignature) { _ in updateContent(Date(), force: true) }
         // A certificate just trusted in the settings: load the page again.
         .onChange(of: certificates.trusted.count) { _ in if page.errorReason != nil { page.reload() } }
         .onChange(of: settings.returnTapCount) { _ in updateTapRules() }
         .onChange(of: settings.returnTapTimeout) { _ in updateTapRules() }
     }
 
+    /// Changes when a setting of the planner, the rotation or the main page changes.
+    private var scheduleSignature: String {
+        let events = (try? JSONEncoder().encode(settings.plannerEvents)).map { $0.base64EncodedString() } ?? ""
+        return [url.absoluteString, "\(settings.rotationEnabled)", settings.rotationList.joined(separator: " "),
+                "\(settings.rotationInterval)", "\(settings.plannerEnabled)", events].joined(separator: "|")
+    }
+
+    private func updateContent(_ now: Date, force: Bool = false) {
+        content.update(now: now, start: url, rotation: settings.rotation, plannerEnabled: settings.plannerEnabled,
+                       events: settings.plannerEvents, lastTouch: page.lastActivity, force: force)
+    }
+
     private func checkInactivity(_ now: Date) {
-        guard !paused, page.errorReason == nil else { return }
+        // Android: no inactivity return while the rotation or a planner event drives the page.
+        guard !paused, page.errorReason == nil, !content.isScheduled else { return }
         let rules = InactivityReturn.Rules(enabled: settings.inactivityEnabled,
                                            delay: TimeInterval(settings.inactivityDelay),
                                            clearCache: settings.inactivityClearCache,
