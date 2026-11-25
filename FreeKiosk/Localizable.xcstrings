@@ -58,6 +58,16 @@
         }
       }
     },
+    "Activate screensaver after a period of inactivity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer l'économiseur d'écran après une période d'inactivité"
+          }
+        }
+      }
+    },
     "Active": {
       "localizations": {
         "fr": {
@@ -528,6 +538,16 @@
         }
       }
     },
+    "Dim Only (default)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assombrissement seul (par défaut)"
+          }
+        }
+      }
+    },
     "Disable Overscroll Effect": {
       "localizations": {
         "fr": {
@@ -624,6 +644,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activer les URL planifiées"
+          }
+        }
+      }
+    },
+    "Enable Screensaver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer l'économiseur d'écran"
           }
         }
       }
@@ -1018,6 +1048,16 @@
         }
       }
     },
+    "Inactivity Delay": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délai d'inactivité"
+          }
+        }
+      }
+    },
     "Inactivity Return": {
       "localizations": {
         "fr": {
@@ -1064,6 +1104,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sauvegarde invalide"
+          }
+        }
+      }
+    },
+    "Invalid URL. Enter a full URL starting with https:// or http://": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL invalide. Entrez une URL complète commençant par https:// ou http://"
+          }
+        }
+      }
+    },
+    "Just dim the brightness (current behavior)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assombrit simplement la luminosité (comportement actuel)"
           }
         }
       }
@@ -1628,6 +1688,66 @@
         }
       }
     },
+    "Screen brightness when screensaver is active": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luminosité de l'écran quand l'économiseur d'écran est actif"
+          }
+        }
+      }
+    },
+    "Screensaver": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Économiseur d'écran"
+          }
+        }
+      }
+    },
+    "Screensaver Brightness": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luminosité de l'économiseur d'écran"
+          }
+        }
+      }
+    },
+    "Screensaver Brightness is below 10%. Raise it (see slider below) so the content is visible, or switch to Dim Only.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La luminosité de l'économiseur d'écran est inférieure à 10 %. Augmentez-la (voir le curseur ci-dessous) pour que le contenu soit visible, ou passez en Assombrissement seul."
+          }
+        }
+      }
+    },
+    "Screensaver Style": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Style de l'économiseur d'écran"
+          }
+        }
+      }
+    },
+    "Screensaver URL": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL de l'économiseur d'écran"
+          }
+        }
+      }
+    },
     "Scroll to Top on Start Page": {
       "localizations": {
         "fr": {
@@ -1744,6 +1864,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Affiche un petit bouton en bas à gauche pour les tablettes partagées. Après confirmation, il efface les cookies, le cache et les données web, puis revient à l'URL de départ."
+          }
+        }
+      }
+    },
+    "Show a web page (clock, dashboard, HTML)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher une page web (horloge, tableau de bord, HTML)"
           }
         }
       }
@@ -1958,6 +2088,16 @@
         }
       }
     },
+    "The page is shown read-only; tap anywhere to wake": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La page est affichée en lecture seule ; toucher n'importe où pour réveiller"
+          }
+        }
+      }
+    },
     "The page shown full screen by the kiosk.": {
       "localizations": {
         "fr": {
@@ -2044,6 +2184,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Délai entre chaque changement d'URL (minimum 5 secondes)"
+          }
+        }
+      }
+    },
+    "Time in minutes before screensaver activates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps en minutes avant l'activation de l'économiseur d'écran"
           }
         }
       }

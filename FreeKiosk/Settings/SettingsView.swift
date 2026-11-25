@@ -243,6 +243,36 @@ private struct DisplayTab: View {
                            hint: "Prevent pinch-to-zoom and double-tap zoom on the web page. The admin zoom level above still applies.",
                            isOn: $draft.disableUserZoom)
         }
+        SettingsSection(title: "Screensaver", icon: "moon.zzz.fill") {
+            SettingsSwitch(label: "Enable Screensaver", hint: "Activate screensaver after a period of inactivity",
+                           isOn: $draft.screensaverEnabled)
+            if draft.screensaverEnabled {
+                SettingsModeSelector(label: "Screensaver Style",
+                                     options: [(.dim, "Dim Only (default)", "sun.min"), (.url, "Web Page", "globe")],
+                                     hint: draft.screensaverType == .dim
+                                         ? "Just dim the brightness (current behavior)"
+                                         : "Show a web page (clock, dashboard, HTML)",
+                                     selection: $draft.screensaverType)
+                if draft.screensaverType == .url {
+                    SettingsInput(label: "Screensaver URL", placeholder: "https://example.com",
+                                  hint: "The page is shown read-only; tap anywhere to wake",
+                                  error: !draft.screensaverURL.isEmpty && KioskSettings.normalizedURL(draft.screensaverURL) == nil
+                                      ? "Invalid URL. Enter a full URL starting with https:// or http://" : nil,
+                                  keyboard: .URL, text: $draft.screensaverURL)
+                }
+                SettingsSlider(label: "Screensaver Brightness", hint: "Screen brightness when screensaver is active",
+                               range: 0...1, step: 0.05, presets: [0, 0.05, 0.1],
+                               format: { "\(Int(($0 * 100).rounded()))%" }, value: $draft.screensaverBrightness)
+                if draft.screensaverType == .url && draft.screensaverBrightness < 0.1 {
+                    SettingsInfoBox(kind: .warning, text: "Screensaver Brightness is below 10%. Raise it (see slider below) so the content is visible, or switch to Dim Only.")
+                }
+                SettingsSlider(label: "Inactivity Delay", hint: "Time in minutes before screensaver activates",
+                               range: 1...120, step: 1, presets: [1, 5, 10, 30],
+                               format: { "\(Int($0)) min" },
+                               value: Binding(get: { Double(draft.screensaverInactivityDelay) / 60_000 },
+                                              set: { draft.screensaverInactivityDelay = Int($0 * 60_000) }))
+            }
+        }
         SettingsSection(title: "Page Edges", icon: "arrow.up.and.down") {
             SettingsSwitch(label: "Disable Overscroll Effect",
                            hint: "Remove the elastic stretch shown when dragging past the top or bottom of a page.",

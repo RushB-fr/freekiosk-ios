@@ -122,6 +122,16 @@ enum KioskBackup {
                 settings.plannerEvents = events
                 return true
             }),
+            bool("@screensaver_enabled", \.screensaverEnabled),
+            bool("@screensaver_inactivity_enabled", \.screensaverInactivityEnabled),
+            int("@screensaver_inactivity_delay", \.screensaverInactivityDelay),
+            double("@screensaver_brightness", \.screensaverBrightness),
+            Field(key: "@screensaver_type", read: { $0.screensaverType.rawValue }, write: { settings, text in
+                guard let type = ScreensaverType(rawValue: text) else { return false } // "video": not on iOS
+                settings.screensaverType = type
+                return true
+            }),
+            Field(key: "@screensaver_url", read: { $0.screensaverURL }, write: { $0.screensaverURL = $1; return true }),
             bool("@kiosk_url_filter_enabled", \.urlFilterEnabled),
             Field(key: "@kiosk_url_filter_mode", read: { $0.urlFilterMode.rawValue }, write: { settings, text in
                 guard let mode = UrlFilter.Mode(rawValue: text) else { return false }

@@ -30,6 +30,12 @@ struct SettingsDraft: Equatable {
     var basicAuthUsername: String
     var basicAuthPassword: String
     var urlFilterEnabled: Bool
+    var screensaverEnabled: Bool
+    var screensaverInactivityEnabled: Bool
+    var screensaverInactivityDelay: Int
+    var screensaverBrightness: Double
+    var screensaverType: ScreensaverType
+    var screensaverURL: String
     var rotationEnabled: Bool
     var rotationList: [String]
     var rotationInterval: Int
@@ -71,6 +77,12 @@ struct SettingsDraft: Equatable {
         basicAuthUsername = settings.basicAuthUsername
         basicAuthPassword = settings.basicAuthPassword
         urlFilterEnabled = settings.urlFilterEnabled
+        screensaverEnabled = settings.screensaverEnabled
+        screensaverInactivityEnabled = settings.screensaverInactivityEnabled
+        screensaverInactivityDelay = settings.screensaverInactivityDelay
+        screensaverBrightness = settings.screensaverBrightness
+        screensaverType = settings.screensaverType
+        screensaverURL = settings.screensaverURL
         rotationEnabled = settings.rotationEnabled
         rotationList = settings.rotationList
         rotationInterval = settings.rotationInterval
@@ -118,6 +130,12 @@ struct SettingsDraft: Equatable {
         settings.setBasicAuthPassword(basicAuthPassword)
         settings.basicAuthUsername = basicAuthUsername.trimmingCharacters(in: .whitespacesAndNewlines)
         settings.urlFilterEnabled = urlFilterEnabled
+        settings.screensaverEnabled = screensaverEnabled
+        settings.screensaverInactivityEnabled = screensaverInactivityEnabled
+        settings.screensaverInactivityDelay = screensaverInactivityDelay
+        settings.screensaverBrightness = screensaverBrightness
+        settings.screensaverType = screensaverType
+        settings.screensaverURL = screensaverURL
         settings.rotationEnabled = rotationEnabled
         settings.rotationList = rotationList
         settings.rotationInterval = rotationInterval

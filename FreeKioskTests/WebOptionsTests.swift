@@ -113,3 +113,25 @@ final class BasicAuthTests: XCTestCase {
         XCTAssertFalse(String(data: try KioskBackup.export(restarted), encoding: .utf8)!.contains("s3cret"))
     }
 }
+
+final class ScreensaverTests: XCTestCase {
+    func testStartsAfterTheDelayOnlyWhenEnabled() {
+        XCTAssertFalse(Screensaver.shouldStart(enabled: true, inactivityEnabled: true, delayMilliseconds: 600_000, idle: 599))
+        XCTAssertTrue(Screensaver.shouldStart(enabled: true, inactivityEnabled: true, delayMilliseconds: 600_000, idle: 600))
+        XCTAssertFalse(Screensaver.shouldStart(enabled: false, inactivityEnabled: true, delayMilliseconds: 5000, idle: 999))
+        XCTAssertFalse(Screensaver.shouldStart(enabled: true, inactivityEnabled: false, delayMilliseconds: 5000, idle: 999))
+    }
+
+    @MainActor
+    func testDefaultsMatchAndroid() throws {
+        let name = "Screensaver-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let settings = KioskSettings(defaults: defaults, secrets: InMemorySecretStore())
+        XCTAssertFalse(settings.screensaverEnabled)
+        XCTAssertTrue(settings.screensaverInactivityEnabled)
+        XCTAssertEqual(settings.screensaverInactivityDelay, 600_000, "10 minutes")
+        XCTAssertEqual(settings.screensaverBrightness, 0)
+        XCTAssertEqual(settings.screensaverType, .dim)
+    }
+}

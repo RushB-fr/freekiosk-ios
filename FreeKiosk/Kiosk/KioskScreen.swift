@@ -9,6 +9,9 @@ struct KioskScreen: View {
     @StateObject private var page = KioskPage()
     @State private var taps = TapSequence(count: 5, timeout: 1.5)
     @State private var confirmsSessionReset = false
+    @State private var screensaverOn = false
+    /// Brightness before the screensaver, restored when it wakes.
+    @State private var brightnessBeforeScreensaver: CGFloat?
     /// Planner and rotation: which page to show now.
     @StateObject private var content: KioskContent
     /// The main page (`general.url`).
@@ -69,6 +72,12 @@ struct KioskScreen: View {
                 .allowsHitTesting(false)
                 .transition(.opacity)
             }
+            if screensaverOn {
+                ScreensaverOverlay(type: settings.screensaverType,
+                                   url: KioskSettings.normalizedURL(settings.screensaverURL),
+                                   brightness: settings.screensaverBrightness,
+                                   wake: wakeScreensaver)
+            }
             if page.isLoading {
                 LoadingOverlay(gear: registerGearTap)
             }
@@ -97,7 +106,10 @@ struct KioskScreen: View {
         .onReceive(tick) { now in
             updateContent(now)
             checkInactivity(now)
+            checkScreensaver(now)
         }
+        // Opening the settings (through the gesture) wakes the screen.
+        .onChange(of: paused) { if $0 { wakeScreensaver() } }
         .onAppear { updateContent(Date(), force: true) }
         .onChange(of: scheduleSignature) { _ in updateContent(Date(), force: true) }
         // A certificate just trusted in the settings: load the page again.
@@ -116,6 +128,25 @@ struct KioskScreen: View {
     private func updateContent(_ now: Date, force: Bool = false) {
         content.update(now: now, start: url, rotation: settings.rotation, plannerEnabled: settings.plannerEnabled,
                        events: settings.plannerEvents, lastTouch: page.lastActivity, force: force)
+    }
+
+    private func checkScreensaver(_ now: Date) {
+        guard !screensaverOn, !paused else { return }
+        guard Screensaver.shouldStart(enabled: settings.screensaverEnabled,
+                                      inactivityEnabled: settings.screensaverInactivityEnabled,
+                                      delayMilliseconds: settings.screensaverInactivityDelay,
+                                      idle: now.timeIntervalSince(page.lastActivity)) else { return }
+        brightnessBeforeScreensaver = Screensaver.brightness
+        Screensaver.brightness = CGFloat(settings.screensaverBrightness)
+        screensaverOn = true
+    }
+
+    private func wakeScreensaver() {
+        guard screensaverOn else { return }
+        screensaverOn = false
+        Screensaver.brightness = settings.brightnessManagement
+            ? CGFloat(settings.defaultBrightness) : brightnessBeforeScreensaver
+        page.noteActivity()
     }
 
     private func checkInactivity(_ now: Date) {

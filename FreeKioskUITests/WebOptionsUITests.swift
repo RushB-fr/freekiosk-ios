@@ -21,6 +21,7 @@ final class WebOptionsUITests: XCTestCase {
         "/r1": (page("<h1>ROTATION ONE</h1>"), false),
         "/r2": (page("<h1>ROTATION TWO</h1>"), false),
         "/planned": (page("<h1>PLANNED PAGE</h1>"), false),
+        "/saver": (page("<h1>SCREENSAVER PAGE</h1>"), false),
     ]
 
     private static func page(_ body: String) -> String {
@@ -159,6 +160,26 @@ final class WebOptionsUITests: XCTestCase {
         XCTAssertTrue(pageText("PLANNED PAGE").waitForExistence(timeout: 10), "the active event wins over the main URL")
         sleep(3)
         XCTAssertFalse(pageText("START PAGE").exists, "and stays on it")
+    }
+
+    // #21
+    func testScreensaverStartsAfterInactivityAndWakesOnTouch() {
+        startKiosk("/", ["general.screensaver.enabled": "YES", "general.screensaver.inactivityDelay": "5000"])
+        XCTAssertTrue(pageText("START PAGE").waitForExistence(timeout: 10))
+        let saver = app.descendants(matching: .any)["screensaver"]
+        XCTAssertTrue(saver.waitForExistence(timeout: 15), "starts after 5 s without touch")
+        saver.tap()
+        XCTAssertTrue(saver.waitForNonExistence(timeout: 5), "the first touch wakes it")
+        XCTAssertTrue(pageText("START PAGE").exists, "the kiosk page is back, unchanged")
+    }
+
+    // #21
+    func testWebPageScreensaver() {
+        startKiosk("/", ["general.screensaver.enabled": "YES", "general.screensaver.inactivityDelay": "5000",
+                         "general.screensaver.type": "url", "general.screensaver.url": server.url("/saver"),
+                         "general.screensaver.brightness": "0.5"])
+        XCTAssertTrue(pageText("START PAGE").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.webViews.staticTexts["SCREENSAVER PAGE"].waitForExistence(timeout: 15))
     }
 
     // #45

@@ -8,6 +8,11 @@ enum ZoomMode: String, CaseIterable {
     case fit
 }
 
+/// Screensaver style (`general.screensaver.type`). Android's `video` is not supported on iOS yet.
+enum ScreensaverType: String, CaseIterable {
+    case dim, url
+}
+
 /// Screen orientation of the kiosk, as on Android (`general.screenOrientation`).
 enum ScreenOrientation: String, CaseIterable {
     case auto, portrait, landscape
@@ -56,6 +61,12 @@ final class KioskSettings: ObservableObject {
         static let rotationResumeDelay = "general.urlRotation.resumeDelay"
         static let plannerEnabled = "general.urlPlanner.enabled"
         static let plannerEvents = "general.urlPlanner.events"
+        static let screensaverEnabled = "general.screensaver.enabled"
+        static let screensaverInactivityEnabled = "general.screensaver.inactivityEnabled"
+        static let screensaverInactivityDelay = "general.screensaver.inactivityDelay"
+        static let screensaverBrightness = "general.screensaver.brightness"
+        static let screensaverType = "general.screensaver.type"
+        static let screensaverURL = "general.screensaver.url"
         static let urlFilterEnabled = "security.urlFilter.enabled"
         static let urlFilterMode = "security.urlFilter.mode"
         static let urlFilterList = "security.urlFilter.list"
@@ -202,6 +213,30 @@ final class KioskSettings: ObservableObject {
                     resumeDelay: TimeInterval(rotationResumeDelay))
     }
 
+    // Screensaver (`general.screensaver`), Android defaults: 10 min of inactivity, black (0).
+    @Published var screensaverEnabled: Bool { didSet { defaults.set(screensaverEnabled, forKey: Key.screensaverEnabled) } }
+    @Published var screensaverInactivityEnabled: Bool {
+        didSet { defaults.set(screensaverInactivityEnabled, forKey: Key.screensaverInactivityEnabled) }
+    }
+    /// Milliseconds, as on Android.
+    @Published var screensaverInactivityDelay: Int {
+        didSet {
+            let clamped = max(5000, screensaverInactivityDelay)
+            guard clamped == screensaverInactivityDelay else { screensaverInactivityDelay = clamped; return }
+            defaults.set(screensaverInactivityDelay, forKey: Key.screensaverInactivityDelay)
+        }
+    }
+    /// Screen brightness while the screensaver shows, 0...1.
+    @Published var screensaverBrightness: Double {
+        didSet {
+            let clamped = min(max(screensaverBrightness, 0), 1)
+            guard clamped == screensaverBrightness else { screensaverBrightness = clamped; return }
+            defaults.set(screensaverBrightness, forKey: Key.screensaverBrightness)
+        }
+    }
+    @Published var screensaverType: ScreensaverType { didSet { defaults.set(screensaverType.rawValue, forKey: Key.screensaverType) } }
+    @Published var screensaverURL: String { didSet { defaults.set(screensaverURL, forKey: Key.screensaverURL) } }
+
     @Published var urlFilterEnabled: Bool { didSet { defaults.set(urlFilterEnabled, forKey: Key.urlFilterEnabled) } }
     @Published var urlFilterMode: UrlFilter.Mode { didSet { defaults.set(urlFilterMode.rawValue, forKey: Key.urlFilterMode) } }
     /// Glob patterns (`*` = any characters).
@@ -284,6 +319,12 @@ final class KioskSettings: ObservableObject {
         let eventsData = defaults.data(forKey: Key.plannerEvents)
             ?? defaults.string(forKey: Key.plannerEvents).map { Data($0.utf8) }
         plannerEvents = eventsData.flatMap { try? JSONDecoder().decode([ScheduledEvent].self, from: $0) } ?? []
+        screensaverEnabled = defaults.boolValue(Key.screensaverEnabled) ?? false
+        screensaverInactivityEnabled = defaults.boolValue(Key.screensaverInactivityEnabled) ?? true
+        screensaverInactivityDelay = max(5000, defaults.intValue(Key.screensaverInactivityDelay) ?? 600_000)
+        screensaverBrightness = min(max(defaults.doubleValue(Key.screensaverBrightness) ?? 0, 0), 1)
+        screensaverType = defaults.string(forKey: Key.screensaverType).flatMap(ScreensaverType.init) ?? .dim
+        screensaverURL = defaults.string(forKey: Key.screensaverURL) ?? ""
         urlFilterEnabled = defaults.boolValue(Key.urlFilterEnabled) ?? false
         urlFilterMode = defaults.string(forKey: Key.urlFilterMode).flatMap(UrlFilter.Mode.init) ?? .blacklist
         urlFilterList = defaults.stringArray(forKey: Key.urlFilterList) ?? []
@@ -347,6 +388,14 @@ final class KioskSettings: ObservableObject {
                 "screenOrientation": screenOrientation.rawValue,
                 // The password is sensitive: never in the config (Android sends it apart).
                 "httpBasicAuth": ["username": basicAuthUsername],
+                "screensaver": [
+                    "enabled": screensaverEnabled,
+                    "inactivityEnabled": screensaverInactivityEnabled,
+                    "inactivityDelay": screensaverInactivityDelay,
+                    "brightness": screensaverBrightness,
+                    "type": screensaverType.rawValue,
+                    "url": screensaverURL,
+                ],
                 "urlRotation": [
                     "enabled": rotationEnabled,
                     "list": rotationList,
