@@ -42,7 +42,9 @@ struct SettingsView: View {
                         switch tab {
                         case .general: GeneralTab(draft: binding, showsURLError: showsURLError)
                         case .display: DisplayTab(draft: binding)
-                        case .security: SecurityTab(draft: binding, guidedAccess: guidedAccess, changePIN: { changingPIN = true })
+                        case .security:
+                            SecurityTab(draft: binding, guidedAccess: guidedAccess, changePIN: { changingPIN = true })
+                            BackupSection { draft = SettingsDraft(settings) }
                         }
                         footer
                     }
@@ -349,5 +351,90 @@ private struct CertificateDetails: View {
                 .textSelection(.enabled)
         }
         .padding(.top, Spacing.xs)
+    }
+}
+
+/// Backup & Restore (#46), in the Android file format (see `KioskBackup`). Exports the saved
+/// settings; a restore applies at once and refreshes the values being edited.
+private struct BackupSection: View {
+    @EnvironmentObject private var settings: KioskSettings
+    let onRestored: () -> Void
+
+    @State private var exportFile: URL?
+    @State private var choosingFile = false
+    @State private var pendingRestore: Data?
+    @State private var result: RestoreResult?
+
+    enum RestoreResult: Identifiable {
+        case restored(KioskBackup.ImportResult)
+        case invalid
+        var id: String { if case .invalid = self { "invalid" } else { "restored" } }
+    }
+
+    var body: some View {
+        SettingsSection(title: "Backup & Restore", icon: "externaldrive") {
+            Text("Save the settings to a file, or load a file saved on another iPhone, iPad or Android device. The PIN is never saved in the file.")
+                .textStyle(Typography.hint)
+                .padding(.bottom, Spacing.md)
+            // Stacked: side by side, two primary buttons (min. 200 pt each) overflow an iPhone screen.
+            VStack(spacing: Spacing.md) {
+                if let exportFile {
+                    ShareLink(item: exportFile) {
+                        Label("Export", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.primary)
+                    .accessibilityIdentifier("exportBackup")
+                }
+                Button { choosingFile = true } label: {
+                    Label("Import", systemImage: "square.and.arrow.down").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.primary)
+                .accessibilityIdentifier("importBackup")
+            }
+        }
+        .onAppear(perform: writeExportFile)
+        .fileImporter(isPresented: $choosingFile, allowedContentTypes: [.json]) { picked in
+            guard case .success(let url) = picked else { return }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            pendingRestore = try? Data(contentsOf: url)
+            if pendingRestore == nil { result = .invalid }
+        }
+        .alert("Restore Configuration", isPresented: Binding(get: { pendingRestore != nil },
+                                                             set: { if !$0 { pendingRestore = nil } })) {
+            Button("Cancel", role: .cancel) { pendingRestore = nil }
+            Button("Restore") { restore() }
+        } message: {
+            Text("This will replace all current settings with the backup.\n\nAre you sure you want to continue?")
+        }
+        .alert(item: $result) { result in
+            switch result {
+            case .invalid:
+                Alert(title: Text("Invalid Backup"), message: Text("The selected file is not a valid FreeKiosk backup."))
+            case .restored(let done):
+                Alert(title: Text("Restore Complete"),
+                      message: Text(done.hadPIN
+                          ? "Configuration restored successfully!\n\nThe PIN was not imported: the current PIN stays."
+                          : "Configuration restored successfully!"))
+            }
+        }
+    }
+
+    private func writeExportFile() {
+        guard let data = try? KioskBackup.export(settings) else { return }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(KioskBackup.fileName())
+        if (try? data.write(to: url, options: .atomic)) != nil { exportFile = url }
+    }
+
+    private func restore() {
+        guard let data = pendingRestore else { return }
+        pendingRestore = nil
+        if let done = try? KioskBackup.import(data, into: settings) {
+            onRestored()
+            writeExportFile()
+            result = .restored(done)
+        } else {
+            result = .invalid
+        }
     }
 }

@@ -188,6 +188,16 @@
         }
       }
     },
+    "Backup & Restore": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde et restauration"
+          }
+        }
+      }
+    },
     "Brightness": {
       "localizations": {
         "fr": {
@@ -264,6 +274,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vider le cache de la WebView en revenant à la page de démarrage (rechargement complet)"
+          }
+        }
+      }
+    },
+    "Configuration restored successfully!": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration restaurée avec succès !"
+          }
+        }
+      }
+    },
+    "Configuration restored successfully!\n\nThe PIN was not imported: the current PIN stays.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration restaurée avec succès !\n\nLe code PIN n'a pas été importé : le code PIN actuel est conservé."
           }
         }
       }
@@ -414,6 +444,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saisissez votre code PIN"
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter"
           }
         }
       }
@@ -608,6 +648,16 @@
         }
       }
     },
+    "Import": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer"
+          }
+        }
+      }
+    },
     "In Options, turn off Side Button and Volume Buttons, keep Touch on, check FreeKiosk Settings, then tap Start.": {
       "localizations": {
         "fr": {
@@ -664,6 +714,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Code PIN incorrect. 1 tentative restante"
+          }
+        }
+      }
+    },
+    "Invalid Backup": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde invalide"
           }
         }
       }
@@ -978,6 +1038,36 @@
         }
       }
     },
+    "Restore": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        }
+      }
+    },
+    "Restore Complete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restauration terminée"
+          }
+        }
+      }
+    },
+    "Restore Configuration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer la configuration"
+          }
+        }
+      }
+    },
     "Return to Start Page on Inactivity": {
       "localizations": {
         "fr": {
@@ -994,6 +1084,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "Save the settings to a file, or load a file saved on another iPhone, iPad or Android device. The PIN is never saved in the file.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez les réglages dans un fichier, ou chargez un fichier enregistré sur un autre iPhone, iPad ou appareil Android. Le code PIN n'est jamais enregistré dans le fichier."
           }
         }
       }
@@ -1288,6 +1388,16 @@
         }
       }
     },
+    "The selected file is not a valid FreeKiosk backup.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier sélectionné n'est pas une sauvegarde FreeKiosk valide."
+          }
+        }
+      }
+    },
     "The settings are protected by the administrator PIN.": {
       "localizations": {
         "fr": {
@@ -1324,6 +1434,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cela efface les cookies, le cache et les données stockées de la page web, puis revient à la page de départ."
+          }
+        }
+      }
+    },
+    "This will replace all current settings with the backup.\n\nAre you sure you want to continue?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceci remplacera tous les réglages actuels par la sauvegarde.\n\nVoulez-vous vraiment continuer ?"
           }
         }
       }
