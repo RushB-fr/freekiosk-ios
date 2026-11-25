@@ -8,13 +8,8 @@ final class CertificateUITests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-uiTestingReset",
                                "-general.url", "https://self-signed.badssl.com/", "-security.returnTapTimeout", "5000"]
         app.launch()
-        for _ in 0..<2 {
-            let field = app.secureTextFields["pinField"]
-            XCTAssertTrue(field.waitForExistence(timeout: 5))
-            field.tap()
-            field.typeText("4821")
-            app.buttons["validatePIN"].tap()
-        }
+        app.enterPIN("4821")
+        app.enterPIN("4821")
         app.buttons["Start the Kiosk"].tap()
 
         XCTAssertTrue(app.staticTexts["Loading Error"].waitForExistence(timeout: 20))
@@ -24,9 +19,7 @@ final class CertificateUITests: XCTestCase {
         }
 
         for _ in 0..<5 { app.buttons["settingsGear"].tap() }
-        let field = app.secureTextFields["pinField"]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap(); field.typeText("4821"); app.buttons["validatePIN"].tap()
+        app.enterPIN("4821")
 
         let trust = app.buttons["trustCertificate"]
         XCTAssertTrue(trust.waitForExistence(timeout: 5), "the refused certificate is offered in General")

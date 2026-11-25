@@ -60,3 +60,20 @@ struct BrandLogo: View {
             .accessibilityLabel("FreeKiosk")
     }
 }
+
+/// Centres its content vertically, and scrolls when it does not fit (iPhone in landscape, keyboard
+/// open): forms must never be cut off.
+struct CenteredScrollView<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        GeometryReader { geometry in
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: geometry.size.height)
+            }
+            .scrollDismissesKeyboard(.interactively)
+        }
+    }
+}

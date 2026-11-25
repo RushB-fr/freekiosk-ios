@@ -20,6 +20,8 @@ struct PinView: View {
     @State private var lockedUntil: Date?
     @FocusState private var focused: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
+    /// Compact height (iPhone in landscape): no logo, the form needs the room.
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     private var title: LocalizedStringKey {
         switch mode {
@@ -38,6 +40,7 @@ struct PinView: View {
     var body: some View {
         ZStack {
             Colors.background.ignoresSafeArea()
+            CenteredScrollView {
             VStack(spacing: 0) {
                 if let lockedUntil {
                     LockoutBox(until: lockedUntil) { self.lockedUntil = pinStore.lockedUntil }
@@ -53,6 +56,7 @@ struct PinView: View {
             }
             .padding(Spacing.screenVertical)
             .frame(maxWidth: 420)
+            }
         }
         // On iPad the keyboard never reaches the centred form: keep it still, so the Validate
         // button does not move under the finger while the keyboard animates.
@@ -65,8 +69,10 @@ struct PinView: View {
 
     private var form: some View {
         VStack(spacing: 0) {
-            BrandLogo(size: 64)
-                .padding(.bottom, Spacing.lg)
+            if verticalSizeClass != .compact {
+                BrandLogo(size: 64)
+                    .padding(.bottom, Spacing.lg)
+            }
             Text(title)
                 .textStyle(TextStyle(size: FontSizes.xxxl, weight: .bold, color: Colors.textPrimary))
                 .padding(.bottom, Spacing.md)

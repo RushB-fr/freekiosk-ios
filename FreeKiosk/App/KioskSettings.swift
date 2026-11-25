@@ -349,7 +349,6 @@ final class KioskSettings: ObservableObject {
     var webViewIdentity: String {
         [startURL?.absoluteString ?? "", "\(zoomLevel)", zoomMode.rawValue, "\(disableUserZoom)",
          "\(disableOverscroll)", customUserAgent, "\(pullToRefresh)",
-         basicAuthUsername, "\(basicAuthRevision)",
          "\(urlFilterEnabled)", urlFilterMode.rawValue, urlFilterList.joined(separator: " "),
          "\(urlFilterShowFeedback)"].joined(separator: "|")
     }

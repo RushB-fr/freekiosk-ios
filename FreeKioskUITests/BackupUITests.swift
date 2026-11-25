@@ -8,13 +8,9 @@ final class BackupUITests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-uiTestingReset",
                                "-general.url", "http://127.0.0.1:9/"]
         app.launch()
-        for _ in 0..<2 {
-            let field = app.secureTextFields["pinField"]
-            XCTAssertTrue(field.waitForExistence(timeout: 5))
-            field.tap()
-            field.typeText("4821")
-            app.buttons["validatePIN"].tap()
-        }
+        app.enterPIN("4821")
+        app.enterPIN("4821")
+        XCTAssertTrue(app.buttons["Open Settings First"].waitForExistence(timeout: 10))
         app.buttons["Open Settings First"].tap()
         app.buttons["Security"].tap()
 

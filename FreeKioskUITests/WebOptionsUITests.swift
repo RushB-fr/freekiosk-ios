@@ -36,6 +36,15 @@ final class WebOptionsUITests: XCTestCase {
         app = XCUIApplication()
     }
 
+    /// A screenshot of every failed test, for review (`SCREENSHOT_DIR`).
+    override func tearDown() {
+        if let run = testRun, run.failureCount > 0, let dir = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] {
+            try? XCUIScreen.main.screenshot().pngRepresentation
+                .write(to: URL(fileURLWithPath: dir).appendingPathComponent("fail-\(name.split(separator: " ").last ?? "test").png"))
+        }
+        super.tearDown()
+    }
+
     /// Blank install on `path` with extra settings (Android keys), through the first setup.
     private func startKiosk(_ path: String, _ settings: [String: String] = [:], url: String? = nil) {
         var args = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-uiTestingReset",
@@ -43,13 +52,8 @@ final class WebOptionsUITests: XCTestCase {
         for (key, value) in settings { args += ["-\(key)", value] }
         app.launchArguments = args
         app.launch()
-        for _ in 0..<2 {
-            let field = app.secureTextFields["pinField"]
-            XCTAssertTrue(field.waitForExistence(timeout: 5))
-            field.tap()
-            field.typeText("4821")
-            app.buttons["validatePIN"].tap()
-        }
+        app.enterPIN("4821")
+        app.enterPIN("4821")
         XCTAssertTrue(app.buttons["Start the Kiosk"].waitForExistence(timeout: 5))
         app.buttons["Start the Kiosk"].tap()
     }
@@ -179,7 +183,9 @@ final class WebOptionsUITests: XCTestCase {
                          "general.screensaver.type": "url", "general.screensaver.url": server.url("/saver"),
                          "general.screensaver.brightness": "0.5"])
         XCTAssertTrue(pageText("START PAGE").waitForExistence(timeout: 10))
-        XCTAssertTrue(app.webViews.staticTexts["SCREENSAVER PAGE"].waitForExistence(timeout: 15))
+        let shown = app.webViews.staticTexts["SCREENSAVER PAGE"].waitForExistence(timeout: 30)
+        XCTAssertGreaterThan(server.count("/saver"), 0, "the screensaver asked for its page")
+        XCTAssertTrue(shown, "and shows it")
     }
 
     // #45

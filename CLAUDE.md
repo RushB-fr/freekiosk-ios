@@ -21,21 +21,25 @@ make test       # unit and UI tests on a simulator, like CI
 
 Full Mac setup (signing, running on a device): [`docs/development.md`](docs/development.md).
 
-Most of the team works on Windows: CI (`.github/workflows/ci.yml`, macOS runner) is the
-compiler. Every change goes through a PR and must pass CI before review.
+Build and test on a Mac, locally: the GitHub Actions workflow is disabled and must not be relied
+on. Every change goes through a PR; run the unit and UI tests on an iPhone **and** an iPad
+simulator first, one run at a time (concurrent runs overload the Mac and make UI tests flaky).
+UI strings are localized (`Localizable.xcstrings`, English + French): reuse the Android
+`fr.json` translation when the English text is the same.
 
 ## Layout
 
 | Path | Content |
 |---|---|
 | `FreeKiosk/App/` | App entry point, root view, settings storage |
-| `FreeKiosk/Kiosk/` | The kiosk web view, its loading and error screens, injected scripts |
-| `FreeKiosk/Security/` | Admin PIN (PBKDF2, Keychain), secret tap gesture, PIN screen |
-| `FreeKiosk/Settings/` | Settings screen (tabs and cards, as on Android) |
+| `FreeKiosk/Kiosk/` | The kiosk web view, loading/error screens, injected scripts, URL filter, planner and rotation, inactivity, screensaver |
+| `FreeKiosk/Security/` | Admin PIN (PBKDF2, Keychain), secret tap gesture, PIN screen, Guided Access, trusted certificates |
+| `FreeKiosk/Settings/` | Settings screen (tabs and cards, as on Android), backup and restore in the Android file format |
 | `FreeKiosk/Setup/` | First-launch setup |
 | `FreeKiosk/Theme/` | Design tokens (colours, type, spacing) and shared components |
 | `FreeKioskTests/` | Unit tests (XCTest) |
-| `FreeKioskUITests/` | End-to-end UI tests (XCUITest): setup, PIN, secret gesture, settings |
+| `FreeKioskUITests/` | End-to-end UI tests (XCUITest) against their own HTTP server (`TestServer`) |
+| `tools/draw_logo.swift` | Redraws the logo as vector shapes for the app icon |
 
 ## Rules
 

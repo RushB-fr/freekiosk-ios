@@ -112,6 +112,9 @@ struct KioskScreen: View {
         .onChange(of: paused) { if $0 { wakeScreensaver() } }
         .onAppear { updateContent(Date(), force: true) }
         .onChange(of: scheduleSignature) { _ in updateContent(Date(), force: true) }
+        // New website credentials: one reload of the same web view (credentials are read at each
+        // challenge). Recreating the web view per changed field interrupted the authenticated retry.
+        .onChange(of: "\(settings.basicAuthUsername)|\(settings.basicAuthRevision)") { _ in page.reload() }
         // A certificate just trusted in the settings: load the page again.
         .onChange(of: certificates.trusted.count) { _ in if page.errorReason != nil { page.reload() } }
         .onChange(of: settings.returnTapCount) { _ in updateTapRules() }

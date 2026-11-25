@@ -6,14 +6,19 @@ struct SetupView: View {
     @EnvironmentObject private var settings: KioskSettings
     @State private var urlText = ""
     @State private var showsError = false
+    /// Compact height (iPhone in landscape): no logo, the form needs the room.
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         ZStack {
             Colors.background.ignoresSafeArea()
 
+            CenteredScrollView {
             VStack(spacing: 0) {
-                BrandLogo(size: 96)
-                    .padding(.bottom, Spacing.lg)
+                if verticalSizeClass != .compact {
+                    BrandLogo(size: 96)
+                        .padding(.bottom, Spacing.lg)
+                }
                 Text("FreeKiosk")
                     .textStyle(Typography.title)
                     .padding(.bottom, Spacing.sm)
@@ -44,6 +49,7 @@ struct SetupView: View {
             }
             .padding(Spacing.screenVertical)
             .frame(maxWidth: 480)
+            }
         }
     }
 

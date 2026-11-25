@@ -51,9 +51,18 @@ Guided Access and Autonomous Single App Mode cannot be tested in the Simulator: 
 
 ## Current state
 
-What works and what comes next is tracked in GitHub issues, one milestone per phase. The app
-today: first-launch URL screen, mandatory PIN, then the page full screen. Tap 5 times at the same
-spot (or 5 times on the gear of the loading/error screen) to open the PIN screen and the settings.
+Version 1.0: a standalone web kiosk, in English and French. First launch asks for the URL and a PIN,
+then explains how to get back to the settings (tap 5 times at the same spot, or 5 times on the gear
+of the loading/error screen, then the PIN).
+
+Settings, with the Android app's keys, defaults and backup format: zoom, brightness, user agent,
+auto reload, inactivity return, back button, session reset, pull to refresh, orientation (iPhone),
+website authentication, self-signed certificates, URL filter, URL rotation and planner, screensaver,
+tap gesture, PIN lockout, backup and restore.
+
+Not in 1.0: the FreeKiosk Cloud link (phases 2 and 3), supervised iPads (phase 5).
 
 Tests are signed ad hoc (`CODE_SIGN_IDENTITY=-`): an unsigned build cannot use the Keychain, so
-the PIN would not be stored and the UI tests would fail.
+the PIN would not be stored and the UI tests would fail. UI tests serve their own pages
+(`FreeKioskUITests/TestServer.swift`). Launch arguments are parsed as property lists: pass JSON text
+as a quoted plist string.

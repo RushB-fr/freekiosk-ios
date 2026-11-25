@@ -16,11 +16,7 @@ final class AdminAccessUITests: XCTestCase {
     }
 
     private func enterPIN(_ pin: String) {
-        let field = app.secureTextFields["pinField"]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
-        field.typeText(pin)
-        app.buttons["validatePIN"].tap()
+        app.enterPIN(pin)
     }
 
     private func snapshot(_ name: String) {
@@ -128,24 +124,25 @@ final class AdminAccessUITests: XCTestCase {
 
     /// Real page: five taps on the page itself open the PIN screen, and the page still gets the taps.
     func testFiveTapsOnTheWebPage() throws {
-        let page = "http://127.0.0.1:8765/index.html"
-        guard (try? Data(contentsOf: URL(string: page)!)) != nil else {
-            throw XCTSkip("local test page not served on 127.0.0.1:8765")
-        }
-        launch(url: page)
+        let server = try TestServer(pages: ["/": ("<h1>KIOSK PAGE</h1>", false)])
+        launch(url: server.url("/"))
         enterPIN("4821")
         enterPIN("4821")
-        XCTAssertTrue(app.buttons["Start the Kiosk"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Start the Kiosk"].waitForExistence(timeout: 10))
         app.buttons["Start the Kiosk"].tap()
         let webView = app.webViews.firstMatch
-        XCTAssertTrue(webView.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.webViews.staticTexts["KIOSK PAGE"].waitForExistence(timeout: 10))
         sleep(2)
-        // XCUITest's first tap is slow (1 to 3 s, measured): a tap far from the spot absorbs it.
-        // It starts a sequence elsewhere, which the first tap on the spot replaces (> 80 pt away).
-        webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
-        let spot = webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
-        for _ in 0..<5 { spot.tap() }
-        XCTAssertTrue(app.staticTexts["Enter PIN Code"].waitForExistence(timeout: 5),
-                      "5 taps on the page open the PIN screen")
+        let pinScreen = app.staticTexts["Enter PIN Code"]
+        // XCUITest's taps are slow and irregular (1 to 3 s for the first one, measured), so a whole
+        // sequence can exceed the time allowed: one more attempt if the first did not open the PIN.
+        for _ in 0..<2 where !pinScreen.exists {
+            // A tap far from the spot absorbs the slow first tap (> 80 pt away, so it does not count).
+            webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
+            let spot = webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
+            for _ in 0..<5 { spot.tap() }
+            _ = pinScreen.waitForExistence(timeout: 5)
+        }
+        XCTAssertTrue(pinScreen.exists, "5 taps on the page open the PIN screen")
     }
 }

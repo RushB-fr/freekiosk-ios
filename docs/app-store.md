@@ -1,0 +1,143 @@
+# App Store submission, version 1.0
+
+Everything needed to fill App Store Connect for the first release. Texts to paste are in English
+and French (the app ships both languages). Check every field against the build before submitting.
+
+## App information
+
+| Field | Value |
+|---|---|
+| Name | FreeKiosk (if taken: "FreeKiosk – Web Kiosk") |
+| Bundle ID | `com.freekiosk.ios` |
+| SKU | `freekiosk-ios` |
+| Primary category | Business |
+| Secondary category | Utilities |
+| Age rating | Unrestricted Web Access: **Yes** (the kiosk shows any page the operator sets) |
+| Encryption | Standard HTTPS only, `ITSAppUsesNonExemptEncryption = NO` in Info.plist |
+| Price | Free |
+| Privacy policy URL | **To provide** (a page on the FreeKiosk website, text below) |
+| Support URL | **To provide** |
+
+## Listing
+
+### Subtitle (30 characters max)
+
+- EN: `Web kiosk for iPad and iPhone`
+- FR: `Kiosque web pour iPad, iPhone`
+
+### Promotional text
+
+- EN: Turn an iPad into a locked web kiosk: one page full screen, settings behind a PIN.
+- FR : Transformez un iPad en borne web : une page en plein écran, les réglages protégés par code PIN.
+
+### Description (EN)
+
+FreeKiosk shows one web page full screen and keeps visitors on it: dashboards (Home Assistant),
+digital signage, check-in forms, menus, information points.
+
+• Full-screen web page, no browser bar, screen kept on
+• Settings protected by a PIN, opened with a secret 5-tap gesture
+• Guided Access setup guide to lock the iPad or iPhone on FreeKiosk
+• Automatic reload on error, return to the start page after inactivity
+• URL rotation and scheduled pages (lunch menu at noon, promotion on given dates)
+• URL filter (allow list or block list)
+• Screensaver: dim the screen or show a clock page
+• Website login (HTTP authentication) and self-signed certificates for local servers
+• Session reset button for shared tablets
+• Backup and restore, compatible with FreeKiosk for Android
+• English and French
+
+FreeKiosk is the iOS version of the open-source FreeKiosk kiosk app for Android.
+
+### Description (FR)
+
+FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tableaux de bord
+(Home Assistant), affichage dynamique, formulaires d'accueil, menus, points d'information.
+
+• Page web en plein écran, sans barre de navigateur, écran toujours allumé
+• Réglages protégés par un code PIN, ouverts par un geste secret de 5 appuis
+• Guide de l'Accès guidé pour verrouiller l'iPad ou l'iPhone sur FreeKiosk
+• Rechargement automatique en cas d'erreur, retour à la page de départ après inactivité
+• Rotation d'URL et pages programmées (menu du jour à midi, promotion à des dates précises)
+• Filtre d'URL (liste blanche ou liste noire)
+• Économiseur d'écran : écran assombri ou page horloge
+• Connexion aux sites (authentification HTTP) et certificats auto-signés pour les serveurs locaux
+• Bouton de réinitialisation de session pour les tablettes partagées
+• Sauvegarde et restauration, compatibles avec FreeKiosk pour Android
+• Français et anglais
+
+FreeKiosk est la version iOS de l'application kiosque open source FreeKiosk pour Android.
+
+### Keywords (100 characters max)
+
+- EN: `kiosk,kiosk mode,signage,dashboard,home assistant,guided access,fullscreen,browser,display,lock`
+- FR : `kiosque,borne,affichage,tableau de bord,home assistant,accès guidé,plein écran,navigateur,écran`
+
+## Screenshots
+
+Required sizes: iPhone 6.9" and iPad 13". Take them in the simulators (iPhone 18 Pro Max,
+iPad Pro 13-inch (M5)), English and French, from a blank install:
+
+1. Welcome screen "Your Kiosk Is Ready" (shows the gesture and the practice zone)
+2. Settings, General tab
+3. Settings, Display tab (zoom, screensaver)
+4. Settings, Security tab (URL filter, PIN)
+5. A kiosk page full screen (use a neutral demo page, never a customer's)
+
+## Notes for App Review
+
+> FreeKiosk is a configurable kiosk browser for businesses (lobbies, shops, meeting rooms, home
+> dashboards): the operator sets one web page that the device shows full screen, with the settings
+> protected by a PIN. It is the iOS version of the open-source FreeKiosk app for Android.
+>
+> To review:
+> 1. On first launch, enter any address, e.g. https://www.apple.com, then choose a PIN (e.g. 1234,
+>    entered twice).
+> 2. The welcome screen explains how to reopen the settings: tap 5 times quickly at the same spot,
+>    then enter the PIN. "Open Settings First" goes there directly.
+> 3. The settings show the kiosk options (rotation, planner, URL filter, screensaver...).
+> 4. Locking the device to the app uses the system Guided Access, set up by the operator
+>    (Settings > Accessibility > Guided Access); the app shows the steps and its status.
+>
+> The app collects no data and has no account. Camera and microphone are only used if the page the
+> operator chose asks for them (video calls, QR codes).
+
+Risk to keep in mind: guideline 4.2 (minimum functionality / "repackaged website"). The notes
+present FreeKiosk as a configurable kiosk tool, which comparable apps on the store are.
+
+## App Privacy (nutrition label)
+
+**Data Not Collected.** The app sends nothing to RushB or third parties: settings, PIN and trusted
+certificates stay on the device. Network traffic only goes to the pages the operator configures.
+
+## Privacy policy (text for the website)
+
+### EN
+
+FreeKiosk (iOS) does not collect, store or share personal data. The app has no account and no
+analytics. The settings, the PIN (stored as a one-way hash in the device Keychain) and the website
+password, if any, stay on the device. The app only connects to the web pages its operator configures;
+those sites have their own privacy policies. If a configured page asks for the camera or microphone,
+iOS asks for permission first; the app itself records nothing. Contact: see the support page.
+
+### FR
+
+FreeKiosk (iOS) ne collecte, ne conserve et ne partage aucune donnée personnelle. L'application n'a
+ni compte ni mesure d'audience. Les réglages, le code PIN (conservé sous forme d'empreinte
+irréversible dans le trousseau de l'appareil) et l'éventuel mot de passe de site restent sur
+l'appareil. L'application ne se connecte qu'aux pages web configurées par son exploitant ; ces sites
+ont leur propre politique de confidentialité. Si une page configurée demande la caméra ou le micro,
+iOS demande d'abord l'autorisation ; l'application elle-même n'enregistre rien. Contact : voir la page
+d'assistance.
+
+## Upload (from the Mac, no GitHub Actions)
+
+```bash
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+xcodegen generate
+xcodebuild archive -project FreeKiosk.xcodeproj -scheme FreeKiosk -configuration Release \
+  -destination 'generic/platform=iOS' -archivePath build/FreeKiosk.xcarchive -allowProvisioningUpdates
+# Then Xcode > Window > Organizer > Distribute App > App Store Connect (TestFlight first).
+```
+
+Bump `CURRENT_PROJECT_VERSION` in `project.yml` for every upload of the same version.
