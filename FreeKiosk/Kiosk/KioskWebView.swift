@@ -15,11 +15,12 @@ struct KioskWebView: UIViewRepresentable {
     let customUserAgent: String
     let pullToRefresh: Bool
     @ObservedObject var page: KioskPage
+    let certificates: CertificateTrust
     /// Every tap on the page, in view coordinates: feeds the secret gesture.
     let onTap: (CGPoint) -> Void
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(page: page, onTap: onTap)
+        Coordinator(page: page, certificates: certificates, onTap: onTap)
     }
 
     func makeUIView(context: Context) -> WKWebView {
@@ -87,12 +88,49 @@ struct KioskWebView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, UIGestureRecognizerDelegate {
         let page: KioskPage
+        let certificates: CertificateTrust
         let onTap: (CGPoint) -> Void
         var reloadToken = 0
 
-        init(page: KioskPage, onTap: @escaping (CGPoint) -> Void) {
+        init(page: KioskPage, certificates: CertificateTrust, onTap: @escaping (CGPoint) -> Void) {
             self.page = page
+            self.certificates = certificates
             self.onTap = onTap
+        }
+
+        /// HTTPS certificates: the system decides first; a certificate it refuses (self-signed,
+        /// expired...) loads only if an administrator trusted that exact certificate.
+        func webView(
+            _ webView: WKWebView,
+            didReceive challenge: URLAuthenticationChallenge,
+            completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
+        ) {
+            guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
+                  let trust = challenge.protectionSpace.serverTrust else {
+                return completionHandler(.performDefaultHandling, nil)
+            }
+            let host = challenge.protectionSpace.host
+            let certificates = certificates
+            // The system evaluation can take time (network checks): off the main thread.
+            DispatchQueue.global(qos: .userInitiated).async {
+                let systemOK = SecTrustEvaluateWithError(trust, nil)
+                let leaf = (SecTrustCopyCertificateChain(trust) as? [SecCertificate])?.first
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        let decision = CertificateTrust.decide(systemOK: systemOK, host: host, leaf: leaf,
+                                                               isTrusted: certificates.isTrusted)
+                        switch decision {
+                        case .systemTrusted:
+                            completionHandler(.performDefaultHandling, nil)
+                        case .trustedByAdmin:
+                            completionHandler(.useCredential, URLCredential(trust: trust))
+                        case .refused(let certificate):
+                            certificates.refused(certificate)
+                            completionHandler(.performDefaultHandling, nil)
+                        }
+                    }
+                }
+            }
         }
 
         @objc func pulledToRefresh(_ control: UIRefreshControl) {
@@ -197,7 +235,9 @@ struct KioskWebView: UIViewRepresentable {
 
         private func report(_ error: Error, url: URL?) {
             guard KioskPage.isFatal(error) else { return }
-            let reason = error.localizedDescription
+            let reason = CertificateTrust.isCertificateError(error)
+                ? String(localized: "The certificate of this site is not trusted (self-signed or expired). An administrator can trust it in Settings > General.")
+                : error.localizedDescription
             Task { @MainActor in self.page.didFail(reason: reason, url: url) }
         }
 

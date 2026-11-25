@@ -6,6 +6,7 @@ struct FreeKioskApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var settings = KioskSettings()
     @StateObject private var guidedAccess = GuidedAccessMonitor()
+    @StateObject private var certificates = CertificateTrust()
     @StateObject private var pinStore = PinStore()
 
     init() {
@@ -16,6 +17,7 @@ struct FreeKioskApp: App {
                 UserDefaults.standard.removePersistentDomain(forName: domain)
             }
             KeychainStore().set(nil, for: "pin.hash")
+            UserDefaults.standard.removeObject(forKey: "ios.trustedCertificates")
         }
         #endif
     }
@@ -25,6 +27,7 @@ struct FreeKioskApp: App {
             RootView(pinStore: pinStore)
                 .environmentObject(settings)
                 .environmentObject(guidedAccess)
+                .environmentObject(certificates)
         }
     }
 }
@@ -47,6 +50,7 @@ enum AdminRoute: Identifiable {
 struct RootView: View {
     @EnvironmentObject private var settings: KioskSettings
     @EnvironmentObject private var guidedAccess: GuidedAccessMonitor
+    @EnvironmentObject private var certificates: CertificateTrust
     @ObservedObject var pinStore: PinStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var route: AdminRoute?
@@ -63,6 +67,7 @@ struct RootView: View {
             admin(route)
                 .environmentObject(settings)
                 .environmentObject(guidedAccess)
+                .environmentObject(certificates)
                 .persistentSystemOverlays(.hidden)
         }
         .persistentSystemOverlays(.hidden)

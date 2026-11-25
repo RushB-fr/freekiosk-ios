@@ -140,6 +140,7 @@ private struct GeneralTab: View {
                           error: showsURLError && !draft.isURLValid ? "Enter a valid http or https address." : nil,
                           keyboard: .URL, text: $draft.url)
         }
+        CertificatesSection()
         SettingsSection(title: "Auto Reload", icon: "arrow.clockwise") {
             SettingsSwitch(label: "Reload on Error",
                            hint: "Automatically reload the page on network error",
@@ -296,5 +297,57 @@ private struct SecurityTab: View {
                 .font(Typography.label.font)
                 .foregroundStyle(Colors.primary)
         }
+    }
+}
+
+/// Self-signed certificates (#41): trust the one the kiosk page refused, remove trusted ones.
+/// Applied at once (not on Save): trusting is an explicit administrator action.
+private struct CertificatesSection: View {
+    @EnvironmentObject private var certificates: CertificateTrust
+
+    var body: some View {
+        if certificates.lastRefused != nil || !certificates.trusted.isEmpty {
+            SettingsSection(title: "HTTPS Certificates", icon: "lock.shield") {
+                if let refused = certificates.lastRefused {
+                    Text("Certificate refused by the kiosk page").textStyle(Typography.label)
+                    CertificateDetails(certificate: refused)
+                    SettingsInfoBox(kind: .warning, text: "Trust it only if this is your own server (Home Assistant, NAS...) and the fingerprint matches the one of its certificate.")
+                    Button("Trust This Certificate") { certificates.trust(refused) }
+                        .buttonStyle(.primary)
+                        .padding(.top, Spacing.md)
+                        .accessibilityIdentifier("trustCertificate")
+                }
+                if !certificates.trusted.isEmpty {
+                    Text("Trusted Certificates").textStyle(Typography.label).padding(.top, Spacing.md)
+                    ForEach(certificates.trusted) { certificate in
+                        HStack(alignment: .top) {
+                            CertificateDetails(certificate: certificate)
+                            Spacer()
+                            Button("Remove") { certificates.remove(certificate) }
+                                .font(Typography.labelSmall.font)
+                                .foregroundStyle(Colors.error)
+                        }
+                        .padding(.vertical, Spacing.xs)
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct CertificateDetails: View {
+    let certificate: CertificateTrust.Certificate
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(verbatim: certificate.host).textStyle(Typography.labelSmall)
+            if !certificate.subject.isEmpty {
+                Text(verbatim: certificate.subject).textStyle(Typography.hint)
+            }
+            Text(verbatim: "SHA-256 " + certificate.formattedFingerprint)
+                .textStyle(Typography.mono)
+                .textSelection(.enabled)
+        }
+        .padding(.top, Spacing.xs)
     }
 }

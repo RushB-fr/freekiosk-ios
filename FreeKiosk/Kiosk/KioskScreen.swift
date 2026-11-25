@@ -5,6 +5,7 @@ import SwiftUI
 /// (`WebViewComponent.tsx`) on top when needed. The secret tap gesture calls `openAdmin`.
 struct KioskScreen: View {
     @EnvironmentObject private var settings: KioskSettings
+    @EnvironmentObject private var certificates: CertificateTrust
     @StateObject private var page = KioskPage()
     @State private var taps = TapSequence(count: 5, timeout: 1.5)
     @State private var confirmsSessionReset = false
@@ -26,6 +27,7 @@ struct KioskScreen: View {
                 customUserAgent: settings.customUserAgent,
                 pullToRefresh: settings.pullToRefresh,
                 page: page,
+                certificates: certificates,
                 onTap: { registerTap(at: $0) }
             )
             .id(settings.webViewIdentity)
@@ -65,6 +67,8 @@ struct KioskScreen: View {
         // Leaving the settings counts as activity: the timer starts again from there.
         .onChange(of: paused) { _ in page.noteActivity() }
         .onReceive(tick) { now in checkInactivity(now) }
+        // A certificate just trusted in the settings: load the page again.
+        .onChange(of: certificates.trusted.count) { _ in if page.errorReason != nil { page.reload() } }
         .onChange(of: settings.returnTapCount) { _ in updateTapRules() }
         .onChange(of: settings.returnTapTimeout) { _ in updateTapRules() }
     }

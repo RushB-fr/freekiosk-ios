@@ -218,6 +218,16 @@
         }
       }
     },
+    "Certificate refused by the kiosk page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificat refusé par la page du kiosque"
+          }
+        }
+      }
+    },
     "Change PIN": {
       "localizations": {
         "fr": {
@@ -524,6 +534,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'Accès guidé est actif : seuls le geste des 5 appuis et le code PIN ouvrent les réglages."
+          }
+        }
+      }
+    },
+    "HTTPS Certificates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificats HTTPS"
           }
         }
       }
@@ -908,6 +928,16 @@
         }
       }
     },
+    "Remove": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer"
+          }
+        }
+      }
+    },
     "Remove the elastic stretch shown when dragging past the top or bottom of a page.": {
       "localizations": {
         "fr": {
@@ -1238,6 +1268,16 @@
         }
       }
     },
+    "The certificate of this site is not trusted (self-signed or expired). An administrator can trust it in Settings > General.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le certificat de ce site n'est pas reconnu (auto-signé ou expiré). Un administrateur peut lui faire confiance dans Réglages > Général."
+          }
+        }
+      }
+    },
     "The page shown full screen by the kiosk.": {
       "localizations": {
         "fr": {
@@ -1324,6 +1364,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trop de tentatives échouées"
+          }
+        }
+      }
+    },
+    "Trust This Certificate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire confiance à ce certificat"
+          }
+        }
+      }
+    },
+    "Trust it only if this is your own server (Home Assistant, NAS...) and the fingerprint matches the one of its certificate.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne lui faites confiance que s'il s'agit de votre propre serveur (Home Assistant, NAS...) et que l'empreinte correspond à celle de son certificat."
+          }
+        }
+      }
+    },
+    "Trusted Certificates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certificats de confiance"
           }
         }
       }
