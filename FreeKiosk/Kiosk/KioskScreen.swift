@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 /// The kiosk: the web page full screen, with the loading and error screens of the Android app
@@ -6,8 +7,13 @@ struct KioskScreen: View {
     @EnvironmentObject private var settings: KioskSettings
     @StateObject private var page = KioskPage()
     @State private var taps = TapSequence(count: 5, timeout: 1.5)
+    @State private var confirmsSessionReset = false
     let url: URL
+    /// True while the PIN or settings screens cover the kiosk: the inactivity timer waits.
+    var paused = false
     let openAdmin: () -> Void
+
+    private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         ZStack {
@@ -18,27 +24,65 @@ struct KioskScreen: View {
                 disableUserZoom: settings.disableUserZoom,
                 disableOverscroll: settings.disableOverscroll,
                 customUserAgent: settings.customUserAgent,
+                pullToRefresh: settings.pullToRefresh,
                 page: page,
                 onTap: { registerTap(at: $0) }
             )
             .id(settings.webViewIdentity)
             .ignoresSafeArea()
 
+            if settings.backButtonEnabled && page.canGoBack && page.errorReason == nil {
+                FloatingBackButton(xPercent: settings.backButtonX, yPercent: settings.backButtonY,
+                                   action: page.goBack)
+            }
+            if settings.sessionResetButtonEnabled && page.errorReason == nil {
+                SessionResetButton { confirmsSessionReset = true }
+            }
+
             if page.isLoading {
                 LoadingOverlay(gear: registerGearTap)
             }
             if let reason = page.errorReason {
-                ErrorOverlay(url: page.reloadURL ?? url, reason: reason,
+                ErrorOverlay(url: settings.hideErrorUrl ? nil : page.reloadURL ?? url, reason: reason,
                              autoReload: settings.autoReload, reload: page.reload, gear: registerGearTap)
             }
         }
+        .alert("End the current session?", isPresented: $confirmsSessionReset) {
+            Button("Cancel", role: .cancel) {}
+            Button("Reset session", role: .destructive) { page.resetSession(home: url) }
+        } message: {
+            Text("This clears cookies, cache and stored data of the web page, then returns to the start page.")
+        }
         .onAppear {
             page.autoReload = settings.autoReload
+            page.alwaysLoadFromNetwork = settings.alwaysLoadFromNetwork
+            page.inactivityResetOnNav = settings.inactivityResetOnNav
             updateTapRules()
         }
         .onChange(of: settings.autoReload) { page.autoReload = $0 }
+        .onChange(of: settings.alwaysLoadFromNetwork) { page.alwaysLoadFromNetwork = $0 }
+        .onChange(of: settings.inactivityResetOnNav) { page.inactivityResetOnNav = $0 }
+        // Leaving the settings counts as activity: the timer starts again from there.
+        .onChange(of: paused) { _ in page.noteActivity() }
+        .onReceive(tick) { now in checkInactivity(now) }
         .onChange(of: settings.returnTapCount) { _ in updateTapRules() }
         .onChange(of: settings.returnTapTimeout) { _ in updateTapRules() }
+    }
+
+    private func checkInactivity(_ now: Date) {
+        guard !paused, page.errorReason == nil else { return }
+        let rules = InactivityReturn.Rules(enabled: settings.inactivityEnabled,
+                                           delay: TimeInterval(settings.inactivityDelay),
+                                           clearCache: settings.inactivityClearCache,
+                                           scrollTop: settings.inactivityScrollTop)
+        let action = InactivityReturn.action(rules: rules, idle: now.timeIntervalSince(page.lastActivity),
+                                             current: page.webView?.url, start: url)
+        switch action {
+        case .none: return
+        case .goHome(let clearCache): page.load(url, clearCache: clearCache)
+        case .scrollTop: page.scrollToTop()
+        }
+        page.noteActivity(at: now)
     }
 
     private func updateTapRules() {
@@ -98,7 +142,8 @@ private struct LoadingOverlay: View {
 }
 
 private struct ErrorOverlay: View {
-    let url: URL
+    /// Nil when the URL is hidden (`general.hideErrorUrl`).
+    let url: URL?
     let reason: String
     let autoReload: Bool
     let reload: () -> Void
@@ -116,7 +161,9 @@ private struct ErrorOverlay: View {
                     .textStyle(TextStyle(size: FontSizes.xl, weight: .bold, color: Colors.textPrimary))
                     .padding(.bottom, Spacing.md)
                 Group {
-                    Text("URL: \(url.absoluteString)")
+                    if let url {
+                        Text("URL: \(url.absoluteString)")
+                    }
                     Text("Reason: \(reason)")
                     if autoReload {
                         Text("Automatic reload in 5 seconds...")
@@ -141,5 +188,56 @@ private struct ErrorOverlay: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             GearButton(action: gear)
         }
+    }
+}
+
+/// Floating button that goes back in the page history (Android `webviewBackButton`).
+/// It never leaves the kiosk: only shown when the page has a previous page.
+private struct FloatingBackButton: View {
+    let xPercent: Double
+    let yPercent: Double
+    let action: () -> Void
+
+    var body: some View {
+        GeometryReader { geometry in
+            Button(action: action) {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(Colors.textOnPrimary)
+                    .frame(width: 48, height: 48)
+                    .background(Circle().fill(Colors.primary.opacity(0.9)))
+                    .shadow(color: Colors.shadow.opacity(0.25), radius: 6, y: 2)
+            }
+            .accessibilityLabel("Back")
+            .accessibilityIdentifier("webBackButton")
+            // Percentages of the free space, so 0 % and 100 % keep the button on screen.
+            .position(x: 24 + (geometry.size.width - 48) * xPercent / 100,
+                      y: 24 + (geometry.size.height - 48) * yPercent / 100)
+        }
+    }
+}
+
+/// Small bottom-left button for shared tablets (Android `SessionResetButton`).
+private struct SessionResetButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        VStack {
+            Spacer()
+            HStack {
+                Button(action: action) {
+                    Image(systemName: "arrow.counterclockwise")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(Colors.textSecondary)
+                        .frame(width: 44, height: 44)
+                        .background(Circle().fill(Colors.surface.opacity(0.9)))
+                        .overlay(Circle().stroke(Colors.border, lineWidth: 1))
+                }
+                .accessibilityLabel("End the current session?")
+                .accessibilityIdentifier("sessionResetButton")
+                Spacer()
+            }
+        }
+        .padding(Spacing.xl)
     }
 }

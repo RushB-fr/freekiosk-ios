@@ -23,6 +23,56 @@ final class KioskPage: ObservableObject {
     var autoReload = false
     private var autoReloadTask: Task<Void, Never>?
 
+    // MARK: - Page actions (back button, session reset, inactivity return)
+
+    /// The kiosk web view, set when it is created.
+    weak var webView: WKWebView?
+    /// Clear the web cache before each load (`general.alwaysLoadFromNetwork`).
+    var alwaysLoadFromNetwork = false
+    /// Restart the inactivity timer when a page loads (`general.inactivityReturn.resetOnNav`).
+    var inactivityResetOnNav = true
+    /// Last touch on the page, or page load when `inactivityResetOnNav`.
+    private(set) var lastActivity = Date()
+    @Published private(set) var canGoBack = false
+
+    func noteActivity(at date: Date = Date()) {
+        lastActivity = date
+    }
+
+    func updateCanGoBack() {
+        canGoBack = webView?.canGoBack ?? false
+    }
+
+    func goBack() {
+        webView?.goBack()
+    }
+
+    /// Loads `url`, first clearing the web cache when always loading from the network.
+    func load(_ url: URL, clearCache: Bool = false) {
+        guard let webView else { return }
+        var request = URLRequest(url: url)
+        if alwaysLoadFromNetwork { request.cachePolicy = .reloadIgnoringLocalCacheData }
+        guard clearCache || alwaysLoadFromNetwork else { webView.load(request); return }
+        let cache: Set<String> = [WKWebsiteDataTypeDiskCache, WKWebsiteDataTypeMemoryCache]
+        WKWebsiteDataStore.default().removeData(ofTypes: cache, modifiedSince: .distantPast) { [weak webView] in
+            webView?.load(request)
+        }
+    }
+
+    /// Session reset for shared tablets: clears cookies, cache and web storage, then loads `home`.
+    func resetSession(home: URL) {
+        let all = WKWebsiteDataStore.allWebsiteDataTypes()
+        WKWebsiteDataStore.default().removeData(ofTypes: all, modifiedSince: .distantPast) { [weak self] in
+            self?.webView?.load(URLRequest(url: home))
+        }
+        noteActivity()
+    }
+
+    func scrollToTop() {
+        webView?.evaluateJavaScript("window.scrollTo({ top: 0, behavior: 'smooth' })")
+        webView?.scrollView.setContentOffset(.zero, animated: true)
+    }
+
     func didStartLoading() {
         autoReloadTask?.cancel()
     }
@@ -30,6 +80,8 @@ final class KioskPage: ObservableObject {
     func didFinishLoading() {
         isLoading = false
         errorReason = nil
+        updateCanGoBack()
+        if inactivityResetOnNav { noteActivity() }
     }
 
     func didFail(reason: String, url: URL?) {

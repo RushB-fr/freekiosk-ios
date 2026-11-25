@@ -54,7 +54,7 @@ struct RootView: View {
     var body: some View {
         Group {
             if let url = settings.startURL {
-                KioskScreen(url: url, openAdmin: openAdmin)
+                KioskScreen(url: url, paused: route != nil, openAdmin: openAdmin)
             } else {
                 SetupView()
             }
@@ -70,8 +70,10 @@ struct RootView: View {
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
             applyBrightness()
+            OrientationLock.apply(settings.screenOrientation)
             requirePINIfMissing()
         }
+        .onChange(of: settings.screenOrientation) { OrientationLock.apply($0) }
         .onChange(of: settings.startURL) { _ in requirePINIfMissing() }
         // iOS restores the system brightness when the device is unlocked: apply it again.
         .onChange(of: scenePhase) { if $0 == .active { applyBrightness() } }

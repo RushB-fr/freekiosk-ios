@@ -144,6 +144,50 @@ private struct GeneralTab: View {
             SettingsSwitch(label: "Reload on Error",
                            hint: "Automatically reload the page on network error",
                            isOn: $draft.autoReload)
+            SettingsSwitch(label: "Hide the URL on the error screen",
+                           hint: "Show only the error message when a page fails to load, not its address",
+                           isOn: $draft.hideErrorUrl)
+            SettingsSwitch(label: "Always Load from the Network",
+                           hint: "Fetch every image, script and style sheet again on each load, so an updated site never shows old files. Uses more data, and the page cannot show from cache while the network is down.",
+                           isOn: $draft.alwaysLoadFromNetwork)
+        }
+        SettingsSection(title: "Inactivity Return", icon: "clock.arrow.circlepath") {
+            SettingsSwitch(label: "Return to Start Page on Inactivity",
+                           hint: "Automatically navigate back to the start URL when the screen hasn't been touched for a set duration",
+                           isOn: $draft.inactivityEnabled)
+            if draft.inactivityEnabled {
+                SettingsSlider(label: "Inactivity Timeout (seconds)",
+                               hint: "Time in seconds before returning to start page (5-3600)",
+                               range: 5...3600, step: 5, presets: [30, 60, 300, 600],
+                               format: { "\(Int($0)) s" },
+                               value: Binding(get: { Double(draft.inactivityDelay) },
+                                              set: { draft.inactivityDelay = Int($0) }))
+                SettingsSwitch(label: "Reset Timer on Page Load",
+                               hint: "Restart the inactivity timer when a new page loads within the WebView",
+                               isOn: $draft.inactivityResetOnNav)
+                SettingsSwitch(label: "Clear Cache on Return",
+                               hint: "Clear the WebView cache when returning to the start page (full reload)",
+                               isOn: $draft.inactivityClearCache)
+                SettingsSwitch(label: "Scroll to Top on Start Page",
+                               hint: "Smoothly scroll back to the top of the page when already on the start page",
+                               isOn: $draft.inactivityScrollTop)
+            }
+        }
+        SettingsSection(title: "Web Navigation Button", icon: "chevron.left.circle") {
+            SettingsSwitch(label: "Enable Back Button",
+                           hint: "Show a floating button to navigate back in web history (NOT app navigation)",
+                           isOn: $draft.backButtonEnabled)
+            if draft.backButtonEnabled {
+                SettingsSlider(label: "Position X (%)", hint: "Horizontal position: 0% (left) to 100% (right)",
+                               range: 0...100, format: { "\(Int($0)) %" }, value: $draft.backButtonX)
+                SettingsSlider(label: "Position Y (%)", hint: "Vertical position: 0% (top) to 100% (bottom)",
+                               range: 0...100, format: { "\(Int($0)) %" }, value: $draft.backButtonY)
+            }
+        }
+        SettingsSection(title: "Session Reset Button", icon: "arrow.counterclockwise") {
+            SettingsSwitch(label: "Enable Session Reset Button",
+                           hint: "Show a small button in the bottom-left corner for shared tablets. After a confirmation it clears cookies, cache and web storage, then returns to the start URL.",
+                           isOn: $draft.sessionResetButtonEnabled)
         }
     }
 }
@@ -184,6 +228,22 @@ private struct DisplayTab: View {
             SettingsSwitch(label: "Disable Overscroll Effect",
                            hint: "Remove the elastic stretch shown when dragging past the top or bottom of a page.",
                            isOn: $draft.disableOverscroll)
+            SettingsSwitch(label: "Pull Down to Refresh",
+                           hint: "Drag down from the top of the page to reload it, as in a browser. Does nothing when the page or the list under your finger is scrolled.",
+                           isOn: $draft.pullToRefresh)
+        }
+        SettingsSection(title: "Screen Orientation", icon: "rectangle.portrait.rotate") {
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                // iPadOS ignores an app's orientation lock (observed on iPadOS 27): say so instead of
+                // offering a setting that does nothing.
+                SettingsInfoBox(kind: .info, text: "On iPad, the system decides the orientation. To keep the kiosk in one orientation, turn on Rotation Lock in Control Center.")
+            } else {
+            SettingsRadioGroup(hint: "Lock the screen to one orientation, or follow the device.",
+                               options: [(.auto, "Follow the device"), (.portrait, "Portrait"),
+                                         (.landscape, "Landscape"), (.reversePortrait, "Portrait (upside down)"),
+                                         (.reverseLandscape, "Landscape (reversed)")],
+                               selection: $draft.screenOrientation)
+            }
         }
         SettingsSection(title: "User Agent", icon: "person.text.rectangle") {
             SettingsInput(label: "Custom User Agent", placeholder: "Default (Safari)",

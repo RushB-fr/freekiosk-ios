@@ -14,6 +14,19 @@ struct SettingsDraft: Equatable {
     var returnTapCount: Int
     var returnTapTimeout: Int
     var pinMaxAttempts: Int
+    var hideErrorUrl: Bool
+    var alwaysLoadFromNetwork: Bool
+    var pullToRefresh: Bool
+    var sessionResetButtonEnabled: Bool
+    var backButtonEnabled: Bool
+    var backButtonX: Double
+    var backButtonY: Double
+    var inactivityEnabled: Bool
+    var inactivityDelay: Int
+    var inactivityResetOnNav: Bool
+    var inactivityClearCache: Bool
+    var inactivityScrollTop: Bool
+    var screenOrientation: ScreenOrientation
 
     @MainActor
     init(_ settings: KioskSettings) {
@@ -29,6 +42,19 @@ struct SettingsDraft: Equatable {
         returnTapCount = settings.returnTapCount
         returnTapTimeout = settings.returnTapTimeout
         pinMaxAttempts = settings.pinMaxAttempts
+        hideErrorUrl = settings.hideErrorUrl
+        alwaysLoadFromNetwork = settings.alwaysLoadFromNetwork
+        pullToRefresh = settings.pullToRefresh
+        sessionResetButtonEnabled = settings.sessionResetButtonEnabled
+        backButtonEnabled = settings.backButtonEnabled
+        backButtonX = settings.backButtonX
+        backButtonY = settings.backButtonY
+        inactivityEnabled = settings.inactivityEnabled
+        inactivityDelay = settings.inactivityDelay
+        inactivityResetOnNav = settings.inactivityResetOnNav
+        inactivityClearCache = settings.inactivityClearCache
+        inactivityScrollTop = settings.inactivityScrollTop
+        screenOrientation = settings.screenOrientation
     }
 
     var isURLValid: Bool { KioskSettings.normalizedURL(url) != nil }
@@ -49,6 +75,19 @@ struct SettingsDraft: Equatable {
         settings.returnTapCount = KioskSettings.tapCountRange.clamped(returnTapCount)
         settings.returnTapTimeout = KioskSettings.tapTimeoutRange.clamped(returnTapTimeout)
         settings.pinMaxAttempts = KioskSettings.pinAttemptsRange.clamped(pinMaxAttempts)
+        settings.hideErrorUrl = hideErrorUrl
+        settings.alwaysLoadFromNetwork = alwaysLoadFromNetwork
+        settings.pullToRefresh = pullToRefresh
+        settings.sessionResetButtonEnabled = sessionResetButtonEnabled
+        settings.backButtonEnabled = backButtonEnabled
+        settings.backButtonX = backButtonX
+        settings.backButtonY = backButtonY
+        settings.inactivityEnabled = inactivityEnabled
+        settings.inactivityDelay = inactivityDelay
+        settings.inactivityResetOnNav = inactivityResetOnNav
+        settings.inactivityClearCache = inactivityClearCache
+        settings.inactivityScrollTop = inactivityScrollTop
+        settings.screenOrientation = screenOrientation
         return true
     }
 }

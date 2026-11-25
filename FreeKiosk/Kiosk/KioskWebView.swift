@@ -13,6 +13,7 @@ struct KioskWebView: UIViewRepresentable {
     let disableUserZoom: Bool
     let disableOverscroll: Bool
     let customUserAgent: String
+    let pullToRefresh: Bool
     @ObservedObject var page: KioskPage
     /// Every tap on the page, in view coordinates: feeds the secret gesture.
     let onTap: (CGPoint) -> Void
@@ -34,6 +35,7 @@ struct KioskWebView: UIViewRepresentable {
         }
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
+        page.webView = webView
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.scrollView.contentInsetAdjustmentBehavior = .never
@@ -48,19 +50,33 @@ struct KioskWebView: UIViewRepresentable {
         tap.delaysTouchesEnded = false
         tap.delegate = context.coordinator
         webView.addGestureRecognizer(tap)
+
+        // Any touch (tap, scroll, pinch) restarts the inactivity timer.
+        let activity = ActivityRecognizer(target: nil, action: nil)
+        activity.onActivity = { [weak page] in MainActor.assumeIsolated { page?.noteActivity() } }
+        webView.addGestureRecognizer(activity)
+
+        if pullToRefresh {
+            // Needs the edge stretch, even when overscroll is otherwise disabled.
+            webView.scrollView.bounces = true
+            webView.scrollView.alwaysBounceVertical = true
+            let refresh = UIRefreshControl()
+            refresh.addTarget(context.coordinator, action: #selector(Coordinator.pulledToRefresh(_:)), for: .valueChanged)
+            webView.scrollView.refreshControl = refresh
+        }
         if !customUserAgent.isEmpty {
             webView.customUserAgent = customUserAgent
         }
 
         context.coordinator.reloadToken = page.reloadToken
-        webView.load(URLRequest(url: url))
+        page.load(url)
         return webView
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
         guard context.coordinator.reloadToken != page.reloadToken else { return }
         context.coordinator.reloadToken = page.reloadToken
-        webView.load(URLRequest(url: page.reloadURL ?? url))
+        page.load(page.reloadURL ?? url)
     }
 
     /// `Version/<iOS major> Mobile/15E148 Safari/604.1`, appended by WebKit to its own user agent.
@@ -77,6 +93,14 @@ struct KioskWebView: UIViewRepresentable {
         init(page: KioskPage, onTap: @escaping (CGPoint) -> Void) {
             self.page = page
             self.onTap = onTap
+        }
+
+        @objc func pulledToRefresh(_ control: UIRefreshControl) {
+            guard let webView = control.superview?.superview as? WKWebView else {
+                control.endRefreshing()
+                return
+            }
+            webView.reload()
         }
 
         @objc func tapped(_ recognizer: UITapGestureRecognizer) {
@@ -101,7 +125,24 @@ struct KioskWebView: UIViewRepresentable {
             decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
         ) {
             let scheme = navigationAction.request.url?.scheme?.lowercased() ?? ""
-            decisionHandler(Self.allowedSchemes.contains(scheme) ? .allow : .cancel)
+            guard Self.allowedSchemes.contains(scheme) else { return decisionHandler(.cancel) }
+
+            // Always load from the network: a page navigation (link, script) is replaced by a load
+            // that clears the web cache first, so its images, scripts and styles are fetched again.
+            // Our own loads carry `.reloadIgnoringLocalCacheData` and pass through.
+            let request = navigationAction.request
+            if navigationAction.targetFrame?.isMainFrame == true,
+               request.httpMethod == "GET",
+               navigationAction.navigationType != .backForward,
+               request.cachePolicy != .reloadIgnoringLocalCacheData,
+               scheme == "http" || scheme == "https",
+               let url = request.url,
+               MainActor.assumeIsolated({ page.alwaysLoadFromNetwork }) {
+                decisionHandler(.cancel)
+                MainActor.assumeIsolated { page.load(url) }
+                return
+            }
+            decisionHandler(.allow)
         }
 
         func webView(
@@ -126,7 +167,13 @@ struct KioskWebView: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            webView.scrollView.refreshControl?.endRefreshing()
             Task { @MainActor in self.page.didFinishLoading() }
+        }
+
+        /// Same-document navigations (history.pushState, anchors) also change "can go back".
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+            Task { @MainActor in self.page.updateCanGoBack() }
         }
 
         func webView(
@@ -134,10 +181,12 @@ struct KioskWebView: UIViewRepresentable {
             didFailProvisionalNavigation navigation: WKNavigation!,
             withError error: Error
         ) {
+            webView.scrollView.refreshControl?.endRefreshing()
             report(error, url: (error as NSError).userInfo[NSURLErrorFailingURLErrorKey] as? URL)
         }
 
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            webView.scrollView.refreshControl?.endRefreshing()
             report(error, url: webView.url)
         }
 

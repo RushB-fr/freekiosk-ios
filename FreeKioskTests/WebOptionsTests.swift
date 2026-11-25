@@ -1,0 +1,89 @@
+import UIKit
+import XCTest
+@testable import FreeKiosk
+
+final class InactivityReturnTests: XCTestCase {
+    private let start = URL(string: "https://example.com/home")!
+    private let rules = InactivityReturn.Rules(enabled: true, delay: 60, clearCache: false, scrollTop: true)
+
+    func testNothingBeforeTheDelayOrWhenDisabled() {
+        let other = URL(string: "https://example.com/other")
+        XCTAssertEqual(InactivityReturn.action(rules: rules, idle: 59, current: other, start: start), .none)
+        var off = rules; off.enabled = false
+        XCTAssertEqual(InactivityReturn.action(rules: off, idle: 600, current: other, start: start), .none)
+    }
+
+    func testGoesHomeFromAnotherPage() {
+        let other = URL(string: "https://example.com/other")
+        XCTAssertEqual(InactivityReturn.action(rules: rules, idle: 60, current: other, start: start),
+                       .goHome(clearCache: false))
+        var clearing = rules; clearing.clearCache = true
+        XCTAssertEqual(InactivityReturn.action(rules: clearing, idle: 60, current: other, start: start),
+                       .goHome(clearCache: true))
+    }
+
+    func testOnTheStartPageScrollsToTopOrDoesNothing() {
+        let same = URL(string: "https://example.com/home/#section")
+        XCTAssertEqual(InactivityReturn.action(rules: rules, idle: 60, current: same, start: start), .scrollTop)
+        var noScroll = rules; noScroll.scrollTop = false
+        XCTAssertEqual(InactivityReturn.action(rules: noScroll, idle: 60, current: same, start: start), .none)
+    }
+
+    func testSamePageIgnoresTrailingSlashFragmentAndCase() {
+        XCTAssertTrue(InactivityReturn.isSamePage(URL(string: "https://EXAMPLE.com/home/#a"), start))
+        XCTAssertFalse(InactivityReturn.isSamePage(URL(string: "https://example.com/home?x=1"), start))
+        XCTAssertFalse(InactivityReturn.isSamePage(nil, start))
+    }
+}
+
+@MainActor
+final class OrientationLockTests: XCTestCase {
+    func testMasks() {
+        XCTAssertEqual(OrientationLock.mask(for: .auto, idiom: .pad), .all)
+        XCTAssertEqual(OrientationLock.mask(for: .auto, idiom: .phone), .allButUpsideDown)
+        XCTAssertEqual(OrientationLock.mask(for: .portrait, idiom: .phone), .portrait)
+        XCTAssertEqual(OrientationLock.mask(for: .landscape, idiom: .phone), .landscapeRight)
+        XCTAssertEqual(OrientationLock.mask(for: .reverseLandscape, idiom: .pad), .landscapeLeft)
+        XCTAssertEqual(OrientationLock.mask(for: .reversePortrait, idiom: .pad), .portraitUpsideDown)
+        XCTAssertEqual(OrientationLock.mask(for: .reversePortrait, idiom: .phone), .portrait,
+                       "iPhone does not support upside down: never ask for it")
+    }
+}
+
+@MainActor
+final class WebOptionsSettingsTests: XCTestCase {
+    func testDefaultsMatchAndroidAndSurviveARestart() throws {
+        let suiteName = "WebOptions-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let settings = KioskSettings(defaults: defaults)
+        XCTAssertFalse(settings.inactivityEnabled)
+        XCTAssertEqual(settings.inactivityDelay, 60)
+        XCTAssertTrue(settings.inactivityResetOnNav)
+        XCTAssertTrue(settings.inactivityScrollTop)
+        XCTAssertEqual(settings.backButtonX, 2)
+        XCTAssertEqual(settings.backButtonY, 10)
+        XCTAssertEqual(settings.screenOrientation, .auto)
+
+        settings.inactivityEnabled = true
+        settings.inactivityDelay = 99_999
+        settings.backButtonX = -5
+        settings.screenOrientation = .reverseLandscape
+        settings.pullToRefresh = true
+
+        let restarted = KioskSettings(defaults: defaults)
+        XCTAssertTrue(restarted.inactivityEnabled)
+        XCTAssertEqual(restarted.inactivityDelay, 3600, "clamped to the Android bound")
+        XCTAssertEqual(restarted.backButtonX, 0)
+        XCTAssertEqual(restarted.screenOrientation, .reverseLandscape)
+        XCTAssertTrue(restarted.pullToRefresh)
+
+        let general = try XCTUnwrap(restarted.exportConfig()["general"] as? [String: Any])
+        XCTAssertEqual(general["screenOrientation"] as? String, "reverse_landscape")
+        let inactivity = try XCTUnwrap(general["inactivityReturn"] as? [String: Any])
+        XCTAssertEqual(inactivity["delay"] as? Int, 3600)
+        XCTAssertNotNil(general["webviewBackButton"] as? [String: Any])
+        XCTAssertTrue(JSONSerialization.isValidJSONObject(restarted.exportConfig()))
+    }
+}

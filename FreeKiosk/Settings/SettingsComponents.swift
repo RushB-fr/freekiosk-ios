@@ -206,3 +206,32 @@ struct StatusBadge: View {
                 .stroke(isActive ? Colors.success : Colors.warning, lineWidth: 1))
     }
 }
+
+/// Vertical list of choices with a check mark (`SettingsRadioGroup.tsx`).
+struct SettingsRadioGroup<Value: Hashable>: View {
+    var hint: LocalizedStringKey?
+    let options: [(value: Value, title: LocalizedStringKey)]
+    @Binding var selection: Value
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if let hint { Text(hint).textStyle(Typography.hint).padding(.bottom, Spacing.sm) }
+            ForEach(options, id: \.value) { option in
+                let selected = option.value == selection
+                Button { selection = option.value } label: {
+                    HStack {
+                        Text(option.title).textStyle(Typography.label)
+                        Spacer()
+                        Image(systemName: selected ? "largecircle.fill.circle" : "circle")
+                            .font(.system(size: 22))
+                            .foregroundStyle(selected ? Colors.primary : Colors.textDisabled)
+                    }
+                    .padding(.vertical, Spacing.sm)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
+    }
+}

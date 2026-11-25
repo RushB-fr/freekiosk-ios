@@ -78,6 +78,16 @@
         }
       }
     },
+    "Always Load from the Network": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toujours charger depuis le réseau"
+          }
+        }
+      }
+    },
     "An error screen shows a gear button in the bottom corner: tap it %lld times to reach the settings.": {
       "localizations": {
         "fr": {
@@ -138,12 +148,32 @@
         }
       }
     },
+    "Automatically navigate back to the start URL when the screen hasn't been touched for a set duration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir automatiquement à l'URL de démarrage quand l'écran n'a pas été touché pendant une durée définie"
+          }
+        }
+      }
+    },
     "Automatically reload the page on network error": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Recharger automatiquement la page en cas d'erreur réseau"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
           }
         }
       }
@@ -178,6 +208,16 @@
         }
       }
     },
+    "Cancel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
     "Change PIN": {
       "localizations": {
         "fr": {
@@ -194,6 +234,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez un code PIN"
+          }
+        }
+      }
+    },
+    "Clear Cache on Return": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vider le cache au retour"
+          }
+        }
+      }
+    },
+    "Clear the WebView cache when returning to the start page (full reload)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vider le cache de la WebView en revenant à la page de démarrage (rechargement complet)"
           }
         }
       }
@@ -268,6 +328,46 @@
         }
       }
     },
+    "Drag down from the top of the page to reload it, as in a browser. Does nothing when the page or the list under your finger is scrolled.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirer vers le bas depuis le haut de la page la recharge, comme dans un navigateur. Sans effet quand la page ou la liste sous le doigt est défilée."
+          }
+        }
+      }
+    },
+    "Enable Back Button": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer le bouton retour"
+          }
+        }
+      }
+    },
+    "Enable Session Reset Button": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer le bouton de réinitialisation"
+          }
+        }
+      }
+    },
+    "End the current session?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer la session en cours ?"
+          }
+        }
+      }
+    },
     "Enter PIN Code": {
       "localizations": {
         "fr": {
@@ -304,6 +404,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saisissez votre code PIN"
+          }
+        }
+      }
+    },
+    "Fetch every image, script and style sheet again on each load, so an updated site never shows old files. Uses more data, and the page cannot show from cache while the network is down.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharge à nouveau chaque image, script et feuille de style à chaque chargement, pour qu'un site mis à jour n'affiche jamais d'anciens fichiers. Consomme plus de données, et la page ne peut plus s'afficher depuis le cache quand le réseau est coupé."
+          }
+        }
+      }
+    },
+    "Follow the device": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre l'appareil"
           }
         }
       }
@@ -418,12 +538,32 @@
         }
       }
     },
+    "Hide the URL on the error screen": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer l'URL sur l'écran d'erreur"
+          }
+        }
+      }
+    },
     "Home Assistant": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Home Assistant"
+          }
+        }
+      }
+    },
+    "Horizontal position: 0% (left) to 100% (right)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position horizontale : 0 % (gauche) à 100 % (droite)"
           }
         }
       }
@@ -468,6 +608,26 @@
         }
       }
     },
+    "Inactivity Return": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour sur inactivité"
+          }
+        }
+      }
+    },
+    "Inactivity Timeout (seconds)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délai d'inactivité (secondes)"
+          }
+        }
+      }
+    },
     "Incorrect PIN. %lld attempts remaining": {
       "localizations": {
         "fr": {
@@ -494,6 +654,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Garder l'écran allumé"
+          }
+        }
+      }
+    },
+    "Landscape": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paysage"
+          }
+        }
+      }
+    },
+    "Landscape (reversed)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paysage (inversé)"
           }
         }
       }
@@ -558,12 +738,32 @@
         }
       }
     },
+    "Lock the screen to one orientation, or follow the device.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrouiller l'écran dans une orientation, ou suivre l'appareil."
+          }
+        }
+      }
+    },
     "Mode": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Mode"
+          }
+        }
+      }
+    },
+    "On iPad, the system decides the orientation. To keep the kiosk in one orientation, turn on Rotation Lock in Control Center.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur iPad, c'est le système qui décide de l'orientation. Pour garder le kiosque dans une orientation, activez le verrouillage de la rotation dans le Centre de contrôle."
           }
         }
       }
@@ -618,12 +818,62 @@
         }
       }
     },
+    "Portrait": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portrait"
+          }
+        }
+      }
+    },
+    "Portrait (upside down)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portrait (inversé)"
+          }
+        }
+      }
+    },
+    "Position X (%)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position X (%)"
+          }
+        }
+      }
+    },
+    "Position Y (%)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position Y (%)"
+          }
+        }
+      }
+    },
     "Prevent pinch-to-zoom and double-tap zoom on the web page. The admin zoom level above still applies.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Empêche le pincement et le double-tap pour zoomer sur la page web. Le niveau de zoom administrateur ci-dessus reste appliqué."
+          }
+        }
+      }
+    },
+    "Pull Down to Refresh": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirer pour actualiser"
           }
         }
       }
@@ -668,6 +918,46 @@
         }
       }
     },
+    "Reset Timer on Page Load": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser le minuteur au chargement de page"
+          }
+        }
+      }
+    },
+    "Reset session": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser la session"
+          }
+        }
+      }
+    },
+    "Restart the inactivity timer when a new page loads within the WebView": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer le minuteur d'inactivité quand une nouvelle page se charge dans la WebView"
+          }
+        }
+      }
+    },
+    "Return to Start Page on Inactivity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour à la page de démarrage sur inactivité"
+          }
+        }
+      }
+    },
     "Save": {
       "localizations": {
         "fr": {
@@ -678,12 +968,42 @@
         }
       }
     },
+    "Screen Orientation": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orientation de l'écran"
+          }
+        }
+      }
+    },
+    "Scroll to Top on Start Page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remonter en haut sur la page de démarrage"
+          }
+        }
+      }
+    },
     "Security": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sécurité"
+          }
+        }
+      }
+    },
+    "Session Reset Button": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bouton de réinitialisation de session"
           }
         }
       }
@@ -734,6 +1054,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voir comment faire"
+          }
+        }
+      }
+    },
+    "Show a floating button to navigate back in web history (NOT app navigation)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher un bouton flottant pour naviguer dans l'historique web (PAS la navigation de l'application)"
+          }
+        }
+      }
+    },
+    "Show a small button in the bottom-left corner for shared tablets. After a confirmation it clears cookies, cache and web storage, then returns to the start URL.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche un petit bouton en bas à gauche pour les tablettes partagées. Après confirmation, il efface les cookies, le cache et les données web, puis revient à l'URL de départ."
+          }
+        }
+      }
+    },
+    "Show only the error message when a page fails to load, not its address": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N'affiche que le message d'erreur quand une page ne se charge pas, sans son adresse"
+          }
+        }
+      }
+    },
+    "Smoothly scroll back to the top of the page when already on the start page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remonter en douceur en haut de la page si déjà sur la page de démarrage"
           }
         }
       }
@@ -918,12 +1278,32 @@
         }
       }
     },
+    "This clears cookies, cache and stored data of the web page, then returns to the start page.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cela efface les cookies, le cache et les données stockées de la page web, puis revient à la page de départ."
+          }
+        }
+      }
+    },
     "Time Allowed": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Délai autorisé"
+          }
+        }
+      }
+    },
+    "Time in seconds before returning to start page (5-3600)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps en secondes avant le retour à la page de démarrage (5-3600)"
           }
         }
       }
@@ -1008,12 +1388,32 @@
         }
       }
     },
+    "Vertical position: 0% (top) to 100% (bottom)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position verticale : 0 % (haut) à 100 % (bas)"
+          }
+        }
+      }
+    },
     "Visitors only see the page. Here is how you get back to the settings.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Les visiteurs ne voient que la page. Voici comment revenir aux réglages."
+          }
+        }
+      }
+    },
+    "Web Navigation Button": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bouton de navigation web"
           }
         }
       }
