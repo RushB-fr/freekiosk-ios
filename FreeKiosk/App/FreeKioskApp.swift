@@ -33,6 +33,8 @@ struct FreeKioskApp: App {
 enum AdminRoute: Identifiable {
     /// First setup, or no PIN yet: the operator must choose one.
     case createPIN(thenSettings: Bool)
+    /// Once, after the first setup: how to get back to the settings.
+    case welcome
     case unlock
     case settings
 
@@ -83,7 +85,16 @@ struct RootView: View {
         case .createPIN(let thenSettings):
             // Mandatory: there is no default PIN, so this screen cannot be dismissed.
             PinView(mode: .create, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
-                    onSuccess: { self.route = thenSettings ? .settings : nil }, onCancel: nil)
+                    onSuccess: { self.route = thenSettings ? .settings : .welcome }, onCancel: nil)
+        case .welcome:
+            WelcomeView(
+                startKiosk: {
+                    // From now on the gesture asks for the PIN, as explained on this screen.
+                    pinStore.endAuthorization()
+                    self.route = nil
+                },
+                openSettings: { self.route = .settings }
+            )
         case .unlock:
             PinView(mode: .unlock, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
                     onSuccess: { self.route = .settings }, onCancel: { self.route = nil })

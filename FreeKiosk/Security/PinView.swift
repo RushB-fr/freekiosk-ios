@@ -65,6 +65,8 @@ struct PinView: View {
 
     private var form: some View {
         VStack(spacing: 0) {
+            BrandLogo(size: 64)
+                .padding(.bottom, Spacing.lg)
             Text(title)
                 .textStyle(TextStyle(size: FontSizes.xxxl, weight: .bold, color: Colors.textPrimary))
                 .padding(.bottom, Spacing.md)

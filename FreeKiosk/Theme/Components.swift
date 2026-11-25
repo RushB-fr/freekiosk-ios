@@ -43,3 +43,20 @@ struct InputFieldStyle: TextFieldStyle {
             )
     }
 }
+
+/// The FreeKiosk logo (blue tablet with an open padlock), same asset as the Android app.
+/// The asset has a white background: shown as an app-icon tile, like the Android launcher icon.
+struct BrandLogo: View {
+    var size: CGFloat = 64
+
+    var body: some View {
+        Image("Logo")
+            .resizable()
+            .interpolation(.high)
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
+            .shadow(color: Colors.shadow.opacity(0.10), radius: size * 0.12, y: size * 0.04)
+            .accessibilityLabel("FreeKiosk")
+    }
+}

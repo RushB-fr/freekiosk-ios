@@ -11,7 +11,8 @@ struct TapSequence {
     var timeout: TimeInterval
 
     private var first: (point: CGPoint, time: TimeInterval)?
-    private var taps = 0
+    /// Taps counted so far in the current sequence.
+    private(set) var taps = 0
 
     init(count: Int, timeout: TimeInterval) {
         self.count = count

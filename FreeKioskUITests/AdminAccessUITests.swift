@@ -48,6 +48,16 @@ final class AdminAccessUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Confirm the PIN Code"].waitForNonExistence(timeout: 5),
                       "PIN screen still shown after confirming")
 
+        // Once, after the setup: how to get back to the settings, with a zone to practise.
+        XCTAssertTrue(app.staticTexts["Your Kiosk Is Ready"].waitForExistence(timeout: 5))
+        snapshot("2a-welcome")
+        let practice = app.otherElements["tapPractice"].exists ? app.otherElements["tapPractice"] : app.buttons["tapPractice"]
+        for _ in 0..<5 { practice.tap() }
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "That's it!")).firstMatch
+            .waitForExistence(timeout: 3), "practice zone recognises the gesture")
+        snapshot("2b-welcome-practised")
+        app.buttons["Start the Kiosk"].tap()
+
         // Kiosk, on the error screen.
         XCTAssertTrue(app.staticTexts["Loading Error"].waitForExistence(timeout: 10))
         snapshot("2-error-screen")
@@ -57,16 +67,9 @@ final class AdminAccessUITests: XCTestCase {
         for _ in 0..<4 { gear.tap() }
         XCTAssertFalse(app.staticTexts["Enter PIN Code"].waitForExistence(timeout: 2))
 
-        // Wait for the sequence to expire, then 5 quick taps.
-        sleep(2)
-        for _ in 0..<5 { gear.tap() }
-        // The PIN was just chosen (authorized 60 s): straight to the settings.
-        XCTAssertTrue(app.staticTexts["Guided Access Off"].waitForExistence(timeout: 5))
-        snapshot("3-settings-general")
-        app.buttons["Back to Kiosk"].tap()
-
-        // Leaving the settings ends the authorization: the PIN is asked.
-        XCTAssertTrue(app.staticTexts["Loading Error"].waitForExistence(timeout: 5))
+        // Wait for the sequence to expire, then 5 quick taps: starting the kiosk ended the
+        // authorization, so the PIN is asked, as the welcome screen says.
+        sleep(6)
         for _ in 0..<5 { gear.tap() }
         XCTAssertTrue(app.staticTexts["Enter PIN Code"].waitForExistence(timeout: 5))
         enterPIN("0000")
@@ -75,12 +78,14 @@ final class AdminAccessUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Incorrect PIN. 4 attempts remaining"].waitForExistence(timeout: 5))
         enterPIN("4821")
         XCTAssertTrue(app.staticTexts["Guided Access Off"].waitForExistence(timeout: 5))
+        snapshot("3-settings-general")
 
         app.buttons["Display"].tap()
         XCTAssertTrue(app.staticTexts["Web Page Zoom"].waitForExistence(timeout: 5))
         snapshot("5-settings-display")
         app.buttons["Security"].tap()
-        XCTAssertTrue(app.staticTexts["How to Lock This iPad"].waitForExistence(timeout: 5),
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "How to Lock This")).firstMatch
+            .waitForExistence(timeout: 5),
                       "Guided Access is off in the simulator: the guide is shown")
         XCTAssertTrue(app.staticTexts["Turn on Guided Access"].exists)
         snapshot("6-settings-security")
@@ -95,12 +100,17 @@ final class AdminAccessUITests: XCTestCase {
         launch(url: page)
         enterPIN("4821")
         enterPIN("4821")
+        XCTAssertTrue(app.buttons["Start the Kiosk"].waitForExistence(timeout: 5))
+        app.buttons["Start the Kiosk"].tap()
         let webView = app.webViews.firstMatch
         XCTAssertTrue(webView.waitForExistence(timeout: 10))
         sleep(2)
+        // XCUITest's first tap is slow (1 to 3 s, measured): a tap far from the spot absorbs it.
+        // It starts a sequence elsewhere, which the first tap on the spot replaces (> 80 pt away).
+        webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
         let spot = webView.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
         for _ in 0..<5 { spot.tap() }
-        XCTAssertTrue(app.staticTexts["Guided Access Off"].waitForExistence(timeout: 5),
-                      "PIN chosen less than 60 s ago: settings open directly")
+        XCTAssertTrue(app.staticTexts["Enter PIN Code"].waitForExistence(timeout: 5),
+                      "5 taps on the page open the PIN screen")
     }
 }

@@ -12,6 +12,8 @@ struct SetupView: View {
             Colors.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
+                BrandLogo(size: 96)
+                    .padding(.bottom, Spacing.lg)
                 Text("FreeKiosk")
                     .textStyle(Typography.title)
                     .padding(.bottom, Spacing.sm)

@@ -205,7 +205,7 @@ private struct SecurityTab: View {
                                 ? "Guided Access is on: only the 5-tap gesture + PIN code opens the settings."
                                 : "Guided Access is off: a visitor can leave the app with a swipe from the bottom edge.")
         }
-        SettingsSection(title: guidedAccess ? "Guided Access Setup" : "How to Lock This iPad", icon: "list.number") {
+        SettingsSection(title: guidedAccess ? "Guided Access Setup" : "How to Lock This \(UIDevice.current.model)", icon: "list.number") {
             GuidedAccessGuide()
         }
         SettingsSection(title: "Settings Access", icon: "hand.tap.fill") {
