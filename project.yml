@@ -44,6 +44,9 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        # Asked by iOS the first time a kiosk page calls getUserMedia (video calls, QR scanners).
+        NSCameraUsageDescription: The kiosk page can use the camera, for example for a video call or to scan a code.
+        NSMicrophoneUsageDescription: The kiosk page can use the microphone, for example for a video call.
         # Kiosk pages are often plain http on a local network.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoadsInWebContent: true

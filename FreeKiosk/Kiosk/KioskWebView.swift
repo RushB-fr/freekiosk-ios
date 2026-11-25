@@ -152,6 +152,19 @@ struct KioskWebView: UIViewRepresentable {
             Task { @MainActor in self.page.didFail(reason: reason, url: url) }
         }
 
+        /// Camera and microphone for `getUserMedia`: granted without a web prompt, as on Android
+        /// (`mediaCapturePermissionGrantType="grant"`). The page is chosen by the operator. iOS still
+        /// asks the system permission once per device (usage texts in `project.yml`).
+        func webView(
+            _ webView: WKWebView,
+            requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+            initiatedByFrame frame: WKFrameInfo,
+            type: WKMediaCaptureType,
+            decisionHandler: @escaping (WKPermissionDecision) -> Void
+        ) {
+            decisionHandler(.grant)
+        }
+
         /// `target="_blank"` and `window.open`: load in the same view instead of a new window.
         func webView(
             _ webView: WKWebView,
