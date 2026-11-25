@@ -3,7 +3,9 @@ import UIKit
 
 @main
 struct FreeKioskApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var settings = KioskSettings()
+    @StateObject private var guidedAccess = GuidedAccessMonitor()
     @StateObject private var pinStore = PinStore()
 
     init() {
@@ -22,6 +24,7 @@ struct FreeKioskApp: App {
         WindowGroup {
             RootView(pinStore: pinStore)
                 .environmentObject(settings)
+                .environmentObject(guidedAccess)
         }
     }
 }
@@ -44,6 +47,7 @@ enum AdminRoute: Identifiable {
 
 struct RootView: View {
     @EnvironmentObject private var settings: KioskSettings
+    @EnvironmentObject private var guidedAccess: GuidedAccessMonitor
     @ObservedObject var pinStore: PinStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var route: AdminRoute?
@@ -59,6 +63,7 @@ struct RootView: View {
         .fullScreenCover(item: $route) { route in
             admin(route)
                 .environmentObject(settings)
+                .environmentObject(guidedAccess)
                 .persistentSystemOverlays(.hidden)
         }
         .persistentSystemOverlays(.hidden)
@@ -95,7 +100,9 @@ struct RootView: View {
 
     /// The secret gesture: PIN (unless just entered), then settings.
     private func openAdmin() {
-        guard route == nil else { return }
+        // In a Guided Access session where the operator turned off "FreeKiosk Settings",
+        // the gesture does nothing: ending the session (triple-click + passcode) comes first.
+        guard route == nil, guidedAccess.adminAccessAllowed else { return }
         if !pinStore.hasPIN {
             route = .createPIN(thenSettings: true)
         } else {

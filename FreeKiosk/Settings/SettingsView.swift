@@ -18,6 +18,7 @@ struct SettingsView: View {
     }
 
     @EnvironmentObject private var settings: KioskSettings
+    @EnvironmentObject private var guidedAccessMonitor: GuidedAccessMonitor
     @ObservedObject var pinStore: PinStore
     let close: () -> Void
 
@@ -25,7 +26,6 @@ struct SettingsView: View {
     @State private var tab: Tab = .general
     @State private var showsURLError = false
     @State private var changingPIN = false
-    @State private var guidedAccess = UIAccessibility.isGuidedAccessEnabled
 
     var body: some View {
         VStack(spacing: 0) {
@@ -50,14 +50,13 @@ struct SettingsView: View {
         }
         .background(Colors.background.ignoresSafeArea())
         .onAppear { draft = SettingsDraft(settings) }
-        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.guidedAccessStatusDidChangeNotification)) { _ in
-            guidedAccess = UIAccessibility.isGuidedAccessEnabled
-        }
         .fullScreenCover(isPresented: $changingPIN) {
             PinView(mode: .create, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
                     onSuccess: { changingPIN = false }, onCancel: { changingPIN = false })
         }
     }
+
+    private var guidedAccess: Bool { guidedAccessMonitor.isEnabled }
 
     private var header: some View {
         VStack(spacing: 0) {
@@ -205,6 +204,9 @@ private struct SecurityTab: View {
                             text: guidedAccess
                                 ? "Guided Access is on: only the 5-tap gesture + PIN code opens the settings."
                                 : "Guided Access is off: a visitor can leave the app with a swipe from the bottom edge.")
+        }
+        SettingsSection(title: guidedAccess ? "Guided Access Setup" : "How to Lock This iPad", icon: "list.number") {
+            GuidedAccessGuide()
         }
         SettingsSection(title: "Settings Access", icon: "hand.tap.fill") {
             SettingsSlider(label: "Taps to Open Settings",

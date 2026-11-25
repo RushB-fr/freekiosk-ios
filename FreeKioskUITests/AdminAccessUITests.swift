@@ -77,7 +77,9 @@ final class AdminAccessUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Web Page Zoom"].waitForExistence(timeout: 5))
         snapshot("5-settings-display")
         app.buttons["Security"].tap()
-        XCTAssertTrue(app.staticTexts["Settings Access"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["How to Lock This iPad"].waitForExistence(timeout: 5),
+                      "Guided Access is off in the simulator: the guide is shown")
+        XCTAssertTrue(app.staticTexts["Turn on Guided Access"].exists)
         snapshot("6-settings-security")
     }
 

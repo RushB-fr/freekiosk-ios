@@ -176,3 +176,26 @@ final class PinStoreFailureTests: XCTestCase {
         XCTAssertEqual(settings.defaultBrightness, 0.7)
     }
 }
+
+final class GuidedAccessTests: XCTestCase {
+    func testAdminAccessRule() {
+        XCTAssertTrue(GuidedAccessMonitor.adminAccessAllowed(guidedAccessOn: false, settingsAccessAllowed: false),
+                      "outside Guided Access the restriction does not apply")
+        XCTAssertTrue(GuidedAccessMonitor.adminAccessAllowed(guidedAccessOn: true, settingsAccessAllowed: true))
+        XCTAssertFalse(GuidedAccessMonitor.adminAccessAllowed(guidedAccessOn: true, settingsAccessAllowed: false))
+    }
+
+    func testRestrictionIsDeclared() {
+        let delegate = AppDelegate()
+        XCTAssertEqual(delegate.guidedAccessRestrictionIdentifiers, [GuidedAccessMonitor.settingsRestriction])
+        XCTAssertEqual(delegate.textForGuidedAccessRestriction(withIdentifier: GuidedAccessMonitor.settingsRestriction),
+                       "FreeKiosk Settings")
+    }
+
+    func testGuideCoversTheIssueSteps() {
+        let text = GuidedAccessGuide.steps.map { $0.title + " " + $0.detail }.joined(separator: " ")
+        for step in ["Guided Access on", "Passcode", "Side Button", "Display Auto-Lock", "triple-click"] {
+            XCTAssertTrue(text.contains(step), step)
+        }
+    }
+}

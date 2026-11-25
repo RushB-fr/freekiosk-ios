@@ -7,11 +7,11 @@ import Foundation
 /// Difference with Android: there is no default PIN. The operator chooses one at setup.
 @MainActor
 final class PinStore: ObservableObject {
-    static let iterations: UInt32 = 100_000
-    static let saltLength = 32
-    static let lockoutDuration: TimeInterval = 15 * 60
-    static let authorizationDuration: TimeInterval = 60
-    static let lengthRange = 4...12
+    nonisolated static let iterations: UInt32 = 100_000
+    nonisolated static let saltLength = 32
+    nonisolated static let lockoutDuration: TimeInterval = 15 * 60
+    nonisolated static let authorizationDuration: TimeInterval = 60
+    nonisolated static let lengthRange = 4...12
 
     enum Verification: Equatable {
         case accepted
