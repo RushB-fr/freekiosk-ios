@@ -44,6 +44,9 @@ final class AdminAccessUITests: XCTestCase {
         enterPIN("4821")
         XCTAssertTrue(app.staticTexts["Confirm the PIN Code"].waitForExistence(timeout: 5))
         enterPIN("4821")
+        // The PIN screen must really close (on iPad the page underneath is visible to XCUITest).
+        XCTAssertTrue(app.staticTexts["Confirm the PIN Code"].waitForNonExistence(timeout: 5),
+                      "PIN screen still shown after confirming")
 
         // Kiosk, on the error screen.
         XCTAssertTrue(app.staticTexts["Loading Error"].waitForExistence(timeout: 10))

@@ -33,20 +33,26 @@ final class KioskPageTests: XCTestCase {
     }
 
     @MainActor
+    func testDefaultAutoReloadDelayIsAndroids() {
+        XCTAssertEqual(KioskPage().autoReloadDelay, .seconds(5))
+    }
+
+    @MainActor
     func testAutoReloadFiresAfterTheDelay() async throws {
-        let page = KioskPage()
+        let page = KioskPage(autoReloadDelay: .milliseconds(100))
         page.autoReload = true
         page.didFail(reason: "offline", url: nil)
-        try await Task.sleep(for: .seconds(5.5))
+        XCTAssertEqual(page.reloadToken, 0, "not before the delay")
+        try await Task.sleep(for: .seconds(2))
         XCTAssertEqual(page.reloadToken, 1)
         XCTAssertNil(page.errorReason)
     }
 
     @MainActor
     func testNoAutoReloadWhenDisabled() async throws {
-        let page = KioskPage()
+        let page = KioskPage(autoReloadDelay: .milliseconds(100))
         page.didFail(reason: "offline", url: nil)
-        try await Task.sleep(for: .seconds(5.5))
+        try await Task.sleep(for: .seconds(2))
         XCTAssertEqual(page.reloadToken, 0)
         XCTAssertEqual(page.errorReason, "offline")
     }

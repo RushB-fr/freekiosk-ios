@@ -36,13 +36,10 @@ enum AdminRoute: Identifiable {
     case unlock
     case settings
 
-    var id: String {
-        switch self {
-        case .createPIN: "createPIN"
-        case .unlock: "unlock"
-        case .settings: "settings"
-        }
-    }
+    /// One identity for every step: going from the PIN to the settings swaps the content of the
+    /// same full-screen cover. A new identity would dismiss and present again, and on iPad the
+    /// second presentation is dropped while the first one is still animating out.
+    var id: String { "admin" }
 }
 
 struct RootView: View {

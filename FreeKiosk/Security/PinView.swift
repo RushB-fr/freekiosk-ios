@@ -19,6 +19,7 @@ struct PinView: View {
     @State private var message: String?
     @State private var lockedUntil: Date?
     @FocusState private var focused: Bool
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     private var title: String {
         switch mode {
@@ -53,6 +54,9 @@ struct PinView: View {
             .padding(Spacing.screenVertical)
             .frame(maxWidth: 420)
         }
+        // On iPad the keyboard never reaches the centred form: keep it still, so the Validate
+        // button does not move under the finger while the keyboard animates.
+        .ignoresSafeArea(.keyboard, edges: sizeClass == .regular ? .bottom : [])
         .onAppear {
             lockedUntil = mode == .unlock ? pinStore.lockedUntil : nil
             focused = true
@@ -94,6 +98,8 @@ struct PinView: View {
                 .background(RoundedRectangle(cornerRadius: Spacing.inputRadius).fill(Colors.surface))
                 .overlay(RoundedRectangle(cornerRadius: Spacing.inputRadius).stroke(Colors.primary, lineWidth: 2))
                 .onChange(of: pin) { pin = String($0.filter(\.isNumber).prefix(PinStore.lengthRange.upperBound)) }
+                .submitLabel(.done)
+                .onSubmit { if pin.count >= PinStore.lengthRange.lowerBound { validate() } }
                 .padding(.bottom, Spacing.xl)
 
             Button("Validate", action: validate)

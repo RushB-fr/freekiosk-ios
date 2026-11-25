@@ -4,8 +4,12 @@ import WebKit
 /// Loading and error state of the kiosk page, shared by the web view and its overlays.
 @MainActor
 final class KioskPage: ObservableObject {
-    /// Delay before an automatic reload, as on Android.
-    static let autoReloadDelay: Duration = .seconds(5)
+    /// Delay before an automatic reload, as on Android. Shorter only in tests.
+    let autoReloadDelay: Duration
+
+    init(autoReloadDelay: Duration = .seconds(5)) {
+        self.autoReloadDelay = autoReloadDelay
+    }
 
     /// True until the first page has finished loading.
     @Published private(set) var isLoading = true
@@ -35,7 +39,7 @@ final class KioskPage: ObservableObject {
         autoReloadTask?.cancel()
         guard autoReload else { return }
         autoReloadTask = Task { [weak self] in
-            try? await Task.sleep(for: Self.autoReloadDelay)
+            try? await Task.sleep(for: self?.autoReloadDelay ?? .seconds(5))
             guard !Task.isCancelled else { return }
             self?.reload()
         }
