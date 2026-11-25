@@ -7,7 +7,13 @@ struct SettingsView: View {
     enum Tab: String, CaseIterable, Identifiable {
         case general, display, security
         var id: Self { self }
-        var title: String { rawValue.capitalized }
+        var title: LocalizedStringKey {
+            switch self {
+            case .general: "General"
+            case .display: "Display"
+            case .security: "Security"
+            }
+        }
         var icon: String {
             switch self {
             case .general: "house.fill"

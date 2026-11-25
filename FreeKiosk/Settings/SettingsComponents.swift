@@ -4,7 +4,7 @@ import SwiftUI
 
 /// White card with an icon and a title (`SettingsSection.tsx`).
 struct SettingsSection<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     let icon: String
     @ViewBuilder let content: Content
 
@@ -30,8 +30,8 @@ struct SettingsSection<Content: View>: View {
 
 /// Label, hint and a switch on the right (`SettingsSwitch.tsx`).
 struct SettingsSwitch: View {
-    let label: String
-    var hint: String?
+    let label: LocalizedStringKey
+    var hint: LocalizedStringKey?
     @Binding var isOn: Bool
 
     var body: some View {
@@ -50,7 +50,7 @@ struct SettingsSwitch: View {
 struct SettingsInfoBox: View {
     enum Kind { case info, warning, success, error }
     let kind: Kind
-    let text: String
+    let text: LocalizedStringKey
 
     private var colors: (background: Color, border: Color) {
         switch kind {
@@ -76,10 +76,10 @@ struct SettingsInfoBox: View {
 
 /// Label, text field and hint (`SettingsInput.tsx`).
 struct SettingsInput: View {
-    let label: String
-    let placeholder: String
-    var hint: String?
-    var error: String?
+    let label: LocalizedStringKey
+    let placeholder: LocalizedStringKey
+    var hint: LocalizedStringKey?
+    var error: LocalizedStringKey?
     var keyboard: UIKeyboardType = .default
     @Binding var text: String
 
@@ -112,9 +112,9 @@ struct SettingsInput: View {
 
 /// Side-by-side options, the selected one filled with the brand colour (`SettingsModeSelector.tsx`).
 struct SettingsModeSelector<Value: Hashable>: View {
-    let label: String
-    let options: [(value: Value, title: String, icon: String)]
-    var hint: String?
+    let label: LocalizedStringKey
+    let options: [(value: Value, title: LocalizedStringKey, icon: String)]
+    var hint: LocalizedStringKey?
     @Binding var selection: Value
 
     var body: some View {
@@ -145,8 +145,8 @@ struct SettingsModeSelector<Value: Hashable>: View {
 
 /// Label, presets, big value and a slider (`SettingsSlider.tsx`).
 struct SettingsSlider: View {
-    let label: String
-    var hint: String?
+    let label: LocalizedStringKey
+    var hint: LocalizedStringKey?
     let range: ClosedRange<Double>
     var step: Double = 1
     var presets: [Double] = []
@@ -189,8 +189,8 @@ struct SettingsSlider: View {
 /// Status badge under the settings title (Android "Device Owner Active"; on iOS, Guided Access).
 struct StatusBadge: View {
     let isActive: Bool
-    let activeText: String
-    let inactiveText: String
+    let activeText: LocalizedStringKey
+    let inactiveText: LocalizedStringKey
 
     var body: some View {
         Label(isActive ? activeText : inactiveText,

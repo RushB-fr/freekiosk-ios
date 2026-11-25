@@ -193,7 +193,7 @@ final class GuidedAccessTests: XCTestCase {
     }
 
     func testGuideCoversTheIssueSteps() {
-        let text = GuidedAccessGuide.steps.map { $0.title + " " + $0.detail }.joined(separator: " ")
+        let text = GuidedAccessGuide.steps.map { String(localized: $0.title) + " " + String(localized: $0.detail) }.joined(separator: " ")
         for step in ["Guided Access on", "Passcode", "Side Button", "Display Auto-Lock", "triple-click"] {
             XCTAssertTrue(text.contains(step), step)
         }

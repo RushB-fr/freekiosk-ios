@@ -81,8 +81,8 @@ struct WelcomeView: View {
 
 private struct Step: View {
     let number: Int
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.md) {
@@ -141,7 +141,7 @@ private struct TapPractice: View {
         .accessibilityIdentifier("tapPractice")
     }
 
-    private var label: String {
+    private var label: LocalizedStringKey {
         if succeeded { return "That's it! This opens the PIN screen on the kiosk." }
         if taps == 0 { return "Try it here: tap \(count) times" }
         return "\(taps) / \(count)"

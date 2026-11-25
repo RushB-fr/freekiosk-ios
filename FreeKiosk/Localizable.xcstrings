@@ -1,0 +1,1113 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "": {},
+    "%lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld / %2$lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld"
+          }
+        }
+      }
+    },
+    "4 to 12 digits. It protects the kiosk settings: keep it somewhere safe.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 à 12 chiffres. Il protège les réglages du kiosque : conservez-le en lieu sûr."
+          }
+        }
+      }
+    },
+    "Adjusts how web pages are rendered. 100% matches Safari's default.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste l'affichage des pages web. 100 % correspond à l'affichage par défaut de Safari."
+          }
+        }
+      }
+    },
+    "After this many wrong PINs, the PIN screen is locked for 15 minutes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après ce nombre de codes PIN erronés, l'écran du code PIN est bloqué pendant 15 minutes."
+          }
+        }
+      }
+    },
+    "All the taps must happen within this time.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les appuis doivent avoir lieu dans ce délai."
+          }
+        }
+      }
+    },
+    "Allow the secret tap gesture and PIN to open the kiosk settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser le geste secret et le code PIN à ouvrir les réglages du kiosque"
+          }
+        }
+      }
+    },
+    "An error screen shows a gear button in the bottom corner: tap it %lld times to reach the settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un écran d'erreur affiche une roue crantée dans le coin inférieur : appuyez dessus %lld fois pour accéder aux réglages."
+          }
+        }
+      }
+    },
+    "App Brightness Control": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle de luminosité par l'application"
+          }
+        }
+      }
+    },
+    "At the same spot, anywhere on the page, within %@ seconds.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au même endroit, n'importe où sur la page, en moins de %@ secondes."
+          }
+        }
+      }
+    },
+    "Attempts Before Lockout": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentatives avant blocage"
+          }
+        }
+      }
+    },
+    "Auto Reload": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechargement automatique"
+          }
+        }
+      }
+    },
+    "Automatic reload in 5 seconds...": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechargement automatique dans 5 secondes..."
+          }
+        }
+      }
+    },
+    "Automatically reload the page on network error": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recharger automatiquement la page en cas d'erreur réseau"
+          }
+        }
+      }
+    },
+    "Back to Kiosk": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour au kiosque"
+          }
+        }
+      }
+    },
+    "Brightness": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luminosité"
+          }
+        }
+      }
+    },
+    "Brightness Control": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrôle de luminosité"
+          }
+        }
+      }
+    },
+    "Change PIN": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changer le code PIN"
+          }
+        }
+      }
+    },
+    "Choose a PIN Code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un code PIN"
+          }
+        }
+      }
+    },
+    "Confirm the PIN Code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmez le code PIN"
+          }
+        }
+      }
+    },
+    "Custom UA active. Clear the field to use the default.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User-Agent personnalisé actif. Videz le champ pour utiliser celui par défaut."
+          }
+        }
+      }
+    },
+    "Custom User Agent": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User-Agent personnalisé"
+          }
+        }
+      }
+    },
+    "Default (Safari)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par défaut (Safari)"
+          }
+        }
+      }
+    },
+    "Disable Overscroll Effect": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver l'effet d'étirement"
+          }
+        }
+      }
+    },
+    "Disable User Zoom": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactiver le zoom utilisateur"
+          }
+        }
+      }
+    },
+    "Display": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affichage"
+          }
+        }
+      }
+    },
+    "Enter PIN Code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrez le code PIN"
+          }
+        }
+      }
+    },
+    "Enter a valid http or https address.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez une adresse http ou https valide."
+          }
+        }
+      }
+    },
+    "Enter the address of the page to display.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez l'adresse de la page à afficher."
+          }
+        }
+      }
+    },
+    "Enter your PIN": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez votre code PIN"
+          }
+        }
+      }
+    },
+    "FreeKiosk": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        }
+      }
+    },
+    "FreeKiosk Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages FreeKiosk"
+          }
+        }
+      }
+    },
+    "FreeKiosk manages screen brightness": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk gère la luminosité de l'écran"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Général"
+          }
+        }
+      }
+    },
+    "Guided Access": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès guidé"
+          }
+        }
+      }
+    },
+    "Guided Access Active": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès guidé actif"
+          }
+        }
+      }
+    },
+    "Guided Access Off": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès guidé désactivé"
+          }
+        }
+      }
+    },
+    "Guided Access Setup": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration de l'Accès guidé"
+          }
+        }
+      }
+    },
+    "Guided Access is off: a visitor can leave the app with a swipe from the bottom edge.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'Accès guidé est désactivé : un visiteur peut quitter l'app en balayant depuis le bas de l'écran."
+          }
+        }
+      }
+    },
+    "Guided Access is on: only the 5-tap gesture + PIN code opens the settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'Accès guidé est actif : seuls le geste des 5 appuis et le code PIN ouvrent les réglages."
+          }
+        }
+      }
+    },
+    "Hide the Steps": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer les étapes"
+          }
+        }
+      }
+    },
+    "Home Assistant": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant"
+          }
+        }
+      }
+    },
+    "How to Lock This %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrouiller cet %@"
+          }
+        }
+      }
+    },
+    "If the Page Does Not Load": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si la page ne se charge pas"
+          }
+        }
+      }
+    },
+    "In Options, turn off Side Button and Volume Buttons, keep Touch on, check FreeKiosk Settings, then tap Start.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Options, désactivez Bouton latéral et Boutons de volume, laissez Toucher activé, cochez Réglages FreeKiosk, puis touchez Démarrer."
+          }
+        }
+      }
+    },
+    "In the same screen, Passcode Settings > Set Guided Access Passcode. Only this passcode ends the session: keep it with the FreeKiosk PIN.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans le même écran, Réglages des codes > Définir le code d'Accès guidé. Seul ce code met fin à la session : conservez-le avec le code PIN FreeKiosk."
+          }
+        }
+      }
+    },
+    "Incorrect PIN. %lld attempts remaining": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code PIN incorrect. %lld tentatives restantes"
+          }
+        }
+      }
+    },
+    "Incorrect PIN. 1 attempt remaining": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code PIN incorrect. 1 tentative restante"
+          }
+        }
+      }
+    },
+    "Keep the screen on": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder l'écran allumé"
+          }
+        }
+      }
+    },
+    "Leave empty to use the default Safari user agent.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez vide pour utiliser le User-Agent Safari par défaut."
+          }
+        }
+      }
+    },
+    "Loading Error": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur de chargement"
+          }
+        }
+      }
+    },
+    "Loading...": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement..."
+          }
+        }
+      }
+    },
+    "Lock Mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode verrouillé"
+          }
+        }
+      }
+    },
+    "Lock This %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrouiller cet %@"
+          }
+        }
+      }
+    },
+    "Lock the buttons": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer les boutons"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode"
+          }
+        }
+      }
+    },
+    "Open FreeKiosk, then triple-click the side button (or the Home button).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez FreeKiosk, puis cliquez trois fois sur le bouton latéral (ou le bouton principal)."
+          }
+        }
+      }
+    },
+    "Open Settings First": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir d'abord les réglages"
+          }
+        }
+      }
+    },
+    "Open the Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages"
+          }
+        }
+      }
+    },
+    "PIN Code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code PIN"
+          }
+        }
+      }
+    },
+    "Page Edges": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bords de la page"
+          }
+        }
+      }
+    },
+    "Prevent pinch-to-zoom and double-tap zoom on the web page. The admin zoom level above still applies.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empêche le pincement et le double-tap pour zoomer sur la page web. Le niveau de zoom administrateur ci-dessus reste appliqué."
+          }
+        }
+      }
+    },
+    "Reason: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raison : %@"
+          }
+        }
+      }
+    },
+    "Reload Now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recharger maintenant"
+          }
+        }
+      }
+    },
+    "Reload on Error": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recharger en cas d'erreur"
+          }
+        }
+      }
+    },
+    "Remove the elastic stretch shown when dragging past the top or bottom of a page.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprime l'effet élastique affiché quand on fait glisser au-delà du haut ou du bas d'une page."
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "Security": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sécurité"
+          }
+        }
+      }
+    },
+    "Set a passcode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Définir un code"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Settings > Accessibility > Guided Access, then turn Guided Access on.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages > Accessibilité > Accès guidé, puis activez l'Accès guidé."
+          }
+        }
+      }
+    },
+    "Settings Access": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès aux réglages"
+          }
+        }
+      }
+    },
+    "Show Me How": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir comment faire"
+          }
+        }
+      }
+    },
+    "Standard": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer"
+          }
+        }
+      }
+    },
+    "Start the Kiosk": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer le kiosque"
+          }
+        }
+      }
+    },
+    "Start the session": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer la session"
+          }
+        }
+      }
+    },
+    "Still in Guided Access settings, set Display Auto-Lock to the longest value offered (Never if available).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toujours dans les réglages de l'Accès guidé, réglez le verrouillage automatique de l'écran sur la durée la plus longue proposée (Jamais si disponible)."
+          }
+        }
+      }
+    },
+    "System manages brightness (Control Center, iOS settings)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le système gère la luminosité (Centre de contrôle, réglages iOS)"
+          }
+        }
+      }
+    },
+    "Tap %lld times quickly": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez %lld fois rapidement"
+          }
+        }
+      }
+    },
+    "Tap the settings button 5× to return to settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez 5× sur le bouton réglages pour revenir aux réglages"
+          }
+        }
+      }
+    },
+    "Tap this many times at the same spot to open the settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre d'appuis au même endroit pour ouvrir les réglages."
+          }
+        }
+      }
+    },
+    "Taps to Open Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuis pour ouvrir les réglages"
+          }
+        }
+      }
+    },
+    "That's it! This opens the PIN screen on the kiosk.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est bien ça ! Ce geste ouvre l'écran du code PIN sur le kiosque."
+          }
+        }
+      }
+    },
+    "The PIN could not be saved on this device. Try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code PIN n'a pas pu être enregistré sur cet appareil. Réessayez."
+          }
+        }
+      }
+    },
+    "The PIN must have 4 to 12 digits.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code PIN doit comporter 4 à 12 chiffres."
+          }
+        }
+      }
+    },
+    "The PIN screen is locked. Retry in:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'écran du code PIN est bloqué. Réessayez dans :"
+          }
+        }
+      }
+    },
+    "The page shown full screen by the kiosk.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La page affichée en plein écran par le kiosque."
+          }
+        }
+      }
+    },
+    "The settings are protected by the administrator PIN.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les réglages sont protégés par le code PIN administrateur."
+          }
+        }
+      }
+    },
+    "The settings open. Nothing changes for the page until you tap Save.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les réglages s'ouvrent. Rien ne change pour la page tant que vous n'avez pas touché Enregistrer."
+          }
+        }
+      }
+    },
+    "The two PINs differ. Choose the PIN again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux codes PIN sont différents. Choisissez à nouveau le code PIN."
+          }
+        }
+      }
+    },
+    "Time Allowed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délai autorisé"
+          }
+        }
+      }
+    },
+    "To end the session: triple-click, then enter the Guided Access passcode.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour terminer la session : cliquez trois fois, puis saisissez le code d'Accès guidé."
+          }
+        }
+      }
+    },
+    "Too Many Failed Attempts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop de tentatives échouées"
+          }
+        }
+      }
+    },
+    "Try it here: tap %lld times": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayez ici : appuyez %lld fois"
+          }
+        }
+      }
+    },
+    "Turn on Guided Access": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer l'Accès guidé"
+          }
+        }
+      }
+    },
+    "URL": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL"
+          }
+        }
+      }
+    },
+    "URL: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL : %@"
+          }
+        }
+      }
+    },
+    "User Agent": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User-Agent"
+          }
+        }
+      }
+    },
+    "Validate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valider"
+          }
+        }
+      }
+    },
+    "Visitors only see the page. Here is how you get back to the settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les visiteurs ne voient que la page. Voici comment revenir aux réglages."
+          }
+        }
+      }
+    },
+    "Web Page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page web"
+          }
+        }
+      }
+    },
+    "Web Page Zoom": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom de la page web"
+          }
+        }
+      }
+    },
+    "Without Guided Access, a visitor can leave the app with a swipe from the bottom edge. Guided Access keeps the %@ on FreeKiosk.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans l'Accès guidé, un visiteur peut quitter l'app en balayant depuis le bas de l'écran. L'Accès guidé maintient l'%@ sur FreeKiosk."
+          }
+        }
+      }
+    },
+    "Your Kiosk Is Ready": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre kiosque est prêt"
+          }
+        }
+      }
+    },
+    "Zoom Level": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau de zoom"
+          }
+        }
+      }
+    },
+    "Zooms the page body so dashboards re-flow to fill the screen.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoome le corps de la page pour que les tableaux de bord se réorganisent et remplissent l'écran."
+          }
+        }
+      }
+    },
+    "Zooms the whole document (html). Recommended for most websites.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoome le document entier (html). Recommandé pour la plupart des sites web."
+          }
+        }
+      }
+    },
+    "https://example.com": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://example.com"
+          }
+        }
+      }
+    },
+    "iOS only lets the person on site lock the iPad to an app. Settings > Accessibility > Guided Access, then triple-click the side or home button in FreeKiosk.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur iOS, seule la personne sur place peut verrouiller l'appareil sur une app : Réglages > Accessibilité > Accès guidé, puis cliquez trois fois sur le bouton latéral ou principal dans FreeKiosk."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

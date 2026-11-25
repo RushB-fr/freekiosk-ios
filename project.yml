@@ -6,11 +6,15 @@ options:
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
+  developmentLanguage: en
 settings:
   base:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
+    # Strings are extracted by the compiler into the String Catalogs (Localizable, InfoPlist).
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     # Apple Developer Team ID (developer.apple.com > Account > Membership). Not a secret:
     # set it here and commit it, otherwise the team picked in Xcode is lost at each regeneration.
     DEVELOPMENT_TEAM: QF2LGK96Q9
@@ -91,3 +95,6 @@ schemes:
       targets:
         - FreeKioskTests
         - FreeKioskUITests
+      # Unit tests check English strings whatever the simulator language (UI tests set their own).
+      commandLineArguments:
+        "-AppleLanguages (en)": true

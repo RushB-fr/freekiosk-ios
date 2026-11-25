@@ -11,7 +11,7 @@ final class AdminAccessUITests: XCTestCase {
 
     /// UI test taps are slow: allow the longest gesture time the settings offer (5 s).
     private func launch(url: String) {
-        app.launchArguments = ["-uiTestingReset", "-general.url", url, "-security.returnTapTimeout", "5000"]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-uiTestingReset", "-general.url", url, "-security.returnTapTimeout", "5000"]
         app.launch()
     }
 
@@ -20,7 +20,7 @@ final class AdminAccessUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(pin)
-        app.buttons["Validate"].tap()
+        app.buttons["validatePIN"].tap()
     }
 
     private func snapshot(_ name: String) {
@@ -89,6 +89,41 @@ final class AdminAccessUITests: XCTestCase {
                       "Guided Access is off in the simulator: the guide is shown")
         XCTAssertTrue(app.staticTexts["Turn on Guided Access"].exists)
         snapshot("6-settings-security")
+    }
+
+    /// The whole flow in French: key texts translated, a screenshot per screen for review.
+    func testFrenchScreens() {
+        app.launchArguments = ["-AppleLanguages", "(fr)", "-AppleLocale", "fr_FR", "-uiTestingReset",
+                               "-general.url", "http://127.0.0.1:9/", "-security.returnTapTimeout", "5000"]
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["Choisissez un code PIN"].waitForExistence(timeout: 5))
+        snapshot("fr-1-pin")
+        enterPIN("4821")
+        XCTAssertTrue(app.staticTexts["Confirmez le code PIN"].waitForExistence(timeout: 5))
+        enterPIN("4821")
+        XCTAssertTrue(app.staticTexts["Votre kiosque est prêt"].waitForExistence(timeout: 5))
+        snapshot("fr-2-welcome")
+        app.buttons["Démarrer le kiosque"].tap()
+
+        XCTAssertTrue(app.staticTexts["Erreur de chargement"].waitForExistence(timeout: 10))
+        snapshot("fr-3-error")
+        let gear = app.buttons["settingsGear"]
+        for _ in 0..<5 { gear.tap() }
+        XCTAssertTrue(app.staticTexts["Entrez le code PIN"].waitForExistence(timeout: 5))
+        enterPIN("0000")
+        XCTAssertTrue(app.staticTexts["Code PIN incorrect. 4 tentatives restantes"].waitForExistence(timeout: 5))
+        snapshot("fr-4-wrong-pin")
+        enterPIN("4821")
+
+        XCTAssertTrue(app.staticTexts["Accès guidé désactivé"].waitForExistence(timeout: 5))
+        snapshot("fr-5-general")
+        app.buttons["Affichage"].tap()
+        XCTAssertTrue(app.staticTexts["Zoom de la page web"].waitForExistence(timeout: 5))
+        snapshot("fr-6-display")
+        app.buttons["Sécurité"].tap()
+        XCTAssertTrue(app.staticTexts["Accès aux réglages"].waitForExistence(timeout: 5))
+        snapshot("fr-7-security")
     }
 
     /// Real page: five taps on the page itself open the PIN screen, and the page still gets the taps.

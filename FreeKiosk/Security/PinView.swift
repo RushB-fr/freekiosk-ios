@@ -16,19 +16,19 @@ struct PinView: View {
 
     @State private var pin = ""
     @State private var firstEntry: String?
-    @State private var message: String?
+    @State private var message: LocalizedStringKey?
     @State private var lockedUntil: Date?
     @FocusState private var focused: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
 
-    private var title: String {
+    private var title: LocalizedStringKey {
         switch mode {
         case .unlock: "Enter PIN Code"
         case .create: firstEntry == nil ? "Choose a PIN Code" : "Confirm the PIN Code"
         }
     }
 
-    private var subtitle: String {
+    private var subtitle: LocalizedStringKey {
         switch mode {
         case .unlock: "The settings are protected by the administrator PIN."
         case .create: "4 to 12 digits. It protects the kiosk settings: keep it somewhere safe."
@@ -106,6 +106,7 @@ struct PinView: View {
 
             Button("Validate", action: validate)
                 .buttonStyle(.primary)
+                .accessibilityIdentifier("validatePIN")
                 .disabled(pin.count < PinStore.lengthRange.lowerBound)
         }
     }
@@ -117,7 +118,9 @@ struct PinView: View {
             case .accepted:
                 onSuccess()
             case .rejected(let remaining):
-                message = "Incorrect PIN. \(remaining) attempt\(remaining == 1 ? "" : "s") remaining"
+                message = remaining == 1
+                    ? "Incorrect PIN. 1 attempt remaining"
+                    : "Incorrect PIN. \(remaining) attempts remaining"
             case .lockedOut(let until):
                 lockedUntil = until
             }

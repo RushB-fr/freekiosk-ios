@@ -52,11 +52,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UIGuidedAccessRestrict
     }
 
     func textForGuidedAccessRestriction(withIdentifier restrictionIdentifier: String) -> String? {
-        "FreeKiosk Settings"
+        String(localized: "FreeKiosk Settings")
     }
 
     func detailTextForGuidedAccessRestriction(withIdentifier restrictionIdentifier: String) -> String? {
-        "Allow the secret tap gesture and PIN to open the kiosk settings"
+        String(localized: "Allow the secret tap gesture and PIN to open the kiosk settings")
     }
 
     func guidedAccessRestriction(
@@ -69,7 +69,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UIGuidedAccessRestrict
 
 /// Step-by-step setup of Guided Access, shown in the Security tab.
 struct GuidedAccessGuide: View {
-    static let steps: [(title: String, detail: String)] = [
+    static let steps: [(title: LocalizedStringResource, detail: LocalizedStringResource)] = [
         ("Turn on Guided Access",
          "Settings > Accessibility > Guided Access, then turn Guided Access on."),
         ("Set a passcode",
