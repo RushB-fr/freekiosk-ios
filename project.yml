@@ -13,7 +13,7 @@ settings:
     SWIFT_VERSION: "5.0"
     # Apple Developer Team ID (developer.apple.com > Account > Membership). Not a secret:
     # set it here and commit it, otherwise the team picked in Xcode is lost at each regeneration.
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: QF2LGK96Q9
 targets:
   FreeKiosk:
     type: application
