@@ -1,0 +1,75 @@
+# XcodeGen spec. The .xcodeproj is generated from this file and never committed:
+# run `xcodegen generate` after cloning or after changing this file.
+name: FreeKiosk
+options:
+  bundleIdPrefix: com.freekiosk
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    # Apple Developer Team ID (developer.apple.com > Account > Membership). Not a secret:
+    # set it here and commit it, otherwise the team picked in Xcode is lost at each regeneration.
+    DEVELOPMENT_TEAM: ""
+targets:
+  FreeKiosk:
+    type: application
+    platform: iOS
+    sources:
+      - path: FreeKiosk
+        excludes:
+          - PrivacyInfo.xcprivacy
+      - path: FreeKiosk/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    info:
+      path: FreeKiosk/Info.plist
+      properties:
+        CFBundleDisplayName: FreeKiosk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        # The kiosk never shows the status bar, on any screen.
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Kiosk pages are often plain http on a local network.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        # Only standard HTTPS: exempt from export compliance, so TestFlight does not ask at each upload.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.freekiosk.ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+  FreeKioskTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - FreeKioskTests
+    dependencies:
+      - target: FreeKiosk
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.freekiosk.ios.tests
+schemes:
+  FreeKiosk:
+    build:
+      targets:
+        FreeKiosk: all
+    test:
+      targets:
+        - FreeKioskTests
