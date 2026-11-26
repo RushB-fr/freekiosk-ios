@@ -1,31 +1,72 @@
-# FreeKiosk for iOS
+<div align="center">
+  <h1>FreeKiosk for iOS</h1>
+  <p><strong>Free open-source kiosk app for iPad and iPhone</strong></p>
 
-iPhone and iPad version of [FreeKiosk](https://github.com/RushB-fr/freekiosk): it shows one web
-page full screen and keeps visitors on it. Dashboards, digital signage, check-in forms, menus,
-information points. Native Swift and SwiftUI, no third-party dependency.
+  <p>
+    <a href="https://freekiosk.app">Website</a> •
+    <a href="#-install">Installation</a> •
+    <a href="https://freekiosk.app/support/">Support</a> •
+    <a href="#-key-capabilities">Features</a>
+  </p>
 
-## Status
+  <p>
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">
+    <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-16%2B-black.svg" alt="iOS and iPadOS 16+">
+    <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138.svg" alt="Swift and SwiftUI">
+    <img src="https://img.shields.io/badge/Dependencies-none-brightgreen.svg" alt="No third-party dependency">
+  </p>
 
-Version 1.0 is a standalone kiosk: everything is configured on the device. The link to
-[FreeKiosk Cloud](https://cloud.freekiosk.app) (remote management) is not built yet.
-This is the app we ship, published as-is because it may be useful to others. It solves our use
-case, not every kiosk use case: read the code before relying on it, and adapt it to your context.
-Issues and pull requests are welcome; we make no promise about response time.
+  <p><strong>A <a href="https://rushb.fr">Rushb</a> Project</strong></p>
+</div>
 
-## Features
+FreeKiosk for iOS turns an iPad or an iPhone into a web kiosk: one page full screen, visitors kept
+on it, settings behind a PIN. It is the iOS app of [FreeKiosk](https://github.com/RushB-fr/freekiosk),
+the open-source kiosk platform for Android tablets.
 
-- Full-screen `WKWebView`, no browser bar, screen kept on
-- Settings behind a PIN (PBKDF2, stored in the Keychain), opened with a secret 5-tap gesture
-- Guided Access status and setup guide (iOS does not let an app lock an unsupervised device by itself)
-- Automatic reload on error, return to the start page after inactivity
-- URL rotation and scheduled pages, URL filter (allow list or block list)
-- Screensaver (dimmed screen or clock page), orientation lock
-- HTTP authentication and trusted self-signed certificates for local servers
-- Session reset for shared tablets
-- Backup and restore, in the same file format as FreeKiosk for Android
-- English and French
+<p align="center">
+  <a href="https://apps.apple.com/app/id6839524365"><img src="https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=appstore&logoColor=white" alt="Download on the App Store"></a>
+</p>
 
-## Build
+<p align="center">
+  <img src="docs/screenshots/any-web-page-full-screen.jpg" alt="FreeKiosk showing a web page full screen on an iPad (demo page)" width="49%">
+  <img src="docs/screenshots/settings-behind-a-pin.jpg" alt="FreeKiosk Security settings on an iPad (demo)" width="49%">
+</p>
+
+### Why teams choose it
+
+- ✅ Free and MIT licensed
+- ✅ Native Swift and SwiftUI, no third-party dependency
+- ✅ Settings behind a PIN, opened with a secret tap gesture
+- ✅ Guided Access status and step-by-step setup to lock the device on the app
+- ✅ Same settings and backup file format as FreeKiosk for Android
+- ✅ Privacy-first: no account, no analytics, nothing collected
+- ✅ English and French
+
+## ✨ Key capabilities
+
+| Area | What you get |
+|---|---|
+| Web kiosk | Full-screen `WKWebView`, no browser bar, screen kept on, zoom, custom user agent |
+| Admin access | PIN (PBKDF2, stored in the Keychain), secret tap gesture, lockout after failed attempts |
+| Lockdown | Guided Access detection and setup guide; iOS does not let an app lock an unsupervised device by itself |
+| Reliability | Automatic reload on error, return to the start page after inactivity |
+| Scheduling | URL rotation, and scheduled pages by day, time or dates |
+| Control | URL filter (allow list or block list), session reset for shared devices, orientation lock |
+| Screensaver | Dimmed screen or a clock page |
+| Local servers | HTTP authentication, trusted self-signed certificates |
+| Backup | Export and import the settings, in the FreeKiosk for Android file format |
+
+## 📦 Install
+
+1. Install FreeKiosk from the [App Store](https://apps.apple.com/app/id6839524365) on an iPad or an
+   iPhone (iOS 16 or later).
+2. Enter the page to show, then choose a PIN.
+3. To reopen the settings: tap 5 times quickly at the same spot, then enter the PIN.
+4. To keep visitors in the app, turn on Guided Access: the Security tab shows each step.
+
+Help and common questions: [freekiosk.app/support](https://freekiosk.app/support/).
+
+## 🛠️ Build from source
 
 Requirements: a Mac with Xcode 26 and [Homebrew](https://brew.sh).
 
@@ -34,33 +75,43 @@ git clone https://github.com/RushB-fr/freekiosk-ios.git
 cd freekiosk-ios
 make setup      # installs XcodeGen
 make open       # generates FreeKiosk.xcodeproj from project.yml and opens Xcode
+make test       # unit and UI tests on a simulator
 ```
 
-The Xcode project is generated from `project.yml` and not committed. To run on your own device,
-set `DEVELOPMENT_TEAM` in `project.yml` to your Apple Developer Team ID and change the bundle ID.
-Details: [docs/development.md](docs/development.md).
+The Xcode project is generated from `project.yml` and not committed. To run on your own device, set
+`DEVELOPMENT_TEAM` in `project.yml` to your Apple Developer Team ID and change the bundle ID.
+Full guide: [docs/development.md](docs/development.md).
 
-## Tests
+## 🗺️ Status and roadmap
 
-```bash
-make test                               # unit and UI tests on the default simulator
-make test SIMULATOR="iPad Pro 11-inch (M5)"
-```
+- `v1.0.0`: standalone kiosk, everything configured on the device
+- Next: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration and
+  commands), then supervised iPads that lock themselves (Autonomous Single App Mode)
 
-The UI tests serve their own pages (`FreeKioskUITests/TestServer.swift`), no network needed.
+This is the app we ship. It solves our use case, not every kiosk use case: read the code before
+relying on it, and adapt it to your context. Planned work is tracked in
+[GitHub Issues](https://github.com/RushB-fr/freekiosk-ios/issues).
 
-## Related repositories
+## 🤝 Contributing
 
-| Repo | Role |
-|---|---|
-| [`freekiosk`](https://github.com/RushB-fr/freekiosk) | Android app |
-| [freekiosk.app](https://freekiosk.app) | Website, [support](https://freekiosk.app/support/) and [privacy policy](https://freekiosk.app/privacy/) |
+Contributions are welcome: open an [issue](https://github.com/RushB-fr/freekiosk-ios/issues) or a
+pull request. Run the unit and UI tests on an iPhone and an iPad simulator before opening a pull
+request. We make no promise about response time.
 
-## License
+This project is developed with AI assistance (Claude Code). All changes are reviewed by a human
+before release.
 
-[MIT](LICENSE), © RushB.
+---
 
-## Development
+## 📄 License
 
-This project is developed with AI assistance (Claude Code).
-All changes are reviewed by a human before release.
+MIT License. See [LICENSE](LICENSE).
+
+<div align="center">
+  <p><strong>Made with ❤️ in France by Rushb</strong></p>
+  <p>
+    <a href="https://freekiosk.app">Website</a> •
+    <a href="https://github.com/RushB-fr/freekiosk">FreeKiosk for Android</a> •
+    <a href="mailto:support@freekiosk.app">Contact</a>
+  </p>
+</div>
