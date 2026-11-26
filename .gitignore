@@ -8,7 +8,7 @@ DerivedData/
 build/
 *.xcresult
 
-# Signing material never lives in the repo (Vaultwarden / CI secrets)
+# Signing material never lives in the repo
 *.p8
 *.p12
 *.mobileprovision

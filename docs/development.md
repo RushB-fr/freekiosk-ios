@@ -4,8 +4,8 @@
 
 - Xcode 26 (Mac App Store), opened once to accept the license and install the iOS platform
 - [Homebrew](https://brew.sh)
-- An iPhone or iPad on iOS 16 or later, and the RushB Apple Developer account added in
-  Xcode > Settings > Accounts
+- An iPhone or iPad on iOS 16 or later, and an Apple Developer account added in
+  Xcode > Settings > Accounts (a free account is enough to run on your own device)
 
 ## First run
 
@@ -22,8 +22,9 @@ generation.
 
 ### Signing
 
-1. Set `DEVELOPMENT_TEAM` in `project.yml` to the Team ID (developer.apple.com > Account >
-   Membership details). It is not a secret: commit it.
+1. Set `DEVELOPMENT_TEAM` in `project.yml` to your Team ID (developer.apple.com > Account >
+   Membership details). It is not a secret. Outside the RushB team, also change the bundle ID
+   `com.freekiosk.ios`, which is registered to RushB.
 2. `make generate`. Automatic signing registers the bundle ID `com.freekiosk.ios` and the
    device on first run.
 
@@ -45,7 +46,8 @@ make test                               # unit tests on the default simulator
 make test SIMULATOR="iPad (A16)"        # another simulator (xcrun simctl list devices)
 ```
 
-Or Cmd+U in Xcode. CI runs the same tests on every PR (`.github/workflows/ci.yml`).
+Or Cmd+U in Xcode. There is no CI: run the tests locally, on an iPhone and an iPad simulator,
+before opening a pull request.
 
 Guided Access and Autonomous Single App Mode cannot be tested in the Simulator: use a device.
 
@@ -60,7 +62,7 @@ auto reload, inactivity return, back button, session reset, pull to refresh, ori
 website authentication, self-signed certificates, URL filter, URL rotation and planner, screensaver,
 tap gesture, PIN lockout, backup and restore.
 
-Not in 1.0: the FreeKiosk Cloud link (phases 2 and 3), supervised iPads (phase 5).
+Not in 1.0: the FreeKiosk Cloud link, supervised iPads (Autonomous Single App Mode).
 
 Tests are signed ad hoc (`CODE_SIGN_IDENTITY=-`): an unsigned build cannot use the Keychain, so
 the PIN would not be stored and the UI tests would fail. UI tests serve their own pages

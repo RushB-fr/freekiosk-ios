@@ -12,7 +12,7 @@ generate:  ## Regenerate FreeKiosk.xcodeproj from project.yml
 open: generate  ## Regenerate and open the project in Xcode
 	open FreeKiosk.xcodeproj
 
-test: generate  ## Run the unit tests on a simulator, like CI
+test: generate  ## Run the unit and UI tests on a simulator
 	xcodebuild test -project FreeKiosk.xcodeproj -scheme FreeKiosk \
 		-destination "platform=iOS Simulator,name=$(SIMULATOR)" -quiet CODE_SIGN_IDENTITY=-
 

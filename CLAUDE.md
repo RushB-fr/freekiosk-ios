@@ -1,8 +1,8 @@
 # CLAUDE.md - freekiosk-ios
 
 iOS / iPadOS version of FreeKiosk: a full-screen web kiosk managed from FreeKiosk Cloud.
-Scope, iOS limits and phase plan: [`docs/feasibility.md`](docs/feasibility.md). Work is tracked
-in GitHub issues, one milestone per phase.
+Version 1.0 is standalone; the FreeKiosk Cloud link comes next. Work is tracked in GitHub
+issues, one milestone per phase. The repository is public: nothing internal goes in it.
 
 ## Stack
 
@@ -16,13 +16,12 @@ in GitHub issues, one milestone per phase.
 ```bash
 make setup      # once per Mac: installs XcodeGen
 make open       # regenerate the project from project.yml and open Xcode
-make test       # unit and UI tests on a simulator, like CI
+make test       # unit and UI tests on a simulator
 ```
 
 Full Mac setup (signing, running on a device): [`docs/development.md`](docs/development.md).
 
-Build and test on a Mac, locally: the GitHub Actions workflow is disabled and must not be relied
-on. Every change goes through a PR; run the unit and UI tests on an iPhone **and** an iPad
+There is no CI (no GitHub Actions): build and test on a Mac, locally. Every change goes through a PR; run the unit and UI tests on an iPhone **and** an iPad
 simulator first, one run at a time (concurrent runs overload the Mac and make UI tests flaky).
 UI strings are localized (`Localizable.xcstrings`, English + French): reuse the Android
 `fr.json` translation when the English text is the same.
@@ -56,6 +55,6 @@ UI strings are localized (`Localizable.xcstrings`, English + French): reuse the 
 - **Be honest about iOS limits.** A command iOS cannot execute (reboot, volume, APK install)
   returns `status: "error"`, never a fake success. Capabilities sent to the cloud list only what
   works.
-- **Secrets** (App Store Connect API key, certificates) live in Vaultwarden and GitHub secrets,
+- **Secrets** (App Store Connect API key, certificates) live in the team password manager,
   never in the repo.
 - Code, comments, commits, issues and PRs in English.
