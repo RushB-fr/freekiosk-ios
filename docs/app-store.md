@@ -84,6 +84,21 @@ iPad Pro 13-inch (M5)), English and French, from a blank install:
 4. Settings, Security tab (URL filter, PIN)
 5. A kiosk page full screen (use a neutral demo page, never a customer's)
 
+The `StoreScreenshots` UI test takes all of them on a demo lobby page (skipped unless asked).
+Run it once per device and language, one run at a time:
+
+```bash
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+mkdir -p /tmp/store/iphone69
+TEST_RUNNER_STORE_SCREENSHOTS_DIR=/tmp/store/iphone69 TEST_RUNNER_STORE_LANGUAGE=fr \
+  xcodebuild test -project FreeKiosk.xcodeproj -scheme FreeKiosk \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max' \
+  -only-testing:FreeKioskUITests/StoreScreenshots CODE_SIGN_IDENTITY=-
+```
+
+Output: `<lang>-1-kiosk.png` … `<lang>-5-security.png`, at 1320 × 2868 (iPhone 6.9") and
+2064 × 2752 (iPad 13"). The PNGs are not committed.
+
 ## Notes for App Review
 
 > FreeKiosk is a configurable kiosk browser for businesses (lobbies, shops, meeting rooms, home

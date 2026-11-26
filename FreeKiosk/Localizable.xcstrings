@@ -2548,7 +2548,7 @@
         }
       }
     },
-    "iOS only lets the person on site lock the iPad to an app. Settings > Accessibility > Guided Access, then triple-click the side or home button in FreeKiosk.": {
+    "iOS only lets the person on site lock the device to an app. Settings > Accessibility > Guided Access, then triple-click the side or home button in FreeKiosk.": {
       "localizations": {
         "fr": {
           "stringUnit": {

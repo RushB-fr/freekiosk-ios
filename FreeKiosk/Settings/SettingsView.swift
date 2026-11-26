@@ -312,7 +312,7 @@ private struct SecurityTab: View {
     var body: some View {
         SettingsSection(title: "Lock Mode", icon: "lock.fill") {
             Text("Guided Access").textStyle(Typography.label)
-            Text("iOS only lets the person on site lock the iPad to an app. Settings > Accessibility > Guided Access, then triple-click the side or home button in FreeKiosk.")
+            Text("iOS only lets the person on site lock the device to an app. Settings > Accessibility > Guided Access, then triple-click the side or home button in FreeKiosk.")
                 .textStyle(Typography.hint)
                 .padding(.top, Spacing.xs)
             SettingsInfoBox(kind: guidedAccess ? .success : .warning,
