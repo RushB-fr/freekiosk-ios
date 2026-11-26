@@ -44,10 +44,10 @@ digital signage, check-in forms, menus, information points.
 • Screensaver: dim the screen or show a clock page
 • Website login (HTTP authentication) and self-signed certificates for local servers
 • Session reset button for shared tablets
-• Backup and restore, compatible with FreeKiosk for Android
+• Backup and restore of the settings
 • English and French
 
-FreeKiosk is the iOS version of the open-source FreeKiosk kiosk app for Android.
+FreeKiosk for iPhone and iPad is part of the open-source FreeKiosk kiosk project.
 
 ### Description (FR)
 
@@ -63,15 +63,15 @@ FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tablea
 • Économiseur d'écran : écran assombri ou page horloge
 • Connexion aux sites (authentification HTTP) et certificats auto-signés pour les serveurs locaux
 • Bouton de réinitialisation de session pour les tablettes partagées
-• Sauvegarde et restauration, compatibles avec FreeKiosk pour Android
+• Sauvegarde et restauration des réglages
 • Français et anglais
 
-FreeKiosk est la version iOS de l'application kiosque open source FreeKiosk pour Android.
+FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKiosk.
 
 ### Keywords (100 characters max)
 
-- EN: `kiosk,kiosk mode,signage,dashboard,home assistant,guided access,fullscreen,browser,display,lock`
-- FR : `kiosque,borne,affichage,tableau de bord,home assistant,accès guidé,plein écran,navigateur,écran`
+- EN: `kiosk,kiosk mode,signage,dashboard,smart home,guided access,fullscreen,browser,display,lock,lobby`
+- FR : `kiosque,borne,affichage,tableau de bord,domotique,accès guidé,plein écran,navigateur,écran,accueil`
 
 ## Screenshots
 
@@ -103,7 +103,7 @@ Output: `<lang>-1-kiosk.png` … `<lang>-5-security.png`, at 1320 × 2868 (iPhon
 
 > FreeKiosk is a configurable kiosk browser for businesses (lobbies, shops, meeting rooms, home
 > dashboards): the operator sets one web page that the device shows full screen, with the settings
-> protected by a PIN. It is the iOS version of the open-source FreeKiosk app for Android.
+> protected by a PIN. It is part of the open-source FreeKiosk kiosk project.
 >
 > To review:
 > 1. On first launch, enter any address, e.g. https://www.apple.com, then choose a PIN (e.g. 1234,
@@ -116,6 +116,9 @@ Output: `<lang>-1-kiosk.png` … `<lang>-5-security.png`, at 1320 × 2868 (iPhon
 >
 > The app collects no data and has no account. Camera and microphone are only used if the page the
 > operator chose asks for them (video calls, QR codes).
+
+Keep other mobile platforms (Android) out of the metadata and the app (guideline 2.3.10), and no
+third-party trademarks in the keywords (2.3.7).
 
 Risk to keep in mind: guideline 4.2 (minimum functionality / "repackaged website"). The notes
 present FreeKiosk as a configurable kiosk tool, which comparable apps on the store are.

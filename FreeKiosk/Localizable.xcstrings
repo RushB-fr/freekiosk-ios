@@ -1648,12 +1648,12 @@
         }
       }
     },
-    "Save the settings to a file, or load a file saved on another iPhone, iPad or Android device. The PIN is never saved in the file.": {
+    "Save the settings to a file, or load a file exported by FreeKiosk on another device. The PIN is never saved in the file.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enregistrez les réglages dans un fichier, ou chargez un fichier enregistré sur un autre iPhone, iPad ou appareil Android. Le code PIN n'est jamais enregistré dans le fichier."
+            "value": "Enregistrez les réglages dans un fichier, ou chargez un fichier exporté par FreeKiosk sur un autre appareil. Le code PIN n'est jamais enregistré dans le fichier."
           }
         }
       }

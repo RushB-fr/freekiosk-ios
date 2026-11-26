@@ -452,7 +452,7 @@ private struct BackupSection: View {
 
     var body: some View {
         SettingsSection(title: "Backup & Restore", icon: "externaldrive") {
-            Text("Save the settings to a file, or load a file saved on another iPhone, iPad or Android device. The PIN is never saved in the file.")
+            Text("Save the settings to a file, or load a file exported by FreeKiosk on another device. The PIN is never saved in the file.")
                 .textStyle(Typography.hint)
                 .padding(.bottom, Spacing.md)
             // Stacked: side by side, two primary buttons (min. 200 pt each) overflow an iPhone screen.
