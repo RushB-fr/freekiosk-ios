@@ -199,3 +199,51 @@ final class GuidedAccessTests: XCTestCase {
         }
     }
 }
+
+final class FirstLaunchTests: XCTestCase {
+    private let suiteName = "FirstLaunchTests"
+    private var defaults: UserDefaults!
+
+    override func setUpWithError() throws {
+        UserDefaults().removePersistentDomain(forName: suiteName)
+        defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+    }
+
+    override func tearDown() {
+        UserDefaults().removePersistentDomain(forName: suiteName)
+        super.tearDown()
+    }
+
+    func testANewInstallDropsTheSecretsOfAPreviousOne() {
+        let secrets = InMemorySecretStore()
+        secrets.set(Data([1]), for: "pin.hash")
+        secrets.set(Data([2]), for: KioskSettings.Key.basicAuthPassword)
+        FirstLaunch.clearLeftoverSecrets(defaults: defaults, secrets: secrets)
+        XCTAssertNil(secrets.data(for: "pin.hash"))
+        XCTAssertNil(secrets.data(for: KioskSettings.Key.basicAuthPassword))
+        XCTAssertTrue(defaults.bool(forKey: FirstLaunch.markerKey))
+    }
+
+    func testLaterLaunchesKeepTheSecrets() {
+        let secrets = InMemorySecretStore()
+        FirstLaunch.clearLeftoverSecrets(defaults: defaults, secrets: secrets)
+        secrets.set(Data([1]), for: "pin.hash")
+        FirstLaunch.clearLeftoverSecrets(defaults: defaults, secrets: secrets)
+        XCTAssertEqual(secrets.data(for: "pin.hash"), Data([1]))
+    }
+
+    func testAFailedClearIsRetriedNextLaunch() {
+        let secrets = InMemorySecretStore()
+        secrets.failsWrites = true
+        FirstLaunch.clearLeftoverSecrets(defaults: defaults, secrets: secrets)
+        XCTAssertFalse(defaults.bool(forKey: FirstLaunch.markerKey))
+    }
+}
+
+final class AppVersionTests: XCTestCase {
+    /// Support asks for this line: "1.0.0 (2)", version then build, both from Info.plist.
+    @MainActor func testSettingsShowVersionAndBuild() {
+        XCTAssertNotNil(SettingsView.appVersion.range(of: #"^\d+\.\d+\.\d+ \(\d+\)$"#, options: .regularExpression),
+                        SettingsView.appVersion)
+    }
+}

@@ -2408,6 +2408,16 @@
         }
       }
     },
+    "Version %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
     "Vertical position: 0% (top) to 100% (bottom)": {
       "localizations": {
         "fr": {

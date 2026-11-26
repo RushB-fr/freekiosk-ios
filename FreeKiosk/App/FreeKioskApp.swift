@@ -10,6 +10,7 @@ struct FreeKioskApp: App {
     @StateObject private var pinStore = PinStore()
 
     init() {
+        defer { FirstLaunch.clearLeftoverSecrets() }
         #if DEBUG
         // UI tests start from a blank install: no settings, no PIN.
         if ProcessInfo.processInfo.arguments.contains("-uiTestingReset") {

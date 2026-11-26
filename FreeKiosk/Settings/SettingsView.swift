@@ -116,8 +116,19 @@ struct SettingsView: View {
                 .font(Typography.label.font)
                 .foregroundStyle(Colors.primary)
                 .padding(.vertical, Spacing.sm)
+            // Asked for by support (freekiosk.app/support), as on Android.
+            Text("Version \(Self.appVersion)")
+                .textStyle(Typography.hint)
+                .accessibilityIdentifier("appVersion")
         }
         .padding(.top, Spacing.sm)
+    }
+
+    static var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "\(version) (\(build))"
     }
 
     private func save() {

@@ -56,3 +56,18 @@ final class InMemorySecretStore: SecretStore {
         return true
     }
 }
+
+/// iOS keeps Keychain items after the app is deleted. Without this, reinstalling the app would
+/// bring back the old PIN, so a forgotten PIN could never be reset. On the first launch of an
+/// install (its settings are empty), the secrets left by a previous install are dropped.
+enum FirstLaunch {
+    static let markerKey = "ios.installMarker"
+    static let secretKeys = ["pin.hash", KioskSettings.Key.basicAuthPassword]
+
+    static func clearLeftoverSecrets(defaults: UserDefaults = .standard, secrets: SecretStore = KeychainStore()) {
+        guard !defaults.bool(forKey: markerKey) else { return }
+        // Mark the install only once every secret is gone, so a failure is retried next launch.
+        let cleared = secretKeys.map { secrets.set(nil, for: $0) }.allSatisfy { $0 }
+        if cleared { defaults.set(true, forKey: markerKey) }
+    }
+}
