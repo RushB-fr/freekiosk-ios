@@ -152,7 +152,23 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 xcodegen generate
 xcodebuild archive -project FreeKiosk.xcodeproj -scheme FreeKiosk -configuration Release \
   -destination 'generic/platform=iOS' -archivePath build/FreeKiosk.xcarchive -allowProvisioningUpdates
-# Then Xcode > Window > Organizer > Distribute App > App Store Connect (TestFlight first).
+# Upload to App Store Connect (TestFlight), with the Apple ID signed in to Xcode:
+cat > build/ExportOptions.plist <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>method</key><string>app-store-connect</string>
+<key>destination</key><string>upload</string>
+<key>teamID</key><string>QF2LGK96Q9</string>
+<key>signingStyle</key><string>automatic</string>
+<key>manageAppVersionAndBuildNumber</key><false/>
+</dict></plist>
+EOF
+xcodebuild -exportArchive -archivePath build/FreeKiosk.xcarchive \
+  -exportOptionsPlist build/ExportOptions.plist -exportPath build/export -allowProvisioningUpdates
 ```
+
+The App ID `com.freekiosk.ios` is registered in the developer portal and the app record exists in
+App Store Connect. Build 1.0.0 (1) was uploaded on 2026-11-26.
 
 Bump `CURRENT_PROJECT_VERSION` in `project.yml` for every upload of the same version.
