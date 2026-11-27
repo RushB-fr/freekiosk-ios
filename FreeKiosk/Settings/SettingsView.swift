@@ -381,35 +381,40 @@ private struct SecurityTab: View {
     }
 }
 
-/// Self-signed certificates (#41): trust the one the kiosk page refused, remove trusted ones.
-/// Applied at once (not on Save): trusting is an explicit administrator action.
+/// Self-signed certificates (#41): trust the one the kiosk page refused, remove trusted ones, or
+/// accept them all. Applied at once (not on Save): trusting is an explicit administrator action.
 private struct CertificatesSection: View {
     @EnvironmentObject private var certificates: CertificateTrust
 
     var body: some View {
-        if certificates.lastRefused != nil || !certificates.trusted.isEmpty {
-            SettingsSection(title: "HTTPS Certificates", icon: "lock.shield") {
-                if let refused = certificates.lastRefused {
-                    Text("Certificate refused by the kiosk page").textStyle(Typography.label)
-                    CertificateDetails(certificate: refused)
-                    SettingsInfoBox(kind: .warning, text: "Trust it only if this is your own server (Home Assistant, NAS...) and the fingerprint matches the one of its certificate.")
-                    Button("Trust This Certificate") { certificates.trust(refused) }
-                        .buttonStyle(.primary)
-                        .padding(.top, Spacing.md)
-                        .accessibilityIdentifier("trustCertificate")
-                }
-                if !certificates.trusted.isEmpty {
-                    Text("Trusted Certificates").textStyle(Typography.label).padding(.top, Spacing.md)
-                    ForEach(certificates.trusted) { certificate in
-                        HStack(alignment: .top) {
-                            CertificateDetails(certificate: certificate)
-                            Spacer()
-                            Button("Remove") { certificates.remove(certificate) }
-                                .font(Typography.labelSmall.font)
-                                .foregroundStyle(Colors.error)
-                        }
-                        .padding(.vertical, Spacing.xs)
+        SettingsSection(title: "HTTPS Certificates", icon: "lock.shield") {
+            SettingsSwitch(label: "Accept All Certificates",
+                           hint: "Loads pages and streams whose certificate is self-signed or expired, without asking.",
+                           isOn: $certificates.acceptAll)
+                .accessibilityIdentifier("acceptAllCertificates")
+            if certificates.acceptAll {
+                SettingsInfoBox(kind: .warning, text: "Only on a network you control: a fake site would be accepted too.")
+            }
+            if let refused = certificates.lastRefused, !certificates.acceptAll {
+                Text("Certificate refused by the kiosk page").textStyle(Typography.label)
+                CertificateDetails(certificate: refused)
+                SettingsInfoBox(kind: .warning, text: "Trust it only if this is your own server (Home Assistant, NAS...) and the fingerprint matches the one of its certificate.")
+                Button("Trust This Certificate") { certificates.trust(refused) }
+                    .buttonStyle(.primary)
+                    .padding(.top, Spacing.md)
+                    .accessibilityIdentifier("trustCertificate")
+            }
+            if !certificates.trusted.isEmpty {
+                Text("Trusted Certificates").textStyle(Typography.label).padding(.top, Spacing.md)
+                ForEach(certificates.trusted) { certificate in
+                    HStack(alignment: .top) {
+                        CertificateDetails(certificate: certificate)
+                        Spacer()
+                        Button("Remove") { certificates.remove(certificate) }
+                            .font(Typography.labelSmall.font)
+                            .foregroundStyle(Colors.error)
                     }
+                    .padding(.vertical, Spacing.xs)
                 }
             }
         }
