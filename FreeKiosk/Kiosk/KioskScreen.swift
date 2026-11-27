@@ -9,6 +9,10 @@ struct KioskScreen: View {
     @StateObject private var page = KioskPage()
     @State private var taps = TapSequence(count: 5, timeout: 1.5)
     @State private var confirmsSessionReset = false
+    /// A certificate the page was refused, offered to be trusted, like the Android dialog.
+    @State private var certificatePrompt: CertificateTrust.Certificate?
+    /// Certificates already offered: "Cancel" is not asked again until the app restarts.
+    @State private var promptedCertificates: Set<String> = []
     @State private var screensaverOn = false
     /// Brightness before the screensaver, restored when it wakes.
     @State private var brightnessBeforeScreensaver: CGFloat?
@@ -86,6 +90,15 @@ struct KioskScreen: View {
                              autoReload: settings.autoReload, reload: page.reload, gear: registerGearTap)
             }
         }
+        // Like a browser and the Android app: proceed or not, remembered until removed in the settings.
+        .alert("SSL Certificate Warning", isPresented: Binding(get: { certificatePrompt != nil },
+                                                               set: { if !$0 { certificatePrompt = nil } }),
+               presenting: certificatePrompt) { certificate in
+            Button("Cancel", role: .cancel) {}
+            Button("Proceed & Remember") { certificates.trust(certificate) }
+        } message: { certificate in
+            Text("\(certificate.host) uses a certificate that is not trusted (self-signed or expired). Only proceed if this is your own device or server.")
+        }
         .alert("End the current session?", isPresented: $confirmsSessionReset) {
             Button("Cancel", role: .cancel) {}
             Button("Reset session", role: .destructive) { page.resetSession(home: content.url) }
@@ -115,10 +128,29 @@ struct KioskScreen: View {
         // New website credentials: one reload of the same web view (credentials are read at each
         // challenge). Recreating the web view per changed field interrupted the authenticated retry.
         .onChange(of: "\(settings.basicAuthUsername)|\(settings.basicAuthRevision)") { _ in page.reload() }
-        // A certificate just trusted in the settings: load the page again.
-        .onChange(of: certificates.trusted.count) { _ in if page.errorReason != nil { page.reload() } }
+        // A certificate just trusted: load the page again, also when only a stream or a
+        // subresource had failed (the page itself loaded).
+        .onChange(of: certificates.trusted.count) { _ in page.reload() }
+        .onChange(of: certificates.acceptAll) { if $0 { page.reload() } }
+        .onChange(of: certificates.lastRefused) { offerToTrust($0, covered: paused) }
+        // Refused while the PIN, welcome or settings screen covered the page: offer it once that
+        // screen has finished closing (an alert presented during the dismissal is dropped by iOS).
+        .onChange(of: paused) { covered in
+            guard !covered else { return }
+            // `paused` is passed, not read: the delayed closure holds this view's previous value.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                offerToTrust(certificates.lastRefused, covered: false)
+            }
+        }
         .onChange(of: settings.returnTapCount) { _ in updateTapRules() }
         .onChange(of: settings.returnTapTimeout) { _ in updateTapRules() }
+    }
+
+    private func offerToTrust(_ certificate: CertificateTrust.Certificate?, covered: Bool) {
+        guard let certificate, !certificate.fingerprint.isEmpty, !covered, !certificates.acceptAll,
+              certificatePrompt == nil, !promptedCertificates.contains(certificate.fingerprint) else { return }
+        promptedCertificates.insert(certificate.fingerprint)
+        certificatePrompt = certificate
     }
 
     /// Changes when a setting of the planner, the rotation or the main page changes.

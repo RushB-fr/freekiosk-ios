@@ -120,7 +120,8 @@ struct KioskWebView: UIViewRepresentable {
         }
 
         /// HTTPS certificates: the system decides first; a certificate it refuses (self-signed,
-        /// expired...) loads only if an administrator trusted that exact certificate.
+        /// expired...) loads only if an administrator trusted that exact certificate, or turned on
+        /// "Accept All Certificates". Subresources and WebSockets (camera streams) go through here too.
         func webView(
             _ webView: WKWebView,
             didReceive challenge: URLAuthenticationChallenge,
@@ -149,11 +150,12 @@ struct KioskWebView: UIViewRepresentable {
                 DispatchQueue.main.async {
                     MainActor.assumeIsolated {
                         let decision = CertificateTrust.decide(systemOK: systemOK, host: host, leaf: leaf,
-                                                               isTrusted: certificates.isTrusted)
+                                                               isTrusted: certificates.isTrusted,
+                                                               acceptAll: certificates.acceptAll)
                         switch decision {
                         case .systemTrusted:
                             completionHandler(.performDefaultHandling, nil)
-                        case .trustedByAdmin:
+                        case .trustedByAdmin, .acceptedAll:
                             completionHandler(.useCredential, URLCredential(trust: trust))
                         case .refused(let certificate):
                             certificates.refused(certificate)

@@ -5,9 +5,9 @@ import Security
 /// Self-signed certificates for local HTTPS pages (Home Assistant on the LAN), as the Android app
 /// accepts them: trust one certificate, identified by its SHA-256 fingerprint.
 ///
-/// Difference with Android, on purpose for a kiosk: a visitor never sees a "trust this?" dialog.
-/// The error screen says the certificate is not trusted; an administrator trusts it from the
-/// settings (behind the PIN), where the fingerprint can be checked.
+/// A refused certificate is offered in a "proceed or cancel" dialog on the kiosk, as on Android, and
+/// remembered once accepted. The administrator can also trust it or remove it in the settings, or
+/// accept every certificate (local networks with many self-signed devices: NVR, cameras).
 @MainActor
 final class CertificateTrust: ObservableObject {
     struct Certificate: Codable, Equatable, Identifiable {
@@ -27,14 +27,20 @@ final class CertificateTrust: ObservableObject {
     }
 
     private static let key = "ios.trustedCertificates"
+    static let acceptAllKey = "ios.acceptAllCertificates"
     private let defaults: UserDefaults
 
     @Published private(set) var trusted: [Certificate]
     /// The last certificate refused by the kiosk page, shown in the settings to be trusted.
     @Published private(set) var lastRefused: Certificate?
+    /// Accept any certificate the system refuses, without asking. Off by default.
+    @Published var acceptAll: Bool {
+        didSet { defaults.set(acceptAll, forKey: Self.acceptAllKey) }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        acceptAll = defaults.bool(forKey: Self.acceptAllKey)
         trusted = (defaults.data(forKey: Self.key)).flatMap { try? JSONDecoder().decode([Certificate].self, from: $0) } ?? []
     }
 
@@ -69,14 +75,17 @@ final class CertificateTrust: ObservableObject {
         case systemTrusted
         /// Not trusted by the system, but trusted by the administrator.
         case trustedByAdmin
+        /// Not trusted by the system, accepted because "Accept All Certificates" is on.
+        case acceptedAll
         /// Refused: the load fails with a certificate error.
         case refused(Certificate)
     }
 
     /// Decides for a server trust challenge. `systemOK` is the result of the system evaluation.
     nonisolated static func decide(systemOK: Bool, host: String, leaf: SecCertificate?,
-                                   isTrusted: (String) -> Bool) -> Decision {
+                                   isTrusted: (String) -> Bool, acceptAll: Bool = false) -> Decision {
         if systemOK { return .systemTrusted }
+        if acceptAll { return .acceptedAll }
         guard let leaf else { return .refused(Certificate(host: host, subject: "", fingerprint: "")) }
         let certificate = describe(leaf, host: host)
         return isTrusted(certificate.fingerprint) ? .trustedByAdmin : .refused(certificate)

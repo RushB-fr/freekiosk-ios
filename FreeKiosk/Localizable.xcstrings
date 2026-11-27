@@ -2,6 +2,16 @@
   "sourceLanguage": "en",
   "strings": {
     "": {},
+    "%@ uses a certificate that is not trusted (self-signed or expired). Only proceed if this is your own device or server.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ utilise un certificat non approuvé (auto-signé ou expiré). Continuez uniquement s'il s'agit de votre propre appareil ou serveur."
+          }
+        }
+      }
+    },
     "%lld": {
       "localizations": {
         "fr": {
@@ -54,6 +64,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "4 à 12 chiffres. Il protège les réglages du kiosque : conservez-le en lieu sûr."
+          }
+        }
+      }
+    },
+    "Accept All Certificates": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepter tous les certificats"
           }
         }
       }
@@ -1198,6 +1218,16 @@
         }
       }
     },
+    "Loads pages and streams whose certificate is self-signed or expired, without asking.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charge les pages et les flux dont le certificat est auto-signé ou expiré, sans rien demander."
+          }
+        }
+      }
+    },
     "Lock Mode": {
       "localizations": {
         "fr": {
@@ -1294,6 +1324,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur iPad, c'est le système qui décide de l'orientation. Pour garder le kiosque dans une orientation, activez le verrouillage de la rotation dans le Centre de contrôle."
+          }
+        }
+      }
+    },
+    "Only on a network you control: a fake site would be accepted too.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement sur un réseau que vous maîtrisez : un faux site serait accepté aussi."
           }
         }
       }
@@ -1488,6 +1528,16 @@
         }
       }
     },
+    "Proceed & Remember": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer et mémoriser"
+          }
+        }
+      }
+    },
     "Pull Down to Refresh": {
       "localizations": {
         "fr": {
@@ -1634,6 +1684,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Intervalle de rotation (secondes)"
+          }
+        }
+      }
+    },
+    "SSL Certificate Warning": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avertissement de certificat SSL"
           }
         }
       }

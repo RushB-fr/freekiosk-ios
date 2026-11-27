@@ -40,6 +40,17 @@ final class CertificateTrustTests: XCTestCase {
         XCTAssertEqual(refused.fingerprint, Self.fingerprint)
         XCTAssertEqual(CertificateTrust.decide(systemOK: false, host: "h", leaf: certificate,
                                                isTrusted: { $0 == Self.fingerprint }), .trustedByAdmin)
+        XCTAssertEqual(CertificateTrust.decide(systemOK: false, host: "h", leaf: certificate,
+                                               isTrusted: { _ in false }, acceptAll: true), .acceptedAll)
+        XCTAssertEqual(CertificateTrust.decide(systemOK: true, host: "h", leaf: certificate,
+                                               isTrusted: { _ in false }, acceptAll: true), .systemTrusted,
+                       "a valid certificate keeps the normal handling")
+    }
+
+    func testAcceptAllIsOffByDefaultAndSurvivesARestart() {
+        XCTAssertFalse(CertificateTrust(defaults: defaults).acceptAll)
+        CertificateTrust(defaults: defaults).acceptAll = true
+        XCTAssertTrue(CertificateTrust(defaults: defaults).acceptAll)
     }
 
     func testTrustSurvivesARestartAndCanBeRemoved() {
