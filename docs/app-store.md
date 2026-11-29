@@ -172,6 +172,8 @@ xcodebuild -exportArchive -archivePath build/FreeKiosk.xcarchive \
 ```
 
 The App ID `com.freekiosk.ios` is registered in the developer portal and the app record exists in
-App Store Connect. Build 1.0.0 (1) was uploaded on 2026-11-26.
+App Store Connect. Version 1.0.0 (build 3) was approved and released on 2026-11-29; 1.0.1 (build 4)
+was submitted after it.
 
-Bump `CURRENT_PROJECT_VERSION` in `project.yml` for every upload of the same version.
+Bump `CURRENT_PROJECT_VERSION` in `project.yml` for every upload, and `MARKETING_VERSION` for every
+new version.
