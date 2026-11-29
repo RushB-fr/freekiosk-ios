@@ -53,7 +53,7 @@ Guided Access and Autonomous Single App Mode cannot be tested in the Simulator: 
 
 ## Current state
 
-Version 1.0: a standalone web kiosk, in English and French. First launch asks for the URL and a PIN,
+Version 1.0: a standalone web kiosk, in the 9 languages of the Android app. First launch asks for the URL and a PIN,
 then explains how to get back to the settings (tap 5 times at the same spot, or 5 times on the gear
 of the loading/error screen, then the PIN).
 
