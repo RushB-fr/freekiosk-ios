@@ -1,7 +1,7 @@
 # App Store submission, version 1.0
 
 Everything needed to fill App Store Connect for the first release. Texts to paste are in English
-and French (the app ships both languages). Check every field against the build before submitting.
+and French below; the other seven languages are in `docs/store-listing/<locale>.json`. Check every field against the build before submitting.
 
 ## App information
 
@@ -45,7 +45,8 @@ digital signage, check-in forms, menus, information points.
 • Website login (HTTP authentication) and self-signed certificates for local servers
 • Session reset button for shared tablets
 • Backup and restore of the settings
-• English and French
+• Camera, microphone and location for the page (video calls, code scanning, maps)
+• 9 languages: English, French, German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese, Simplified Chinese
 
 FreeKiosk for iPhone and iPad is part of the open-source FreeKiosk kiosk project.
 
@@ -64,7 +65,8 @@ FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tablea
 • Connexion aux sites (authentification HTTP) et certificats auto-signés pour les serveurs locaux
 • Bouton de réinitialisation de session pour les tablettes partagées
 • Sauvegarde et restauration des réglages
-• Français et anglais
+• Caméra, micro et position pour la page (appels vidéo, scan de codes, cartes)
+• 9 langues : français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais du Brésil, chinois simplifié
 
 FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKiosk.
 

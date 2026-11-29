@@ -40,7 +40,7 @@ the open-source kiosk platform for Android tablets.
 - ✅ Guided Access status and step-by-step setup to lock the device on the app
 - ✅ Same settings and backup file format as FreeKiosk for Android
 - ✅ Privacy-first: no account, no analytics, nothing collected
-- ✅ English and French
+- ✅ 9 languages, the same as FreeKiosk for Android
 
 ## ✨ Key capabilities
 
@@ -53,6 +53,7 @@ the open-source kiosk platform for Android tablets.
 | Scheduling | URL rotation, and scheduled pages by day, time or dates |
 | Control | URL filter (allow list or block list), session reset for shared devices, orientation lock |
 | Screensaver | Dimmed screen or a clock page |
+| Device access | Camera, microphone and location for the page (video calls, code scanning, maps) |
 | Local servers | HTTP authentication, trusted self-signed certificates |
 | Backup | Export and import the settings, in the FreeKiosk for Android file format |
 
@@ -86,6 +87,7 @@ Full guide: [docs/development.md](docs/development.md).
 
 - `v1.0.0`: standalone kiosk, everything configured on the device
 - `v1.0.1`: proceed-or-cancel dialog for untrusted certificates, and an opt-in accept-all option
+- `v1.0.2`: German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified Chinese; location for the page
 - Next: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration and
   commands), then supervised iPads that lock themselves (Autonomous Single App Mode)
 

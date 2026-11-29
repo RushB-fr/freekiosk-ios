@@ -23,8 +23,8 @@ Full Mac setup (signing, running on a device): [`docs/development.md`](docs/deve
 
 There is no CI (no GitHub Actions): build and test on a Mac, locally. Every change goes through a PR; run the unit and UI tests on an iPhone **and** an iPad
 simulator first, one run at a time (concurrent runs overload the Mac and make UI tests flaky).
-UI strings are localized (`Localizable.xcstrings`, English + French): reuse the Android
-`fr.json` translation when the English text is the same.
+UI strings are localized (`Localizable.xcstrings`) in the 9 Android languages: reuse the
+Android `locales/*.json` translation when the English text is the same.
 
 ## Layout
 

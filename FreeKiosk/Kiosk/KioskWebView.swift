@@ -298,6 +298,19 @@ struct KioskWebView: UIViewRepresentable {
             decisionHandler(.grant)
         }
 
+        /// Location for `navigator.geolocation`: granted without the web prompt, like the camera. iOS
+        /// still asks the system permission once (usage text in `project.yml`). Before iOS 27 there is
+        /// no delegate call, and WebKit shows its own prompt for each site.
+        @available(iOS 27.0, *)
+        func webView(
+            _ webView: WKWebView,
+            requestGeolocationPermissionFor origin: WKSecurityOrigin,
+            initiatedBy frame: WKFrameInfo,
+            decisionHandler: @escaping (WKPermissionDecision) -> Void
+        ) {
+            decisionHandler(.grant)
+        }
+
         /// `target="_blank"` and `window.open`: load in the same view instead of a new window.
         func webView(
             _ webView: WKWebView,

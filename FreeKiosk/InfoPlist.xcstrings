@@ -4,13 +4,55 @@
     "CFBundleDisplayName": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "FreeKiosk"
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "FreeKiosk"
@@ -21,10 +63,22 @@
     "NSCameraUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kiosk-Seite kann die Kamera verwenden, zum Beispiel für einen Videoanruf oder zum Scannen eines Codes."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The kiosk page can use the camera, for example for a video call or to scan a code."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La página del quiosco puede usar la cámara, por ejemplo para una videollamada o para escanear un código."
           }
         },
         "fr": {
@@ -32,22 +86,153 @@
             "state": "translated",
             "value": "La page du kiosque peut utiliser la caméra, par exemple pour un appel vidéo ou pour scanner un code."
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pagina del kiosk può usare la fotocamera, ad esempio per una videochiamata o per scansionare un codice."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De kioskpagina kan de camera gebruiken, bijvoorbeeld voor een videogesprek of om een code te scannen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona kiosku może używać aparatu, na przykład do rozmowy wideo lub skanowania kodu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A página do quiosque pode usar a câmera, por exemplo para uma videochamada ou para ler um código."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自助终端页面可以使用相机，例如用于视频通话或扫码。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kiosk-Seite kann deinen Standort verwenden, zum Beispiel um eine Karte oder das nächstgelegene Geschäft anzuzeigen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The kiosk page can use your location, for example to show a map or the nearest store."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La página del quiosco puede usar tu ubicación, por ejemplo para mostrar un mapa o la tienda más cercana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La page du kiosque peut utiliser votre position, par exemple pour afficher une carte ou le magasin le plus proche."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pagina del kiosk può usare la tua posizione, ad esempio per mostrare una mappa o il negozio più vicino."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De kioskpagina kan je locatie gebruiken, bijvoorbeeld om een kaart of de dichtstbijzijnde winkel te tonen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona kiosku może używać Twojej lokalizacji, na przykład do wyświetlenia mapy lub najbliższego sklepu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A página do quiosque pode usar sua localização, por exemplo para mostrar um mapa ou a loja mais próxima."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自助终端页面可以使用你的位置，例如用于显示地图或最近的门店。"
+          }
         }
       }
     },
     "NSMicrophoneUsageDescription": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kiosk-Seite kann das Mikrofon verwenden, zum Beispiel für einen Videoanruf."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The kiosk page can use the microphone, for example for a video call."
           }
         },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La página del quiosco puede usar el micrófono, por ejemplo para una videollamada."
+          }
+        },
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "La page du kiosque peut utiliser le micro, par exemple pour un appel vidéo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pagina del kiosk può usare il microfono, ad esempio per una videochiamata."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De kioskpagina kan de microfoon gebruiken, bijvoorbeeld voor een videogesprek."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona kiosku może używać mikrofonu, na przykład do rozmowy wideo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A página do quiosque pode usar o microfone, por exemplo para uma videochamada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自助终端页面可以使用麦克风，例如用于视频通话。"
           }
         }
       }
