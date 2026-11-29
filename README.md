@@ -85,6 +85,7 @@ Full guide: [docs/development.md](docs/development.md).
 ## 🗺️ Status and roadmap
 
 - `v1.0.0`: standalone kiosk, everything configured on the device
+- `v1.0.1`: proceed-or-cancel dialog for untrusted certificates, and an opt-in accept-all option
 - Next: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration and
   commands), then supervised iPads that lock themselves (Autonomous Single App Mode)
 
