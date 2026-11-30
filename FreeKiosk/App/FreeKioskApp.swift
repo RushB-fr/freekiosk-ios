@@ -4,10 +4,8 @@ import UIKit
 @main
 struct FreeKioskApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var settings = KioskSettings()
-    @StateObject private var guidedAccess = GuidedAccessMonitor()
-    @StateObject private var certificates = CertificateTrust()
-    @StateObject private var pinStore = PinStore()
+    /// Bumped by "Reset All Settings": the whole app is rebuilt from the emptied storage.
+    @State private var generation = 0
 
     init() {
         defer { FirstLaunch.clearLeftoverSecrets() }
@@ -27,11 +25,26 @@ struct FreeKioskApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(pinStore: pinStore)
-                .environmentObject(settings)
-                .environmentObject(guidedAccess)
-                .environmentObject(certificates)
+            AppContent(factoryReset: { FactoryReset.perform { generation += 1 } })
+                .id(generation)
         }
+    }
+}
+
+/// The app's state objects, created from the stored settings. A new identity (after a reset)
+/// creates them again.
+private struct AppContent: View {
+    let factoryReset: () -> Void
+    @StateObject private var settings = KioskSettings()
+    @StateObject private var guidedAccess = GuidedAccessMonitor()
+    @StateObject private var certificates = CertificateTrust()
+    @StateObject private var pinStore = PinStore()
+
+    var body: some View {
+        RootView(pinStore: pinStore, factoryReset: factoryReset)
+            .environmentObject(settings)
+            .environmentObject(guidedAccess)
+            .environmentObject(certificates)
     }
 }
 
@@ -55,6 +68,7 @@ struct RootView: View {
     @EnvironmentObject private var guidedAccess: GuidedAccessMonitor
     @EnvironmentObject private var certificates: CertificateTrust
     @ObservedObject var pinStore: PinStore
+    let factoryReset: () -> Void
     @Environment(\.scenePhase) private var scenePhase
     @State private var route: AdminRoute?
 
@@ -111,7 +125,7 @@ struct RootView: View {
             PinView(mode: .unlock, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
                     onSuccess: { self.route = .settings }, onCancel: { self.route = nil })
         case .settings:
-            SettingsView(pinStore: pinStore, close: {
+            SettingsView(pinStore: pinStore, factoryReset: factoryReset, close: {
                 pinStore.endAuthorization()
                 self.route = nil
             })

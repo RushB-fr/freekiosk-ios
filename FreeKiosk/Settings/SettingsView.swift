@@ -28,6 +28,7 @@ struct SettingsView: View {
     @EnvironmentObject private var settings: KioskSettings
     @EnvironmentObject private var guidedAccessMonitor: GuidedAccessMonitor
     @ObservedObject var pinStore: PinStore
+    let factoryReset: () -> Void
     let close: () -> Void
 
     @State private var draft: SettingsDraft?
@@ -48,6 +49,7 @@ struct SettingsView: View {
                         case .security:
                             SecurityTab(draft: binding, guidedAccess: guidedAccess, changePIN: { changingPIN = true })
                             BackupSection { draft = SettingsDraft(settings) }
+                            ResetSection(reset: factoryReset)
                         }
                         footer
                     }
@@ -448,6 +450,32 @@ private struct CertificateDetails: View {
                 .textSelection(.enabled)
         }
         .padding(.top, Spacing.xs)
+    }
+}
+
+/// Reset All Settings, as on Android: back to the first launch, PIN included.
+private struct ResetSection: View {
+    let reset: () -> Void
+    @State private var confirming = false
+
+    var body: some View {
+        SettingsSection(title: "Reset", icon: "arrow.counterclockwise") {
+            Button { confirming = true } label: {
+                Label("Reset All Settings", systemImage: "trash")
+                    .font(Typography.label.font)
+                    .foregroundStyle(Colors.error)
+                    .frame(maxWidth: .infinity, minHeight: Spacing.inputHeight)
+                    .overlay(RoundedRectangle(cornerRadius: Spacing.inputRadius).stroke(Colors.error, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("resetAllSettings")
+        }
+        .alert("Reset", isPresented: $confirming) {
+            Button("Cancel", role: .cancel) {}
+            Button("Reset", role: .destructive, action: reset)
+        } message: {
+            Text("This will erase all settings and restart the app with default values.\n\nContinue?")
+        }
     }
 }
 

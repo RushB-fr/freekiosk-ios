@@ -61,7 +61,7 @@ Settings, with the Android app's keys, defaults and backup format: zoom, brightn
 auto reload, inactivity return, back button, session reset, pull to refresh, orientation (iPhone),
 website authentication, self-signed certificates, URL filter, URL rotation and planner, dashboard
 mode (tile grid), screensaver,
-tap gesture, PIN lockout, backup and restore.
+tap gesture, PIN lockout, backup and restore, reset all settings.
 
 Not in 1.0: the FreeKiosk Cloud link, supervised iPads (Autonomous Single App Mode).
 
