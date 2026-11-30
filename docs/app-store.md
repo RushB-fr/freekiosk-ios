@@ -72,17 +72,29 @@ FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tablea
 
 FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKiosk.
 
-### What's new in 1.0.2
+### What's new in 1.1.0
 
-- EN: New Dashboard mode: a grid of tiles, each opening its own page, with a navigation bar and
+1.0.2 was never released: its notes are part of these.
+
+- EN: New: FreeKiosk Cloud. Enroll the iPad or iPhone with a code or a QR code from your Cloud account, then see it in your fleet, change its settings and send it commands (reload, message, screenshot, speech) from the dashboard.
+  New Dashboard mode: a grid of tiles, each opening its own page, with a navigation bar and
   two-finger gestures. FreeKiosk now speaks German, Spanish, Italian, Dutch, Polish, Brazilian
   Portuguese and Simplified Chinese, in addition to English and French. Kiosk pages can now use the
-  device location, for a map or the nearest store: iOS asks for permission once.
-- FR : Nouveau mode Tableau de bord : une grille de tuiles qui ouvrent chacune leur page, avec une
+  device location, for a map or the nearest store: iOS asks for permission once. You can now reset all settings from the Security tab.
+- FR : Nouveau : FreeKiosk Cloud. Enrôlez l'iPad ou l'iPhone avec un code ou un QR code de votre compte Cloud, puis retrouvez-le dans votre parc, changez ses réglages et envoyez-lui des commandes (rechargement, message, capture d'écran, synthèse vocale) depuis le tableau de bord.
+  Nouveau mode Tableau de bord : une grille de tuiles qui ouvrent chacune leur page, avec une
   barre de navigation et des gestes à deux doigts. FreeKiosk parle désormais allemand, espagnol,
   italien, néerlandais, polonais, portugais du Brésil et chinois simplifié, en plus du français et de
   l'anglais. Les pages du kiosque peuvent maintenant utiliser la position de l'appareil, pour une
-  carte ou le magasin le plus proche : iOS demande l'autorisation une fois.
+  carte ou le magasin le plus proche : iOS demande l'autorisation une fois. Vous pouvez maintenant réinitialiser tous les réglages depuis l'onglet Sécurité.
+
+### Review notes for 1.1.0
+
+The reviewer needs a FreeKiosk Cloud account to test the Cloud link. A demo organization exists on
+cloud.freekiosk.app for that; its login and enrollment codes are in the team password manager, never
+here. Notes to paste (EN): enrollment is optional and starts from Settings > Security > Cloud
+Management; enrolling erases the local settings, as on Android, and the device then asks for a new
+PIN; codes are single-use, two are provided; on first sign-in the dashboard asks to accept its terms.
 
 ### Keywords (100 characters max)
 
@@ -141,8 +153,19 @@ present FreeKiosk as a configurable kiosk tool, which comparable apps on the sto
 
 ## App Privacy (nutrition label)
 
-**Data Not Collected.** The app sends nothing to RushB or third parties: settings, PIN and trusted
-certificates stay on the device. Network traffic only goes to the pages the operator configures.
+Since 1.1.0 (FreeKiosk Cloud link). Without enrollment the app sends nothing to RushB or third
+parties. An enrolled device sends, every 30 s while open, the data below to FreeKiosk Cloud. The
+"optional disclosure" exemption does not apply: the collection is not infrequent.
+
+| Apple category | What is sent | Purpose | Linked to the user | Tracking |
+|---|---|---|---|---|
+| Browsing History | the URL of the page shown | App Functionality | Yes (the organization's account) | No |
+| Other User Content | screenshots, only when requested from the dashboard | App Functionality | Yes | No |
+| Other Diagnostic Data | battery, iOS and app versions, uptime, brightness | App Functionality | Yes | No |
+| Other Data Types | kiosk settings, time zone, local IP address | App Functionality | Yes | No |
+
+No location, no advertising identifier, no contact data. Up to 1.0.1 the label was "Data Not
+Collected".
 
 ## Privacy policy (text for the website)
 

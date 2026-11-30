@@ -1,7 +1,7 @@
 # CLAUDE.md - freekiosk-ios
 
 iOS / iPadOS version of FreeKiosk: a full-screen web kiosk managed from FreeKiosk Cloud.
-Version 1.0 is standalone; the FreeKiosk Cloud link comes next. Work is tracked in GitHub
+Version 1.0 is standalone; version 1.1 adds the FreeKiosk Cloud link. Work is tracked in GitHub
 issues, one milestone per phase. The repository is public: nothing internal goes in it.
 
 ## Stack
