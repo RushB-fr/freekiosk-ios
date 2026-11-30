@@ -4691,6 +4691,58 @@
         }
       }
     },
+    "Enroll": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inscribir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enrôler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registreren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zarejestruj"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注册"
+          }
+        }
+      }
+    },
     "Enroll Device": {
       "localizations": {
         "de": {
@@ -4743,6 +4795,58 @@
         }
       }
     },
+    "Enroll in Cloud Management": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Cloud-Verwaltung registrieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inscripción en la gestión en la nube"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enrôlement dans la gestion cloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrazione nella gestione cloud"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registreren voor cloudbeheer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejestracja w zarządzaniu z chmury"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar no gerenciamento pela nuvem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注册到云端管理"
+          }
+        }
+      }
+    },
     "Enroll this device in a FreeKiosk Cloud instance to manage it remotely.": {
       "localizations": {
         "de": {
@@ -4791,6 +4895,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "将此设备注册到 FreeKiosk Cloud 实例以进行远程管理。"
+          }
+        }
+      }
+    },
+    "Enrolling will reset all local FreeKiosk settings. The device will then be configured from the cloud.\n\nContinue?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Registrierung setzt alle lokalen FreeKiosk-Einstellungen zurück. Das Gerät wird danach über die Cloud konfiguriert.\n\nFortfahren?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La inscripción restablecerá toda la configuración local de FreeKiosk. Después, el dispositivo se configurará desde la nube.\n\n¿Continuar?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'enrôlement réinitialisera tous les réglages locaux de FreeKiosk. L'appareil sera ensuite configuré depuis le cloud.\n\nContinuer ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La registrazione reimposterà tutte le impostazioni locali di FreeKiosk. Il dispositivo verrà poi configurato dal cloud.\n\nContinuare?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registreren zet alle lokale FreeKiosk-instellingen terug. Het apparaat wordt daarna vanuit de cloud geconfigureerd.\n\nDoorgaan?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejestracja zresetuje wszystkie lokalne ustawienia FreeKiosk. Urządzenie zostanie następnie skonfigurowane z chmury.\n\nKontynuować?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O registro vai redefinir todas as configurações locais do FreeKiosk. O dispositivo passará a ser configurado pela nuvem.\n\nContinuar?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注册将重置所有本地 FreeKiosk 设置。之后设备将由云端进行配置。\n\n是否继续？"
           }
         }
       }
@@ -14415,58 +14571,6 @@
         }
       }
     },
-    "This disconnects the device from the cloud. Its local settings stay as they are.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das Gerät wird von der Cloud getrennt. Seine lokalen Einstellungen bleiben unverändert."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El dispositivo se desconectará de la nube. Su configuración local se mantiene."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'appareil sera déconnecté du cloud. Ses réglages locaux restent tels quels."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il dispositivo verrà disconnesso dal cloud. Le impostazioni locali restano invariate."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Het apparaat wordt losgekoppeld van de cloud. De lokale instellingen blijven zoals ze zijn."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Urządzenie zostanie odłączone od chmury. Jego ustawienia lokalne pozostaną bez zmian."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O dispositivo será desconectado da nuvem. As configurações locais permanecem como estão."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设备将与云端断开连接，本地设置保持不变。"
-          }
-        }
-      }
-    },
     "This type of URL is not allowed. Use http:// or https://": {
       "localizations": {
         "de": {
@@ -14515,6 +14619,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "不允许此类型的 URL。请使用 http:// 或 https://"
+          }
+        }
+      }
+    },
+    "This will disconnect the device from the cloud and wipe all FreeKiosk settings.\n\nContinue?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dadurch wird das Gerät von der Cloud getrennt und alle FreeKiosk-Einstellungen werden gelöscht.\n\nFortfahren?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto desconectará el dispositivo de la nube y borrará toda la configuración de FreeKiosk.\n\n¿Continuar?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceci déconnectera l'appareil du cloud et effacera tous les réglages de FreeKiosk.\n\nContinuer ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il dispositivo verrà scollegato dal cloud e tutte le impostazioni di FreeKiosk verranno cancellate.\n\nContinuare?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiermee wordt het apparaat losgekoppeld van de cloud en worden alle FreeKiosk-instellingen gewist.\n\nDoorgaan?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urządzenie zostanie odłączone od chmury, a wszystkie ustawienia FreeKiosk zostaną wyczyszczone.\n\nKontynuować?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isto vai desconectar o dispositivo da nuvem e apagar todas as configurações do FreeKiosk.\n\nContinuar?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此操作将断开设备与云端的连接，并清除所有 FreeKiosk 设置。\n\n是否继续？"
           }
         }
       }

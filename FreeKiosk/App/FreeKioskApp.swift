@@ -47,13 +47,22 @@ private struct AppContent: View {
             .environmentObject(guidedAccess)
             .environmentObject(certificates)
             .environmentObject(cloud)
+            .onAppear {
+                // As on Android: enrolling erases the local settings (the cloud configures the
+                // device), and leaving the cloud erases everything.
+                cloud.enrolled = { FactoryReset.perform(keepingCloudKey: true) { rebuild() } }
+                cloud.left = { FactoryReset.perform { rebuild() } }
+            }
     }
 
-    /// An enrolled device tells the cloud it leaves before its key is erased with the rest.
+    /// An enrolled device tells the cloud it leaves; leaving then erases everything.
     private func factoryReset() {
         Task {
-            await cloud.leave()
-            FactoryReset.perform { rebuild() }
+            if cloud.isEnrolled {
+                await cloud.leave()
+            } else {
+                FactoryReset.perform { rebuild() }
+            }
         }
     }
 }

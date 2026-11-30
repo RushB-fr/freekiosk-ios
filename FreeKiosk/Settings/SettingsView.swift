@@ -463,6 +463,7 @@ private struct CloudSection: View {
     @State private var busy = false
     @State private var error: String?
     @State private var confirmingLeave = false
+    @State private var confirmingEnroll = false
     @State private var scanning = false
 
     var body: some View {
@@ -505,7 +506,7 @@ private struct CloudSection: View {
                         .padding(.bottom, Spacing.sm)
                         .accessibilityIdentifier("enrollmentError")
                 }
-                Button(action: enroll) {
+                Button { confirmingEnroll = true } label: {
                     Label(busy ? "Enrolling..." : "Enroll Device", systemImage: "icloud.and.arrow.up")
                         .frame(maxWidth: .infinity)
                 }
@@ -525,7 +526,13 @@ private struct CloudSection: View {
             Button("Cancel", role: .cancel) {}
             Button("Unenroll", role: .destructive, action: leave)
         } message: {
-            Text("This disconnects the device from the cloud. Its local settings stay as they are.")
+            Text("This will disconnect the device from the cloud and wipe all FreeKiosk settings.\n\nContinue?")
+        }
+        .alert("Enroll in Cloud Management", isPresented: $confirmingEnroll) {
+            Button("Cancel", role: .cancel) {}
+            Button("Enroll", role: .destructive, action: enroll)
+        } message: {
+            Text("Enrolling will reset all local FreeKiosk settings. The device will then be configured from the cloud.\n\nContinue?")
         }
     }
 

@@ -14,11 +14,11 @@ final class CloudDevUITests: XCTestCase {
         }
         let page = try TestServer(pages: ["/": ("<html><body><p>KIOSK PAGE</p></body></html>", false)])
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-uiTestingReset",
-                               "-general.url", page.url("/")]
+        // Set up through the first-launch screen, not launch arguments: those stay in force for the
+        // whole run and would survive the wipes.
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-uiTestingReset"]
         app.launch()
-        app.enterPIN("4821")
-        app.enterPIN("4821")
+        firstLaunch(app, page: page.url("/"))
         app.buttons["Open Settings First"].tap()
         app.buttons["Security"].tap()
 
@@ -33,10 +33,21 @@ final class CloudDevUITests: XCTestCase {
         field.tap()
         field.typeText(token)
         enroll.tap()
+        let confirm = app.alerts["Enroll in Cloud Management"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.buttons["Enroll"].tap()
+
+        // As on Android, enrolling erases the local settings: a device with no cloud config yet is
+        // back at the first-launch setup, with no PIN.
+        XCTAssertTrue(app.staticTexts["Enter the address of the page to display."].waitForExistence(timeout: 60),
+                      "settings erased: \(app.staticTexts["enrollmentError"].exists ? app.staticTexts["enrollmentError"].label : "")")
+        firstLaunch(app, page: page.url("/"))
+        app.buttons["Open Settings First"].tap()
+        app.buttons["Security"].tap()
 
         let leave = app.buttons["leaveCloud"]
-        XCTAssertTrue(leave.waitForExistence(timeout: 20),
-                      "enrolled: \(app.staticTexts["enrollmentError"].exists ? app.staticTexts["enrollmentError"].label : "")")
+        for _ in 0..<6 where !leave.isHittable { app.swipeUp() }
+        XCTAssertTrue(leave.waitForExistence(timeout: 10), "still enrolled after the wipe")
         let status = app.staticTexts["cloudStatus"]
         XCTAssertTrue(status.waitForExistence(timeout: 20))
         XCTAssertTrue(status.label.hasPrefix("Last contact"), "first heartbeat accepted: \(status.label)")
@@ -45,8 +56,20 @@ final class CloudDevUITests: XCTestCase {
         if environment["FK_CLOUD_KEEP"] == nil {
             leave.tap()
             app.alerts["Leave Cloud Management"].buttons["Unenroll"].tap()
-            XCTAssertTrue(app.buttons["enrollDevice"].waitForExistence(timeout: 30), "left the cloud")
+            XCTAssertTrue(app.staticTexts["Enter the address of the page to display."].waitForExistence(timeout: 30),
+                          "left the cloud and erased everything")
         }
+    }
+
+    /// First-launch setup: the page, then a new PIN.
+    private func firstLaunch(_ app: XCUIApplication, page: String) {
+        let field = app.textFields["https://example.com"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText(page)
+        app.buttons["Start"].tap()
+        app.enterPIN("4821")
+        app.enterPIN("4821")
     }
 
     private func snapshot(_ app: XCUIApplication, _ name: String) {

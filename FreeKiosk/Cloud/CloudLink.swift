@@ -34,6 +34,12 @@ final class CloudLink: ObservableObject {
     var setPIN: (String) -> Void = { _ in }
     /// Carries out a command on the kiosk; set by the kiosk screen. Nil: nothing can run yet.
     var execute: ((CloudCommand) async -> CommandOutcome)?
+    /// Runs once the device is enrolled and its key stored. The app erases its local settings, as
+    /// on Android, and starts again from the cloud's config. Nil (tests): the link just starts.
+    var enrolled: (() -> Void)?
+    /// Runs once the device has left the cloud, on request or because the cloud dropped it. The app
+    /// erases everything, as on Android, and goes back to the first-launch setup.
+    var left: (() -> Void)?
     /// Commands already handled, so one fetched twice runs once (as on Android).
     private var handled: Set<String> = []
     private var polling = false
@@ -88,7 +94,7 @@ final class CloudLink: ObservableObject {
             }
             clearRefusal()
             self.credentials = credentials
-            start()
+            if let enrolled { enrolled() } else { start() }
             return nil
         } catch CloudClient.Failure.refused(let message) {
             return message
@@ -114,6 +120,7 @@ final class CloudLink: ObservableObject {
         }
         credentials = nil
         status = .idle
+        left?()
     }
 
     // MARK: - Heartbeat
@@ -231,7 +238,9 @@ final class CloudLink: ObservableObject {
             }
             defaults.set(try? JSONSerialization.data(withJSONObject: config), forKey: Key.baseConfig)
             defaults.set(reply.configVersion, forKey: Key.configVersion)
-            defaults.removeObject(forKey: Key.configHash) // sent again, with the version adopted
+            // As on Android: applied now, and sent again with the version adopted.
+            defaults.set(ISO8601DateFormatter().string(from: now()), forKey: Key.configUpdatedAt)
+            defaults.removeObject(forKey: Key.configHash)
         } else if reply.configVersion > configVersion {
             defaults.set(reply.configVersion, forKey: Key.configVersion)
         }

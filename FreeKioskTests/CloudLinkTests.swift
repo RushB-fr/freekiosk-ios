@@ -98,6 +98,50 @@ final class CloudLinkTests: XCTestCase {
         XCTAssertEqual(stored.cloudURL.absoluteString, "https://dev.freekiosk.app")
     }
 
+    func testEnrollingHandsOverToTheAppOnceTheKeyIsStored() async {
+        StubProtocol.responses = [(201, enrolled)]
+        let cloud = link()
+        var handedOver = false
+        cloud.enrolled = { handedOver = CloudCredentials.load(from: self.secrets) != nil }
+        let error = await cloud.enroll(server: "dev.freekiosk.app", token: "A1B2C3")
+        XCTAssertNil(error)
+        XCTAssertTrue(handedOver, "the app erases its settings once the key is safe")
+        XCTAssertEqual(StubProtocol.requests.count, 1, "no heartbeat before the app starts again")
+    }
+
+    func testEveryWayOutTellsTheApp() async {
+        let key = CloudCredentials(deviceID: "dev1", apiKey: "fk_k", cloudURL: URL(string: "https://dev.freekiosk.app")!,
+                                   organizationName: "Acme")
+        var left = 0
+
+        key.save(to: secrets)
+        StubProtocol.responses = [(200, "{}")]
+        let leaving = link()
+        leaving.left = { left += 1 }
+        await leaving.leave()
+        XCTAssertEqual(left, 1, "leaving on request")
+
+        key.save(to: secrets)
+        StubProtocol.responses = [(200, #"{"status":"ok","pending_commands":0,"force_unenroll":true}"#)]
+        let dropped = link()
+        dropped.left = { left += 1 }
+        await dropped.beat(force: true)
+        XCTAssertEqual(left, 2, "force_unenroll")
+
+        key.save(to: secrets)
+        let refused = link()
+        refused.left = { left += 1 }
+        for _ in 0..<5 {
+            StubProtocol.responses = [(401, "{}")]
+            await refused.beat(force: true)
+            clock += 60
+        }
+        clock += 30 * 60
+        StubProtocol.responses = [(401, "{}")]
+        await refused.beat(force: true)
+        XCTAssertEqual(left, 3, "a refusal that lasts")
+    }
+
     func testEnrollShowsTheCloudMessage() async {
         StubProtocol.responses = [(400, #"{"error":"Invalid enrollment token."}"#)]
         let cloud = link()
@@ -238,6 +282,31 @@ final class CloudConfigSyncTests: XCTestCase {
         CloudConfig.apply(["general": ["autoReload": 1, "inactivityReturn": ["delay": true]]], to: settings)
         XCTAssertFalse(settings.autoReload, "1 is not a boolean")
         XCTAssertEqual(settings.inactivityDelay, 60, "true is not a number")
+    }
+
+    /// Android's rule (CloudSyncService.sendHeartbeat): the device never bumps the version; a local
+    /// edit only moves `config_updated_at`, and the cloud settles who wins (newer version first,
+    /// then the later timestamp).
+    func testALocalEditMovesTheTimestampNotTheVersion() throws {
+        var clock = Date(timeIntervalSince1970: 1_800_000_000)
+        let settings = KioskSettings(defaults: defaults, secrets: secrets)
+        settings.setURL("https://old.example")
+        let cloud = CloudLink(secrets: secrets, defaults: defaults, client: CloudClient(session: StubProtocol.session()),
+                              now: { clock })
+        cloud.settings = settings
+        cloud.receive(CloudClient.HeartbeatReply(["sync_action": "apply", "config": android, "config_version": 4]))
+        let applied = try XCTUnwrap(cloud.configPayload()["config_updated_at"] as? String)
+
+        clock += 60
+        XCTAssertEqual(cloud.configPayload()["config_updated_at"] as? String, applied, "nothing changed")
+
+        clock += 60
+        settings.setURL("https://edited.example")
+        let edited = cloud.configPayload()
+        XCTAssertEqual(edited["config_version"] as? Int, 4)
+        XCTAssertNotEqual(edited["config_updated_at"] as? String, applied)
+        XCTAssertEqual(((edited["config"] as? [String: Any])?["general"] as? [String: Any])?["url"] as? String,
+                       "https://edited.example")
     }
 
     func testHeartbeatAdoptsAPushedConfigAndItsVersion() throws {
