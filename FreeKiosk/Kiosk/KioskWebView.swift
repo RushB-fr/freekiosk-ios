@@ -339,7 +339,7 @@ struct KioskWebView: UIViewRepresentable {
         func webView(
             _ webView: WKWebView,
             requestGeolocationPermissionFor origin: WKSecurityOrigin,
-            initiatedBy frame: WKFrameInfo,
+            initiatedByFrame frame: WKFrameInfo,
             decisionHandler: @escaping (WKPermissionDecision) -> Void
         ) {
             decisionHandler(.grant)

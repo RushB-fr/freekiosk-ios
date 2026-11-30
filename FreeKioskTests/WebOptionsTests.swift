@@ -136,3 +136,16 @@ final class ScreensaverTests: XCTestCase {
         XCTAssertEqual(settings.screensaverType, .dim)
     }
 }
+
+/// A Swift method whose labels differ from the protocol requirement compiles (with only a
+/// "nearly matches" warning) but WebKit never calls it. Check the Objective-C selectors.
+final class WebViewDelegateSelectorTests: XCTestCase {
+    func testPermissionDelegatesMatchWebKitSelectors() throws {
+        let coordinator: AnyClass = KioskWebView.Coordinator.self
+        XCTAssertTrue(coordinator.instancesRespond(to: NSSelectorFromString(
+            "webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:")))
+        guard #available(iOS 27.0, *) else { throw XCTSkip("the geolocation delegate exists from iOS 27") }
+        XCTAssertTrue(coordinator.instancesRespond(to: NSSelectorFromString(
+            "webView:requestGeolocationPermissionForOrigin:initiatedByFrame:decisionHandler:")))
+    }
+}
