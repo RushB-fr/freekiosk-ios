@@ -56,7 +56,7 @@ the open-source kiosk platform for Android tablets.
 | Screensaver | Dimmed screen or a clock page |
 | Device access | Camera, microphone and location for the page (video calls, code scanning, maps) |
 | Local servers | HTTP authentication, trusted self-signed certificates |
-| Backup | Export and import the settings, in the FreeKiosk for Android file format |
+| Backup | Export and import the settings, in the FreeKiosk for Android file format; reset all settings |
 
 ## 📦 Install
 
@@ -88,7 +88,7 @@ Full guide: [docs/development.md](docs/development.md).
 
 - `v1.0.0`: standalone kiosk, everything configured on the device
 - `v1.0.1`: proceed-or-cancel dialog for untrusted certificates, and an opt-in accept-all option
-- `v1.0.2`: German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified Chinese; location for the page; dashboard mode
+- `v1.0.2`: German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified Chinese; location for the page; dashboard mode; reset all settings
 - Next: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration and
   commands), then supervised iPads that lock themselves (Autonomous Single App Mode)
 
