@@ -37,6 +37,8 @@ final class KioskPage: ObservableObject {
     @Published private(set) var canGoForward = false
     /// Title of the page, for the dashboard navigation bar.
     @Published private(set) var title = ""
+    /// Address of the page on screen, reported to the cloud.
+    @Published private(set) var currentURL = ""
     /// Host of the page the URL filter just blocked, shown for 2 s (Android toast).
     @Published private(set) var blockedHost: String?
     private var blockedTask: Task<Void, Never>?
@@ -59,6 +61,7 @@ final class KioskPage: ObservableObject {
         canGoBack = webView?.canGoBack ?? false
         canGoForward = webView?.canGoForward ?? false
         title = webView?.title ?? ""
+        currentURL = webView?.url?.absoluteString ?? currentURL
     }
 
     func goBack() {

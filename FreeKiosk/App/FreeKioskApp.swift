@@ -25,7 +25,7 @@ struct FreeKioskApp: App {
 
     var body: some Scene {
         WindowGroup {
-            AppContent(factoryReset: { FactoryReset.perform { generation += 1 } })
+            AppContent(rebuild: { generation += 1 })
                 .id(generation)
         }
     }
@@ -34,17 +34,36 @@ struct FreeKioskApp: App {
 /// The app's state objects, created from the stored settings. A new identity (after a reset)
 /// creates them again.
 private struct AppContent: View {
-    let factoryReset: () -> Void
+    let rebuild: () -> Void
     @StateObject private var settings = KioskSettings()
     @StateObject private var guidedAccess = GuidedAccessMonitor()
     @StateObject private var certificates = CertificateTrust()
     @StateObject private var pinStore = PinStore()
+    @StateObject private var cloud = CloudLink()
 
     var body: some View {
         RootView(pinStore: pinStore, factoryReset: factoryReset)
             .environmentObject(settings)
             .environmentObject(guidedAccess)
             .environmentObject(certificates)
+            .environmentObject(cloud)
+            .onAppear {
+                // As on Android: enrolling erases the local settings (the cloud configures the
+                // device), and leaving the cloud erases everything.
+                cloud.enrolled = { FactoryReset.perform(keepingCloudKey: true) { rebuild() } }
+                cloud.left = { FactoryReset.perform { rebuild() } }
+            }
+    }
+
+    /// An enrolled device tells the cloud it leaves; leaving then erases everything.
+    private func factoryReset() {
+        Task {
+            if cloud.isEnrolled {
+                await cloud.leave()
+            } else {
+                FactoryReset.perform { rebuild() }
+            }
+        }
     }
 }
 
@@ -67,6 +86,7 @@ struct RootView: View {
     @EnvironmentObject private var settings: KioskSettings
     @EnvironmentObject private var guidedAccess: GuidedAccessMonitor
     @EnvironmentObject private var certificates: CertificateTrust
+    @EnvironmentObject private var cloud: CloudLink
     @ObservedObject var pinStore: PinStore
     let factoryReset: () -> Void
     @Environment(\.scenePhase) private var scenePhase
@@ -87,6 +107,7 @@ struct RootView: View {
                 .environmentObject(settings)
                 .environmentObject(guidedAccess)
                 .environmentObject(certificates)
+                .environmentObject(cloud)
                 .persistentSystemOverlays(.hidden)
         }
         .persistentSystemOverlays(.hidden)
@@ -96,11 +117,27 @@ struct RootView: View {
             applyBrightness()
             OrientationLock.apply(settings.screenOrientation)
             requirePINIfMissing()
+            cloud.kioskMode = { [guidedAccess] in guidedAccess.isEnabled }
+            cloud.settings = settings
+            cloud.setPIN = { [pinStore] pin in
+                pinStore.setPIN(pin)
+                pinStore.endAuthorization()
+            }
+            cloud.start()
         }
         .onChange(of: settings.screenOrientation) { OrientationLock.apply($0) }
         .onChange(of: settings.hasContent) { _ in requirePINIfMissing() }
         // iOS restores the system brightness when the device is unlocked: apply it again.
         .onChange(of: scenePhase) { if $0 == .active { applyBrightness() } }
+        // No heartbeat in the background (iOS suspends the app); one at once when it is back.
+        .onChange(of: scenePhase) { phase in
+            if phase == .active {
+                cloud.start()
+                Task { await cloud.beat() }
+            } else if phase == .background {
+                cloud.stop()
+            }
+        }
         .onChange(of: settings.brightnessManagement) { _ in applyBrightness() }
         .onChange(of: settings.defaultBrightness) { _ in applyBrightness() }
     }

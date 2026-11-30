@@ -80,7 +80,8 @@ final class WebOptionsSettingsTests: XCTestCase {
         XCTAssertTrue(restarted.pullToRefresh)
 
         let general = try XCTUnwrap(restarted.exportConfig()["general"] as? [String: Any])
-        XCTAssertEqual(general["screenOrientation"] as? String, "reverse_landscape")
+        let display = try XCTUnwrap(restarted.exportConfig()["display"] as? [String: Any])
+        XCTAssertEqual(display["screenOrientation"] as? String, "reverse_landscape", "under display, as on Android")
         let inactivity = try XCTUnwrap(general["inactivityReturn"] as? [String: Any])
         XCTAssertEqual(inactivity["delay"] as? Int, 3600)
         XCTAssertNotNil(general["webviewBackButton"] as? [String: Any])

@@ -88,9 +88,11 @@ Full guide: [docs/development.md](docs/development.md).
 
 - `v1.0.0`: standalone kiosk, everything configured on the device
 - `v1.0.1`: proceed-or-cancel dialog for untrusted certificates, and an opt-in accept-all option
-- `v1.0.2`: German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified Chinese; location for the page; dashboard mode; reset all settings
-- Next: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration and
-  commands), then supervised iPads that lock themselves (Autonomous Single App Mode)
+- `v1.1.0`: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration
+  and commands); German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified
+  Chinese; location for the page; dashboard mode; reset all settings. 1.0.2 was never released:
+  its content ships in 1.1.0
+- Next: supervised iPads that lock themselves (Autonomous Single App Mode)
 
 This is the app we ship. It solves our use case, not every kiosk use case: read the code before
 relying on it, and adapt it to your context. Planned work is tracked in
