@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Xcode 26 (Mac App Store), opened once to accept the license and install the iOS platform
+- Xcode 27 (Mac App Store; the app uses iOS 27 APIs behind availability checks), opened once to accept the license and install the iOS platform
 - [Homebrew](https://brew.sh)
 - An iPhone or iPad on iOS 16 or later, and an Apple Developer account added in
   Xcode > Settings > Accounts (a free account is enough to run on your own device)
