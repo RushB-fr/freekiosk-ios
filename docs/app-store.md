@@ -40,6 +40,7 @@ digital signage, check-in forms, menus, information points.
 • Guided Access setup guide to lock the iPad or iPhone on FreeKiosk
 • Automatic reload on error, return to the start page after inactivity
 • URL rotation and scheduled pages (lunch menu at noon, promotion on given dates)
+• Dashboard mode: a grid of tiles, each opening a page (several Home Assistant views, for example)
 • URL filter (allow list or block list)
 • Screensaver: dim the screen or show a clock page
 • Website login (HTTP authentication) and self-signed certificates for local servers
@@ -60,6 +61,7 @@ FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tablea
 • Guide de l'Accès guidé pour verrouiller l'iPad ou l'iPhone sur FreeKiosk
 • Rechargement automatique en cas d'erreur, retour à la page de départ après inactivité
 • Rotation d'URL et pages programmées (menu du jour à midi, promotion à des dates précises)
+• Mode Tableau de bord : une grille de tuiles qui ouvrent chacune une page (plusieurs vues Home Assistant, par exemple)
 • Filtre d'URL (liste blanche ou liste noire)
 • Économiseur d'écran : écran assombri ou page horloge
 • Connexion aux sites (authentification HTTP) et certificats auto-signés pour les serveurs locaux
@@ -69,6 +71,18 @@ FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tablea
 • 9 langues : français, anglais, allemand, espagnol, italien, néerlandais, polonais, portugais du Brésil, chinois simplifié
 
 FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKiosk.
+
+### What's new in 1.0.2
+
+- EN: New Dashboard mode: a grid of tiles, each opening its own page, with a navigation bar and
+  two-finger gestures. FreeKiosk now speaks German, Spanish, Italian, Dutch, Polish, Brazilian
+  Portuguese and Simplified Chinese, in addition to English and French. Kiosk pages can now use the
+  device location, for a map or the nearest store: iOS asks for permission once.
+- FR : Nouveau mode Tableau de bord : une grille de tuiles qui ouvrent chacune leur page, avec une
+  barre de navigation et des gestes à deux doigts. FreeKiosk parle désormais allemand, espagnol,
+  italien, néerlandais, polonais, portugais du Brésil et chinois simplifié, en plus du français et de
+  l'anglais. Les pages du kiosque peuvent maintenant utiliser la position de l'appareil, pour une
+  carte ou le magasin le plus proche : iOS demande l'autorisation une fois.
 
 ### Keywords (100 characters max)
 

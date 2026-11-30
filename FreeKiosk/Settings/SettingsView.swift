@@ -2,15 +2,16 @@ import SwiftUI
 import UIKit
 
 /// Admin settings, laid out like the Android `SettingsScreenNew.tsx`: title, status badge, icon tabs,
-/// cards, and a Save button. Android-only tabs (Dashboard, Advanced) are not shown.
+/// cards, and a Save button. The Android-only Advanced tab is not shown.
 struct SettingsView: View {
     enum Tab: String, CaseIterable, Identifiable {
-        case general, display, security
+        case general, display, dashboard, security
         var id: Self { self }
         var title: LocalizedStringKey {
             switch self {
             case .general: "General"
             case .display: "Display"
+            case .dashboard: "Dashboard"
             case .security: "Security"
             }
         }
@@ -18,6 +19,7 @@ struct SettingsView: View {
             switch self {
             case .general: "house.fill"
             case .display: "display"
+            case .dashboard: "square.grid.2x2.fill"
             case .security: "lock.shield.fill"
             }
         }
@@ -42,6 +44,7 @@ struct SettingsView: View {
                         switch tab {
                         case .general: GeneralTab(draft: binding, showsURLError: showsURLError)
                         case .display: DisplayTab(draft: binding)
+                        case .dashboard: DashboardTab(draft: binding)
                         case .security:
                             SecurityTab(draft: binding, guidedAccess: guidedAccess, changePIN: { changingPIN = true })
                             BackupSection { draft = SettingsDraft(settings) }
@@ -87,6 +90,9 @@ struct SettingsView: View {
                                 .font(.system(size: Typography.tab.size, weight: active ? .semibold : .medium))
                                 .tracking(Typography.tab.tracking)
                                 .textCase(.uppercase)
+                                // Four tabs: long names (TABLEAU DE BORD) shrink rather than wrap.
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
                         }
                         .foregroundStyle(active ? Colors.tabActive : Colors.tabInactive)
                         .padding(.vertical, Spacing.md)
@@ -148,10 +154,17 @@ private struct GeneralTab: View {
 
     var body: some View {
         SettingsSection(title: "Web Page", icon: "globe") {
-            SettingsInput(label: "URL", placeholder: "https://example.com",
-                          hint: "The page shown full screen by the kiosk.",
-                          error: showsURLError && !draft.isURLValid ? "Enter a valid http or https address." : nil,
-                          keyboard: .URL, text: $draft.url)
+            SettingsSwitch(label: "Use Dashboard Mode", hint: "Replace single URL with a multi-URL dashboard",
+                           isOn: $draft.dashboardMode)
+                .accessibilityIdentifier("dashboardMode")
+            if draft.dashboardMode {
+                SettingsInfoBox(kind: .info, text: "Dashboard mode is active. Configure your tiles in the Dashboard tab.")
+            } else {
+                SettingsInput(label: "URL", placeholder: "https://example.com",
+                              hint: "The page shown full screen by the kiosk.",
+                              error: showsURLError && !draft.isURLValid ? "Enter a valid http or https address." : nil,
+                              keyboard: .URL, text: $draft.url)
+            }
         }
         SettingsSection(title: "Website Authentication", icon: "person.badge.key") {
             SettingsInput(label: "Username", placeholder: "Leave empty to disable",

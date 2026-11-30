@@ -60,8 +60,10 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if let url = settings.startURL {
-                KioskScreen(url: url, paused: route != nil, openAdmin: openAdmin)
+            if settings.hasContent {
+                // In dashboard mode the main page may be unset: the tiles are the pages.
+                KioskScreen(url: settings.startURL ?? URL(string: "about:blank")!, paused: route != nil,
+                            openAdmin: openAdmin)
             } else {
                 SetupView()
             }
@@ -82,7 +84,7 @@ struct RootView: View {
             requirePINIfMissing()
         }
         .onChange(of: settings.screenOrientation) { OrientationLock.apply($0) }
-        .onChange(of: settings.startURL) { _ in requirePINIfMissing() }
+        .onChange(of: settings.hasContent) { _ in requirePINIfMissing() }
         // iOS restores the system brightness when the device is unlocked: apply it again.
         .onChange(of: scenePhase) { if $0 == .active { applyBrightness() } }
         .onChange(of: settings.brightnessManagement) { _ in applyBrightness() }
@@ -129,7 +131,7 @@ struct RootView: View {
     }
 
     private func requirePINIfMissing() {
-        if settings.startURL != nil, !pinStore.hasPIN, route == nil {
+        if settings.hasContent, !pinStore.hasPIN, route == nil {
             route = .createPIN(thenSettings: false)
         }
     }

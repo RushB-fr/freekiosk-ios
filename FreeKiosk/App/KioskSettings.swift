@@ -71,6 +71,13 @@ final class KioskSettings: ObservableObject {
         static let urlFilterMode = "security.urlFilter.mode"
         static let urlFilterList = "security.urlFilter.list"
         static let urlFilterShowFeedback = "security.urlFilter.showFeedback"
+        static let dashboardMode = "general.dashboardMode"
+        static let dashboardTiles = "general.dashboardTiles"
+        static let dashboardIconSize = "general.dashboardIconSize"
+        static let dashboardNavAutoHide = "general.dashboardNavAutoHide.enabled"
+        static let dashboardNavAutoHideSeconds = "general.dashboardNavAutoHide.seconds"
+        static let dashboardSwipeBetweenTiles = "general.dashboardSwipeBetweenTiles"
+        static let dashboardStartTile = "general.dashboardStartTile"
         /// Keychain item (secret store), never in the config nor in a backup.
         static let basicAuthPassword = "httpBasicAuth.password"
     }
@@ -207,6 +214,37 @@ final class KioskSettings: ObservableObject {
         didSet { defaults.set(try? JSONEncoder().encode(plannerEvents), forKey: Key.plannerEvents) }
     }
 
+    // Dashboard mode (`general.dashboard*`): a grid of tiles instead of one page.
+    @Published var dashboardMode: Bool { didSet { defaults.set(dashboardMode, forKey: Key.dashboardMode) } }
+    @Published var dashboardTiles: [DashboardTile] {
+        didSet { defaults.set(try? JSONEncoder().encode(dashboardTiles), forKey: Key.dashboardTiles) }
+    }
+    @Published var dashboardIconSize: DashboardIconSize {
+        didSet { defaults.set(dashboardIconSize.rawValue, forKey: Key.dashboardIconSize) }
+    }
+    /// On a tile page, hide the navigation bar until a two-finger swipe down.
+    @Published var dashboardNavAutoHide: Bool {
+        didSet { defaults.set(dashboardNavAutoHide, forKey: Key.dashboardNavAutoHide) }
+    }
+    @Published var dashboardNavAutoHideSeconds: Int {
+        didSet {
+            let clamped = Dashboard.navAutoHideRange.clamped(dashboardNavAutoHideSeconds)
+            guard clamped == dashboardNavAutoHideSeconds else { dashboardNavAutoHideSeconds = clamped; return }
+            defaults.set(dashboardNavAutoHideSeconds, forKey: Key.dashboardNavAutoHideSeconds)
+        }
+    }
+    /// On a tile page, a two-finger swipe left or right opens the next or previous tile.
+    @Published var dashboardSwipeBetweenTiles: Bool {
+        didSet { defaults.set(dashboardSwipeBetweenTiles, forKey: Key.dashboardSwipeBetweenTiles) }
+    }
+    /// Tile shown at start and when leaving the settings; empty for the grid.
+    @Published var dashboardStartTile: String {
+        didSet { defaults.set(dashboardStartTile, forKey: Key.dashboardStartTile) }
+    }
+
+    /// The kiosk can be shown: a page to display, or the dashboard.
+    var hasContent: Bool { startURL != nil || dashboardMode }
+
     var rotation: UrlRotation {
         UrlRotation(enabled: rotationEnabled, list: rotationList.compactMap(Self.normalizedURL),
                     interval: TimeInterval(rotationInterval), pauseOnTouch: rotationPauseOnTouch,
@@ -277,6 +315,7 @@ final class KioskSettings: ObservableObject {
     /// Hosts of the configured pages.
     var configuredHosts: Set<String> {
         let urls = [startURL] + rotationList.map(Self.normalizedURL) + plannerEvents.map { Self.normalizedURL($0.url) }
+            + dashboardTiles.map(\.pageURL)
         return Set(urls.compactMap { $0?.host?.lowercased() })
     }
 
@@ -329,6 +368,15 @@ final class KioskSettings: ObservableObject {
         urlFilterMode = defaults.string(forKey: Key.urlFilterMode).flatMap(UrlFilter.Mode.init) ?? .blacklist
         urlFilterList = defaults.stringArray(forKey: Key.urlFilterList) ?? []
         urlFilterShowFeedback = defaults.boolValue(Key.urlFilterShowFeedback) ?? false
+        dashboardMode = defaults.boolValue(Key.dashboardMode) ?? false
+        let tilesData = defaults.data(forKey: Key.dashboardTiles)
+            ?? defaults.string(forKey: Key.dashboardTiles).map { Data($0.utf8) }
+        dashboardTiles = tilesData.flatMap { try? JSONDecoder().decode([DashboardTile].self, from: $0) } ?? []
+        dashboardIconSize = defaults.string(forKey: Key.dashboardIconSize).flatMap(DashboardIconSize.init) ?? .medium
+        dashboardNavAutoHide = defaults.boolValue(Key.dashboardNavAutoHide) ?? false
+        dashboardNavAutoHideSeconds = Dashboard.navAutoHideRange.clamped(defaults.intValue(Key.dashboardNavAutoHideSeconds) ?? 4)
+        dashboardSwipeBetweenTiles = defaults.boolValue(Key.dashboardSwipeBetweenTiles) ?? false
+        dashboardStartTile = defaults.string(forKey: Key.dashboardStartTile) ?? ""
     }
 
     /// The filter for a page shown as the kiosk's main page.
@@ -407,6 +455,13 @@ final class KioskSettings: ObservableObject {
                     "events": (try? JSONEncoder().encode(plannerEvents))
                         .flatMap { try? JSONSerialization.jsonObject(with: $0) } ?? [],
                 ],
+                "dashboardMode": dashboardMode,
+                "dashboardTiles": (try? JSONEncoder().encode(dashboardTiles))
+                    .flatMap { try? JSONSerialization.jsonObject(with: $0) } ?? [],
+                "dashboardIconSize": dashboardIconSize.rawValue,
+                "dashboardNavAutoHide": ["enabled": dashboardNavAutoHide, "seconds": dashboardNavAutoHideSeconds],
+                "dashboardSwipeBetweenTiles": dashboardSwipeBetweenTiles,
+                "dashboardStartTile": dashboardStartTile,
             ],
             "display": [
                 "brightnessManagement": brightnessManagement,
