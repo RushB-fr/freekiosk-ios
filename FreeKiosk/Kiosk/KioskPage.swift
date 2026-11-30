@@ -34,6 +34,9 @@ final class KioskPage: ObservableObject {
     /// Last touch on the page, or page load when `inactivityResetOnNav`.
     private(set) var lastActivity = Date()
     @Published private(set) var canGoBack = false
+    @Published private(set) var canGoForward = false
+    /// Title of the page, for the dashboard navigation bar.
+    @Published private(set) var title = ""
     /// Host of the page the URL filter just blocked, shown for 2 s (Android toast).
     @Published private(set) var blockedHost: String?
     private var blockedTask: Task<Void, Never>?
@@ -54,10 +57,16 @@ final class KioskPage: ObservableObject {
 
     func updateCanGoBack() {
         canGoBack = webView?.canGoBack ?? false
+        canGoForward = webView?.canGoForward ?? false
+        title = webView?.title ?? ""
     }
 
     func goBack() {
         webView?.goBack()
+    }
+
+    func goForward() {
+        webView?.goForward()
     }
 
     /// Loads `url`, first clearing the web cache when always loading from the network.

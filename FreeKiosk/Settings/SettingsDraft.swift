@@ -46,6 +46,13 @@ struct SettingsDraft: Equatable {
     var urlFilterMode: UrlFilter.Mode
     var urlFilterList: [String]
     var urlFilterShowFeedback: Bool
+    var dashboardMode: Bool
+    var dashboardTiles: [DashboardTile]
+    var dashboardIconSize: DashboardIconSize
+    var dashboardNavAutoHide: Bool
+    var dashboardNavAutoHideSeconds: Int
+    var dashboardSwipeBetweenTiles: Bool
+    var dashboardStartTile: String
 
     @MainActor
     init(_ settings: KioskSettings) {
@@ -93,15 +100,23 @@ struct SettingsDraft: Equatable {
         urlFilterMode = settings.urlFilterMode
         urlFilterList = settings.urlFilterList
         urlFilterShowFeedback = settings.urlFilterShowFeedback
+        dashboardMode = settings.dashboardMode
+        dashboardTiles = Dashboard.ordered(settings.dashboardTiles)
+        dashboardIconSize = settings.dashboardIconSize
+        dashboardNavAutoHide = settings.dashboardNavAutoHide
+        dashboardNavAutoHideSeconds = settings.dashboardNavAutoHideSeconds
+        dashboardSwipeBetweenTiles = settings.dashboardSwipeBetweenTiles
+        dashboardStartTile = settings.dashboardStartTile
     }
 
     var isURLValid: Bool { KioskSettings.normalizedURL(url) != nil }
 
     /// Saves every value. Returns false, without saving anything, when the URL is invalid.
+    /// In dashboard mode the URL is not used (the tiles are the pages) and may stay empty.
     @MainActor
     @discardableResult
     func apply(to settings: KioskSettings) -> Bool {
-        guard settings.setURL(url) else { return false }
+        guard settings.setURL(url) || dashboardMode else { return false }
         settings.autoReload = autoReload
         settings.zoomLevel = zoomLevel
         settings.zoomMode = zoomMode
@@ -146,6 +161,18 @@ struct SettingsDraft: Equatable {
         settings.urlFilterMode = urlFilterMode
         settings.urlFilterList = urlFilterList
         settings.urlFilterShowFeedback = urlFilterShowFeedback
+        // Order renumbered from the list, as the Android editor does after a move.
+        settings.dashboardTiles = dashboardTiles.enumerated().map { index, tile in
+            var tile = tile
+            tile.order = index
+            return tile
+        }
+        settings.dashboardIconSize = dashboardIconSize
+        settings.dashboardNavAutoHide = dashboardNavAutoHide
+        settings.dashboardNavAutoHideSeconds = dashboardNavAutoHideSeconds
+        settings.dashboardSwipeBetweenTiles = dashboardSwipeBetweenTiles
+        settings.dashboardStartTile = dashboardTiles.contains { $0.id == dashboardStartTile } ? dashboardStartTile : ""
+        settings.dashboardMode = dashboardMode
         return true
     }
 }

@@ -50,6 +50,7 @@ the open-source kiosk platform for Android tablets.
 | Admin access | PIN (PBKDF2, stored in the Keychain), secret tap gesture, lockout after failed attempts |
 | Lockdown | Guided Access detection and setup guide; iOS does not let an app lock an unsupervised device by itself |
 | Reliability | Automatic reload on error, return to the start page after inactivity |
+| Dashboard | A grid of tiles, each opening a page, with a navigation bar and two-finger gestures |
 | Scheduling | URL rotation, and scheduled pages by day, time or dates |
 | Control | URL filter (allow list or block list), session reset for shared devices, orientation lock |
 | Screensaver | Dimmed screen or a clock page |
@@ -87,7 +88,7 @@ Full guide: [docs/development.md](docs/development.md).
 
 - `v1.0.0`: standalone kiosk, everything configured on the device
 - `v1.0.1`: proceed-or-cancel dialog for untrusted certificates, and an opt-in accept-all option
-- `v1.0.2`: German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified Chinese; location for the page
+- `v1.0.2`: German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified Chinese; location for the page; dashboard mode
 - Next: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration and
   commands), then supervised iPads that lock themselves (Autonomous Single App Mode)
 

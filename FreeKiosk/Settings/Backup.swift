@@ -147,6 +147,24 @@ enum KioskBackup {
                 settings.screenOrientation = orientation
                 return true
             }),
+            bool("@kiosk_dashboard_mode_enabled", \.dashboardMode),
+            Field(key: "@kiosk_dashboard_tiles", read: { settings in
+                (try? JSONEncoder().encode(settings.dashboardTiles)).flatMap { String(data: $0, encoding: .utf8) }
+            }, write: { settings, text in
+                guard let tiles = try? JSONDecoder().decode([DashboardTile].self, from: Data(text.utf8)) else { return false }
+                settings.dashboardTiles = tiles
+                return true
+            }),
+            Field(key: "@kiosk_dashboard_icon_size", read: { $0.dashboardIconSize.rawValue }, write: { settings, text in
+                guard let size = DashboardIconSize(rawValue: text) else { return false }
+                settings.dashboardIconSize = size
+                return true
+            }),
+            bool("@kiosk_dashboard_nav_auto_hide", \.dashboardNavAutoHide),
+            int("@kiosk_dashboard_nav_auto_hide_seconds", \.dashboardNavAutoHideSeconds),
+            bool("@kiosk_dashboard_swipe_between_tiles", \.dashboardSwipeBetweenTiles),
+            Field(key: "@kiosk_dashboard_start_tile", read: { $0.dashboardStartTile },
+                  write: { $0.dashboardStartTile = $1; return true }),
         ]
     }
 

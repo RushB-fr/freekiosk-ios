@@ -1,5 +1,6 @@
 import Combine
 import SwiftUI
+import WebKit
 
 /// The kiosk: the web page full screen, with the loading and error screens of the Android app
 /// (`WebViewComponent.tsx`) on top when needed. The secret tap gesture calls `openAdmin`.
@@ -18,6 +19,11 @@ struct KioskScreen: View {
     @State private var brightnessBeforeScreensaver: CGFloat?
     /// Planner and rotation: which page to show now.
     @StateObject private var content: KioskContent
+    /// Dashboard mode: the open tile, nil on the tile grid.
+    @State private var openTileID: String?
+    /// Dashboard mode with an auto-hidden navigation bar: shown after a two-finger swipe down.
+    @State private var navRevealed = false
+    @State private var navHideTask: Task<Void, Never>?
     /// The main page (`general.url`).
     let url: URL
     /// True while the PIN or settings screens cover the kiosk: the inactivity timer waits.
@@ -34,62 +40,84 @@ struct KioskScreen: View {
     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        ZStack {
-            KioskWebView(
-                url: content.url,
-                zoomLevel: settings.zoomLevel,
-                zoomMode: settings.zoomMode,
-                disableUserZoom: settings.disableUserZoom,
-                disableOverscroll: settings.disableOverscroll,
-                customUserAgent: settings.customUserAgent,
-                pullToRefresh: settings.pullToRefresh,
-                page: page,
-                certificates: certificates,
-                urlFilter: settings.urlFilter(mainURL: content.url),
-                urlFilterShowFeedback: settings.urlFilterShowFeedback,
-                basicAuthCredential: { settings.basicAuthCredential(forHost: $0) },
-                onTap: { registerTap(at: $0) }
-            )
-            // A planner event starts on a fresh web view (the previous page's audio and scripts stop).
-            .id(settings.webViewIdentity + "|" + (content.plannerEvent?.id ?? ""))
-            .ignoresSafeArea()
-
-            if settings.backButtonEnabled && page.canGoBack && page.errorReason == nil {
-                FloatingBackButton(xPercent: settings.backButtonX, yPercent: settings.backButtonY,
-                                   action: page.goBack)
+        VStack(spacing: 0) {
+            if settings.dashboardMode && !navAutoHideActive {
+                navBar
             }
-            if settings.sessionResetButtonEnabled && page.errorReason == nil {
-                SessionResetButton { confirmsSessionReset = true }
-            }
-
-            if let host = page.blockedHost {
-                VStack {
-                    Spacer()
-                    Text("Blocked by the URL filter: \(host)")
-                        .font(.system(size: FontSizes.md, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, Spacing.xl)
-                        .padding(.vertical, Spacing.sm + 2)
-                        .background(Capsule().fill(Color.black.opacity(0.8)))
-                        .padding(.bottom, 40)
+            ZStack {
+                if showsGrid {
+                    DashboardGrid(tiles: dashboardTiles, iconSize: settings.dashboardIconSize, open: openTile)
+                        // Taps on the grid count for the secret gesture, as on the page.
+                        .simultaneousGesture(SpatialTapGesture().onEnded {
+                            page.noteActivity()
+                            registerTap(at: $0.location)
+                        })
+                } else {
+                    KioskWebView(
+                        url: content.url,
+                        zoomLevel: settings.zoomLevel,
+                        zoomMode: settings.zoomMode,
+                        disableUserZoom: settings.disableUserZoom,
+                        disableOverscroll: settings.disableOverscroll,
+                        customUserAgent: settings.customUserAgent,
+                        pullToRefresh: settings.pullToRefresh,
+                        page: page,
+                        certificates: certificates,
+                        urlFilter: settings.urlFilter(mainURL: content.url),
+                        urlFilterShowFeedback: settings.urlFilterShowFeedback,
+                        basicAuthCredential: { settings.basicAuthCredential(forHost: $0) },
+                        onTap: { registerTap(at: $0) },
+                        onTwoFingerSwipe: tileSwipesEnabled ? { handleTwoFingerSwipe($0) } : nil
+                    )
+                    // A planner event starts on a fresh web view (the previous page's audio and scripts stop).
+                    // Each dashboard tile starts on a fresh web view too, with its own history.
+                    .id(settings.webViewIdentity + "|" + (content.plannerEvent?.id ?? "") + "|" + (openTileID ?? ""))
+                    .ignoresSafeArea()
                 }
-                .allowsHitTesting(false)
-                .transition(.opacity)
-            }
-            if screensaverOn {
-                ScreensaverOverlay(type: settings.screensaverType,
-                                   url: KioskSettings.normalizedURL(settings.screensaverURL),
-                                   brightness: settings.screensaverBrightness,
-                                   wake: wakeScreensaver)
-            }
-            if page.isLoading {
-                LoadingOverlay(gear: registerGearTap)
-            }
-            if let reason = page.errorReason {
-                ErrorOverlay(url: settings.hideErrorUrl ? nil : page.reloadURL ?? content.url, reason: reason,
-                             autoReload: settings.autoReload, reload: page.reload, gear: registerGearTap)
+
+                if !showsGrid && settings.backButtonEnabled && page.canGoBack && page.errorReason == nil {
+                    FloatingBackButton(xPercent: settings.backButtonX, yPercent: settings.backButtonY,
+                                       action: page.goBack)
+                }
+                if !showsGrid && settings.sessionResetButtonEnabled && page.errorReason == nil {
+                    SessionResetButton { confirmsSessionReset = true }
+                }
+
+                if let host = page.blockedHost {
+                    VStack {
+                        Spacer()
+                        Text("Blocked by the URL filter: \(host)")
+                            .font(.system(size: FontSizes.md, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, Spacing.xl)
+                            .padding(.vertical, Spacing.sm + 2)
+                            .background(Capsule().fill(Color.black.opacity(0.8)))
+                            .padding(.bottom, 40)
+                    }
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
+                }
+                if screensaverOn {
+                    ScreensaverOverlay(type: settings.screensaverType,
+                                       url: KioskSettings.normalizedURL(settings.screensaverURL),
+                                       brightness: settings.screensaverBrightness,
+                                       wake: wakeScreensaver)
+                }
+                if !showsGrid && page.isLoading {
+                    LoadingOverlay(gear: registerGearTap)
+                }
+                if !showsGrid, let reason = page.errorReason {
+                    ErrorOverlay(url: settings.hideErrorUrl ? nil : page.reloadURL ?? content.url, reason: reason,
+                                 autoReload: settings.autoReload, reload: page.reload, gear: registerGearTap)
+                }
             }
         }
+        .overlay(alignment: .top) {
+            if navAutoHideActive && navRevealed {
+                navBar.transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: navRevealed)
         // Like a browser and the Android app: proceed or not, remembered until removed in the settings.
         .alert("SSL Certificate Warning", isPresented: Binding(get: { certificatePrompt != nil },
                                                                set: { if !$0 { certificatePrompt = nil } }),
@@ -142,8 +170,102 @@ struct KioskScreen: View {
                 offerToTrust(certificates.lastRefused, covered: false)
             }
         }
+        // The start tile, at start and when leaving the settings (Android `dashboardStartTile`).
+        .onAppear { openStartTile() }
+        .onChange(of: paused) { if !$0 { openStartTile() } }
+        .onChange(of: settings.dashboardMode) { _ in openStartTile() }
         .onChange(of: settings.returnTapCount) { _ in updateTapRules() }
         .onChange(of: settings.returnTapTimeout) { _ in updateTapRules() }
+    }
+
+    // MARK: - Dashboard mode
+
+    private var dashboardTiles: [DashboardTile] { Dashboard.ordered(settings.dashboardTiles) }
+
+    private var openedTile: DashboardTile? {
+        guard settings.dashboardMode, let openTileID else { return nil }
+        return dashboardTiles.first { $0.id == openTileID && $0.pageURL != nil }
+    }
+
+    /// The tile grid replaces the web view, unless a planner event is on.
+    private var showsGrid: Bool {
+        settings.dashboardMode && openedTile == nil && content.plannerEvent == nil
+    }
+
+    /// The page the kiosk returns to: the open tile in dashboard mode, else the main page.
+    private var homeURL: URL {
+        settings.dashboardMode ? openedTile?.pageURL ?? url : url
+    }
+
+    private var navAutoHideActive: Bool {
+        settings.dashboardMode && settings.dashboardNavAutoHide && !showsGrid
+    }
+
+    private var tileSwipesEnabled: Bool {
+        settings.dashboardMode && openedTile != nil && (settings.dashboardNavAutoHide || settings.dashboardSwipeBetweenTiles)
+    }
+
+    private var navBar: some View {
+        DashboardNavBar(onTilePage: !showsGrid, canGoBack: page.canGoBack, canGoForward: page.canGoForward,
+                        title: page.title,
+                        back: { touchNavBar(); page.goBack() },
+                        forward: { touchNavBar(); page.goForward() },
+                        reload: { touchNavBar(); page.reload() },
+                        home: showGrid)
+    }
+
+    private func openTile(_ tile: DashboardTile) {
+        guard tile.pageURL != nil else { return }
+        openTileID = tile.id
+        page.noteActivity()
+        updateContent(Date(), force: true)
+    }
+
+    private func showGrid() {
+        openTileID = nil
+        navRevealed = false
+        page.noteActivity()
+        updateContent(Date(), force: true)
+    }
+
+    private func openStartTile() {
+        guard settings.dashboardMode else { openTileID = nil; return }
+        let start = dashboardTiles.first { $0.id == settings.dashboardStartTile && $0.pageURL != nil }
+        openTileID = start?.id
+        navRevealed = false
+        updateContent(Date(), force: true)
+    }
+
+    /// Two fingers on a tile page: down shows the auto-hidden bar, up hides it, left and right
+    /// open the next and previous tile.
+    private func handleTwoFingerSwipe(_ direction: UISwipeGestureRecognizer.Direction) {
+        page.noteActivity()
+        switch direction {
+        case .down where navAutoHideActive:
+            navRevealed = true
+            touchNavBar()
+        case .up where navAutoHideActive:
+            navRevealed = false
+        case .left, .right:
+            guard settings.dashboardSwipeBetweenTiles, let current = openedTile else { return }
+            let tiles = dashboardTiles.filter { $0.pageURL != nil }
+            guard let index = tiles.firstIndex(of: current) else { return }
+            openTile(tiles[Dashboard.nextTileIndex(index, count: tiles.count, swipeLeft: direction == .left)])
+        default:
+            return
+        }
+    }
+
+    /// The auto-hidden bar stays up for the configured time after it is shown or last touched.
+    private func touchNavBar() {
+        guard navAutoHideActive else { return }
+        navHideTask?.cancel()
+        let seconds = settings.dashboardNavAutoHideSeconds
+        navHideTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(seconds))
+            guard !Task.isCancelled else { return }
+            navRevealed = false
+        }
     }
 
     private func offerToTrust(_ certificate: CertificateTrust.Certificate?, covered: Bool) {
@@ -157,11 +279,16 @@ struct KioskScreen: View {
     private var scheduleSignature: String {
         let events = (try? JSONEncoder().encode(settings.plannerEvents)).map { $0.base64EncodedString() } ?? ""
         return [url.absoluteString, "\(settings.rotationEnabled)", settings.rotationList.joined(separator: " "),
-                "\(settings.rotationInterval)", "\(settings.plannerEnabled)", events].joined(separator: "|")
+                "\(settings.rotationInterval)", "\(settings.plannerEnabled)", events,
+                "\(settings.dashboardMode)", openTileID ?? "",
+                settings.dashboardTiles.map { $0.id + $0.url }.joined(separator: " ")].joined(separator: "|")
     }
 
     private func updateContent(_ now: Date, force: Bool = false) {
-        content.update(now: now, start: url, rotation: settings.rotation, plannerEnabled: settings.plannerEnabled,
+        // Android: no URL rotation in dashboard mode.
+        let rotation = settings.dashboardMode
+            ? UrlRotation(enabled: false, list: [], interval: 0, pauseOnTouch: false, resumeDelay: 0) : settings.rotation
+        content.update(now: now, start: homeURL, rotation: rotation, plannerEnabled: settings.plannerEnabled,
                        events: settings.plannerEvents, lastTouch: page.lastActivity, force: force)
     }
 
@@ -186,7 +313,19 @@ struct KioskScreen: View {
 
     private func checkInactivity(_ now: Date) {
         // Android: no inactivity return while the rotation or a planner event drives the page.
-        guard !paused, page.errorReason == nil, !content.isScheduled else { return }
+        guard !paused, !content.isScheduled else { return }
+        if settings.dashboardMode {
+            // Back to the tile grid, from a tile page only (Android).
+            guard settings.inactivityEnabled, openTileID != nil,
+                  now.timeIntervalSince(page.lastActivity) >= TimeInterval(settings.inactivityDelay) else { return }
+            if settings.inactivityClearCache {
+                let cache: Set<String> = [WKWebsiteDataTypeDiskCache, WKWebsiteDataTypeMemoryCache]
+                WKWebsiteDataStore.default().removeData(ofTypes: cache, modifiedSince: .distantPast) {}
+            }
+            showGrid()
+            return
+        }
+        guard page.errorReason == nil else { return }
         let rules = InactivityReturn.Rules(enabled: settings.inactivityEnabled,
                                            delay: TimeInterval(settings.inactivityDelay),
                                            clearCache: settings.inactivityClearCache,
@@ -195,7 +334,7 @@ struct KioskScreen: View {
                                              current: page.webView?.url, start: url)
         switch action {
         case .none: return
-        case .goHome(let clearCache): page.load(url, clearCache: clearCache)
+        case .goHome(let clearCache): page.load(homeURL, clearCache: clearCache)
         case .scrollTop: page.scrollToTop()
         }
         page.noteActivity(at: now)

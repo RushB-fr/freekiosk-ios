@@ -7,9 +7,13 @@ struct RotationSection: View {
 
     var body: some View {
         SettingsSection(title: "URL Rotation", icon: "arrow.triangle.2.circlepath") {
-            SettingsSwitch(label: "Enable Rotation", hint: "Automatically cycle through multiple URLs",
-                           isOn: $draft.rotationEnabled)
-            if draft.rotationEnabled {
+            if draft.dashboardMode {
+                SettingsInfoBox(kind: .info, text: "URL Rotation is disabled in Dashboard mode.")
+            } else {
+                SettingsSwitch(label: "Enable Rotation", hint: "Automatically cycle through multiple URLs",
+                               isOn: $draft.rotationEnabled)
+            }
+            if draft.rotationEnabled && !draft.dashboardMode {
                 UrlListEditor(items: $draft.rotationList, emptyHint: "Add URLs below to start rotation",
                               validate: { KioskSettings.normalizedURL($0)?.absoluteString })
                 if draft.rotationList.count < 2 {

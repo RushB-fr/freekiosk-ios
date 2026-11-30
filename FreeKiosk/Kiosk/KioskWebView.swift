@@ -22,10 +22,13 @@ struct KioskWebView: UIViewRepresentable {
     let basicAuthCredential: (String) -> URLCredential?
     /// Every tap on the page, in view coordinates: feeds the secret gesture.
     let onTap: (CGPoint) -> Void
+    /// Two-finger swipes (dashboard tile pages); nil leaves them to the page.
+    var onTwoFingerSwipe: ((UISwipeGestureRecognizer.Direction) -> Void)?
 
     func makeCoordinator() -> Coordinator {
         Coordinator(page: page, certificates: certificates, basicAuthCredential: basicAuthCredential,
-                    urlFilter: urlFilter, urlFilterShowFeedback: urlFilterShowFeedback, onTap: onTap)
+                    urlFilter: urlFilter, urlFilterShowFeedback: urlFilterShowFeedback, onTap: onTap,
+                    onTwoFingerSwipe: onTwoFingerSwipe)
     }
 
     func makeUIView(context: Context) -> WKWebView {
@@ -62,6 +65,18 @@ struct KioskWebView: UIViewRepresentable {
         activity.onActivity = { [weak page] in MainActor.assumeIsolated { page?.noteActivity() } }
         webView.addGestureRecognizer(activity)
 
+        if onTwoFingerSwipe != nil {
+            for direction: UISwipeGestureRecognizer.Direction in [.up, .down, .left, .right] {
+                let swipe = UISwipeGestureRecognizer(target: context.coordinator,
+                                                     action: #selector(Coordinator.swiped(_:)))
+                swipe.direction = direction
+                swipe.numberOfTouchesRequired = 2
+                swipe.cancelsTouchesInView = false
+                swipe.delegate = context.coordinator
+                webView.addGestureRecognizer(swipe)
+            }
+        }
+
         if pullToRefresh {
             // Needs the edge stretch, even when overscroll is otherwise disabled.
             webView.scrollView.bounces = true
@@ -74,6 +89,15 @@ struct KioskWebView: UIViewRepresentable {
             webView.customUserAgent = customUserAgent
         }
 
+        let update: (WKWebView) -> Void = { [weak page] _ in
+            Task { @MainActor in page?.updateCanGoBack() }
+        }
+        context.coordinator.observations = [
+            webView.observe(\.title) { view, _ in update(view) },
+            webView.observe(\.canGoBack) { view, _ in update(view) },
+            webView.observe(\.canGoForward) { view, _ in update(view) },
+        ]
+
         context.coordinator.reloadToken = page.reloadToken
         context.coordinator.shownURL = url
         page.load(url)
@@ -81,6 +105,7 @@ struct KioskWebView: UIViewRepresentable {
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
+        context.coordinator.onTwoFingerSwipe = onTwoFingerSwipe
         // Planner or rotation moved to another page.
         if context.coordinator.shownURL != url {
             context.coordinator.shownURL = url
@@ -105,18 +130,23 @@ struct KioskWebView: UIViewRepresentable {
         let urlFilter: UrlFilter
         let urlFilterShowFeedback: Bool
         let onTap: (CGPoint) -> Void
+        var onTwoFingerSwipe: ((UISwipeGestureRecognizer.Direction) -> Void)?
+        /// Title and history changes, also from scripts (the dashboard bar shows them).
+        var observations: [NSKeyValueObservation] = []
         var reloadToken = 0
         /// The page asked of this web view (start, rotation or planner page).
         var shownURL: URL?
 
         init(page: KioskPage, certificates: CertificateTrust, basicAuthCredential: @escaping (String) -> URLCredential?,
-             urlFilter: UrlFilter, urlFilterShowFeedback: Bool, onTap: @escaping (CGPoint) -> Void) {
+             urlFilter: UrlFilter, urlFilterShowFeedback: Bool, onTap: @escaping (CGPoint) -> Void,
+             onTwoFingerSwipe: ((UISwipeGestureRecognizer.Direction) -> Void)?) {
             self.page = page
             self.certificates = certificates
             self.basicAuthCredential = basicAuthCredential
             self.urlFilter = urlFilter
             self.urlFilterShowFeedback = urlFilterShowFeedback
             self.onTap = onTap
+            self.onTwoFingerSwipe = onTwoFingerSwipe
         }
 
         /// HTTPS certificates: the system decides first; a certificate it refuses (self-signed,
@@ -176,6 +206,10 @@ struct KioskWebView: UIViewRepresentable {
 
         @objc func tapped(_ recognizer: UITapGestureRecognizer) {
             onTap(recognizer.location(in: recognizer.view))
+        }
+
+        @objc func swiped(_ recognizer: UISwipeGestureRecognizer) {
+            onTwoFingerSwipe?(recognizer.direction)
         }
 
         /// Recognize alongside WebKit's own gestures, so the page still gets every tap.
