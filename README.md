@@ -1,6 +1,6 @@
 <div align="center">
   <h1>FreeKiosk for iOS</h1>
-  <p><strong>Free open-source kiosk app for iPad and iPhone</strong></p>
+  <p><strong>Free open-source iPad and iPhone kiosk app: kiosk mode for web pages, dashboards and digital signage</strong></p>
 
   <p>
     <a href="https://freekiosk.app">Website</a> •
@@ -20,8 +20,13 @@
 </div>
 
 FreeKiosk for iOS turns an iPad or an iPhone into a web kiosk: one page full screen, visitors kept
-on it, settings behind a PIN. It is the iOS app of [FreeKiosk](https://github.com/RushB-fr/freekiosk),
-the open-source kiosk platform for Android tablets.
+on it, settings behind a PIN. Lobby check-in, menus, information points, Home Assistant or Grafana
+dashboards, digital signage: anything that is a web page.
+
+It is the iOS app of [FreeKiosk](https://github.com/RushB-fr/freekiosk), the open-source kiosk app
+for Android tablets, with the same settings, the same backup file format and the same optional
+[FreeKiosk Cloud](https://freekiosk.app/cloud/) dashboard to manage a mixed fleet of Android and
+iOS devices. Setup guide: [iPad kiosk mode](https://freekiosk.app/ipad-kiosk-mode/).
 
 <p align="center">
   <a href="https://apps.apple.com/app/id6839524365"><img src="https://img.shields.io/badge/App%20Store-Download-0D96F6?logo=appstore&logoColor=white" alt="Download on the App Store"></a>
@@ -39,7 +44,8 @@ the open-source kiosk platform for Android tablets.
 - ✅ Settings behind a PIN, opened with a secret tap gesture
 - ✅ Guided Access status and step-by-step setup to lock the device on the app
 - ✅ Same settings and backup file format as FreeKiosk for Android
-- ✅ Privacy-first: no account, no analytics, nothing collected
+- ✅ Privacy-first: no account, no analytics, nothing sent anywhere unless you enroll the device in FreeKiosk Cloud
+- ✅ Optional remote management from FreeKiosk Cloud, alongside Android devices
 - ✅ 9 languages, the same as FreeKiosk for Android
 
 ## ✨ Key capabilities
@@ -57,6 +63,7 @@ the open-source kiosk platform for Android tablets.
 | Device access | Camera, microphone and location for the page (video calls, code scanning, maps) |
 | Local servers | HTTP authentication, trusted self-signed certificates |
 | Backup | Export and import the settings, in the FreeKiosk for Android file format; reset all settings |
+| FreeKiosk Cloud | Optional: enroll with a code or a QR code, then see the device in your fleet, change its settings and send commands (reload, message, screenshot, speech) |
 
 ## 📦 Install
 
@@ -70,7 +77,7 @@ Help and common questions: [freekiosk.app/support](https://freekiosk.app/support
 
 ## 🛠️ Build from source
 
-Requirements: a Mac with Xcode 26 and [Homebrew](https://brew.sh).
+Requirements: a Mac with Xcode 27 and [Homebrew](https://brew.sh). The app runs on iOS 16 and later.
 
 ```bash
 git clone https://github.com/RushB-fr/freekiosk-ios.git
@@ -90,13 +97,19 @@ Full guide: [docs/development.md](docs/development.md).
 - `v1.0.1`: proceed-or-cancel dialog for untrusted certificates, and an opt-in accept-all option
 - `v1.1.0`: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration
   and commands); German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified
-  Chinese; location for the page; dashboard mode; reset all settings. 1.0.2 was never released:
-  its content ships in 1.1.0
+  Chinese; location for the page; dashboard mode; reset all settings
 - Next: supervised iPads that lock themselves (Autonomous Single App Mode)
 
 This is the app we ship. It solves our use case, not every kiosk use case: read the code before
 relying on it, and adapt it to your context. Planned work is tracked in
 [GitHub Issues](https://github.com/RushB-fr/freekiosk-ios/issues).
+
+## 🔗 Related
+
+- [FreeKiosk for Android](https://github.com/RushB-fr/freekiosk): the Android app (React Native),
+  with Device Owner lockdown, external apps, REST API and MQTT
+- [FreeKiosk Cloud](https://freekiosk.app/cloud/): the optional dashboard for Android and iOS fleets
+- [freekiosk.app](https://freekiosk.app): website, guides and support
 
 ## 🤝 Contributing
 
