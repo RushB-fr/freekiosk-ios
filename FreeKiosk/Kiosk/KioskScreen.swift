@@ -7,6 +7,7 @@ import WebKit
 struct KioskScreen: View {
     @EnvironmentObject private var settings: KioskSettings
     @EnvironmentObject private var certificates: CertificateTrust
+    @EnvironmentObject private var cloud: CloudLink
     @StateObject private var page = KioskPage()
     @State private var taps = TapSequence(count: 5, timeout: 1.5)
     @State private var confirmsSessionReset = false
@@ -24,6 +25,9 @@ struct KioskScreen: View {
     /// Dashboard mode with an auto-hidden navigation bar: shown after a two-finger swipe down.
     @State private var navRevealed = false
     @State private var navHideTask: Task<Void, Never>?
+    /// Message of a `toast` command from the cloud, shown for its duration.
+    @State private var toast: String?
+    @State private var toastTask: Task<Void, Never>?
     /// The main page (`general.url`).
     let url: URL
     /// True while the PIN or settings screens cover the kiosk: the inactivity timer waits.
@@ -97,6 +101,22 @@ struct KioskScreen: View {
                     .allowsHitTesting(false)
                     .transition(.opacity)
                 }
+                if let toast {
+                    VStack {
+                        Spacer()
+                        Text(verbatim: toast)
+                            .font(.system(size: FontSizes.md, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, Spacing.xl)
+                            .padding(.vertical, Spacing.sm + 2)
+                            .background(Capsule().fill(Color.black.opacity(0.8)))
+                            .padding(.bottom, 60)
+                            .accessibilityIdentifier("cloudToast")
+                    }
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
+                }
                 if screensaverOn {
                     ScreensaverOverlay(type: settings.screensaverType,
                                        url: KioskSettings.normalizedURL(settings.screensaverURL),
@@ -140,6 +160,11 @@ struct KioskScreen: View {
             updateTapRules()
         }
         .onChange(of: settings.autoReload) { page.autoReload = $0 }
+        .onChange(of: page.currentURL) { cloud.currentURL = $0 }
+        .onAppear {
+            cloud.execute = { command in await run(command) }
+            cloud.capture = { [page] in await page.snapshotPNG() }
+        }
         .onChange(of: settings.alwaysLoadFromNetwork) { page.alwaysLoadFromNetwork = $0 }
         .onChange(of: settings.inactivityResetOnNav) { page.inactivityResetOnNav = $0 }
         // Leaving the settings counts as activity: the timer starts again from there.
@@ -176,6 +201,57 @@ struct KioskScreen: View {
         .onChange(of: settings.dashboardMode) { _ in openStartTile() }
         .onChange(of: settings.returnTapCount) { _ in updateTapRules() }
         .onChange(of: settings.returnTapTimeout) { _ in updateTapRules() }
+    }
+
+    // MARK: - Cloud commands
+
+    /// A command from the dashboard. What iOS cannot do (reboot, screen off, volume, apps)
+    /// answers with an error, never a fake success.
+    private func run(_ command: CloudCommand) async -> CommandOutcome {
+        switch command.type {
+        case "reload":
+            page.reload()
+            return .success("Page reloaded")
+        case "clear_cache":
+            await page.clearCacheAndReload()
+            return .success("Cache and cookies cleared")
+        case "execute_js":
+            guard let code = command.params["code"], !code.isEmpty else { return .failure("No code") }
+            return await page.evaluate(code)
+        case "toast":
+            guard let message = command.params["message"], !message.isEmpty else { return .failure("No message") }
+            showToast(message, milliseconds: Int(command.params["duration"] ?? "") ?? 3000)
+            return .success("Toast shown")
+        case "screensaver_on":
+            startScreensaver()
+            return .success("Screensaver on")
+        case "screensaver_off", "wake":
+            wakeScreensaver()
+            return .success("Screensaver off")
+        case "speak":
+            guard let text = command.params["text"], !text.isEmpty else { return .failure("No text") }
+            KioskAudio.speak(text)
+            return .success("Speaking")
+        case "play_sound":
+            guard let url = command.params["url"].flatMap(KioskSettings.normalizedURL) else { return .failure("Invalid URL") }
+            KioskAudio.play(url)
+            return .success("Playing")
+        case "audio_stop":
+            KioskAudio.stop()
+            return .success("Audio stopped")
+        default:
+            return .unsupported(command.type)
+        }
+    }
+
+    private func showToast(_ message: String, milliseconds: Int) {
+        toastTask?.cancel()
+        withAnimation { toast = message }
+        toastTask = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(min(max(milliseconds, 1000), 30_000)))
+            guard !Task.isCancelled else { return }
+            withAnimation { toast = nil }
+        }
     }
 
     // MARK: - Dashboard mode
@@ -298,6 +374,12 @@ struct KioskScreen: View {
                                       inactivityEnabled: settings.screensaverInactivityEnabled,
                                       delayMilliseconds: settings.screensaverInactivityDelay,
                                       idle: now.timeIntervalSince(page.lastActivity)) else { return }
+        startScreensaver()
+    }
+
+    /// Also the `screensaver_on` command, which does not need the screensaver to be enabled.
+    private func startScreensaver() {
+        guard !screensaverOn else { return }
         brightnessBeforeScreensaver = Screensaver.brightness
         Screensaver.brightness = CGFloat(settings.screensaverBrightness)
         screensaverOn = true

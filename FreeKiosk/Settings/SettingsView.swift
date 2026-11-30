@@ -48,6 +48,7 @@ struct SettingsView: View {
                         case .dashboard: DashboardTab(draft: binding)
                         case .security:
                             SecurityTab(draft: binding, guidedAccess: guidedAccess, changePIN: { changingPIN = true })
+                            CloudSection()
                             BackupSection { draft = SettingsDraft(settings) }
                             ResetSection(reset: factoryReset)
                         }
@@ -450,6 +451,115 @@ private struct CertificateDetails: View {
                 .textSelection(.enabled)
         }
         .padding(.top, Spacing.xs)
+    }
+}
+
+/// FreeKiosk Cloud (Android: Advanced tab, Cloud Management): enroll with a token from the
+/// dashboard, see the link, leave. Applied at once, not on Save.
+private struct CloudSection: View {
+    @EnvironmentObject private var cloud: CloudLink
+    @State private var server = CloudLink.defaultServer
+    @State private var token = ""
+    @State private var busy = false
+    @State private var error: String?
+    @State private var confirmingLeave = false
+    @State private var scanning = false
+
+    var body: some View {
+        SettingsSection(title: "Cloud Management", icon: "cloud") {
+            if let credentials = cloud.credentials {
+                SettingsInfoBox(kind: .success, text: "This device is enrolled in \(credentials.organizationName).")
+                status
+                Button { confirmingLeave = true } label: {
+                    Label(busy ? "Unenrolling..." : "Leave Cloud Management", systemImage: "xmark.icloud")
+                        .font(Typography.label.font)
+                        .foregroundStyle(Colors.error)
+                        .frame(maxWidth: .infinity, minHeight: Spacing.inputHeight)
+                        .overlay(RoundedRectangle(cornerRadius: Spacing.inputRadius).stroke(Colors.error, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                .accessibilityIdentifier("leaveCloud")
+                .padding(.top, Spacing.md)
+            } else {
+                SettingsInfoBox(kind: .info, text: "Enroll this device in a FreeKiosk Cloud instance to manage it remotely.")
+                    .padding(.bottom, Spacing.md)
+                SettingsInput(label: "Cloud URL", placeholder: "https://cloud.freekiosk.app", keyboard: .URL, text: $server)
+                    .accessibilityIdentifier("cloudURL")
+                SettingsInput(label: "Enrollment Token", placeholder: "A1B2C3", text: $token)
+                    .accessibilityIdentifier("enrollmentToken")
+                if EnrollmentScanner.isAvailable {
+                    Button { scanning = true } label: {
+                        Label("Scan QR Code", systemImage: "qrcode.viewfinder")
+                            .font(Typography.label.font)
+                            .foregroundStyle(Colors.primary)
+                            .frame(maxWidth: .infinity, minHeight: Spacing.inputHeight)
+                            .overlay(RoundedRectangle(cornerRadius: Spacing.inputRadius).stroke(Colors.primary, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.bottom, Spacing.md)
+                }
+                if let error {
+                    Text(verbatim: error)
+                        .textStyle(TextStyle(size: FontSizes.sm, weight: .regular, color: Colors.error))
+                        .padding(.bottom, Spacing.sm)
+                        .accessibilityIdentifier("enrollmentError")
+                }
+                Button(action: enroll) {
+                    Label(busy ? "Enrolling..." : "Enroll Device", systemImage: "icloud.and.arrow.up")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.primary)
+                .disabled(busy)
+                .accessibilityIdentifier("enrollDevice")
+            }
+        }
+        .fullScreenCover(isPresented: $scanning) {
+            EnrollmentScanner(scanned: { code in
+                if let server = code.server, !server.isEmpty { self.server = server }
+                token = code.token
+                scanning = false
+            }, cancel: { scanning = false })
+        }
+        .alert("Leave Cloud Management", isPresented: $confirmingLeave) {
+            Button("Cancel", role: .cancel) {}
+            Button("Unenroll", role: .destructive, action: leave)
+        } message: {
+            Text("This disconnects the device from the cloud. Its local settings stay as they are.")
+        }
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        switch cloud.status {
+        case .idle:
+            Text("Connecting...").textStyle(Typography.hint)
+        case .connected(let date):
+            Text("Last contact: \(date.formatted(date: .omitted, time: .standard))").textStyle(Typography.hint)
+                .accessibilityIdentifier("cloudStatus")
+        case .failing(let reason):
+            Text("Cloud not reachable: \(reason)")
+                .textStyle(TextStyle(size: FontSizes.sm, weight: .regular, color: Colors.warning))
+                .accessibilityIdentifier("cloudStatus")
+        }
+    }
+
+    private func enroll() {
+        busy = true
+        error = nil
+        Task {
+            error = await cloud.enroll(server: server, token: token)
+            busy = false
+            if error == nil { token = "" }
+        }
+    }
+
+    private func leave() {
+        busy = true
+        Task {
+            await cloud.leave()
+            busy = false
+        }
     }
 }
 

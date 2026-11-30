@@ -62,7 +62,7 @@ final class InMemorySecretStore: SecretStore {
 /// install (its settings are empty), the secrets left by a previous install are dropped.
 enum FirstLaunch {
     static let markerKey = "ios.installMarker"
-    static let secretKeys = ["pin.hash", KioskSettings.Key.basicAuthPassword]
+    static let secretKeys = ["pin.hash", KioskSettings.Key.basicAuthPassword, CloudCredentials.secretKey]
 
     static func clearLeftoverSecrets(defaults: UserDefaults = .standard, secrets: SecretStore = KeychainStore()) {
         guard !defaults.bool(forKey: markerKey) else { return }

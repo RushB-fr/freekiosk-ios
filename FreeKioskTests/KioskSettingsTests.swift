@@ -119,10 +119,11 @@ final class KioskSettingsStorageTests: XCTestCase {
         let general = try XCTUnwrap(config["general"] as? [String: Any])
         XCTAssertEqual(general["url"] as? String, "https://example.com")
         XCTAssertEqual(general["displayMode"] as? String, "webview")
-        let zoom = try XCTUnwrap(general["zoom"] as? [String: Any])
+        XCTAssertNil(general["zoom"], "under display, as on Android")
+        let display = try XCTUnwrap(config["display"] as? [String: Any])
+        let zoom = try XCTUnwrap(display["zoom"] as? [String: Any])
         XCTAssertEqual(zoom["level"] as? Int, 120)
         XCTAssertEqual(zoom["mode"] as? String, "standard")
-        let display = try XCTUnwrap(config["display"] as? [String: Any])
         XCTAssertEqual(display["defaultBrightness"] as? Double, 0.5)
         XCTAssertTrue(JSONSerialization.isValidJSONObject(config))
     }

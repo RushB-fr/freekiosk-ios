@@ -409,16 +409,8 @@ final class KioskSettings: ObservableObject {
                 "displayMode": "webview",
                 "url": startURL?.absoluteString ?? "",
                 "autoReload": autoReload,
-                "zoom": [
-                    "level": zoomLevel,
-                    "mode": zoomMode.rawValue,
-                    "disableUserZoom": disableUserZoom,
-                ],
-                "disableOverscroll": disableOverscroll,
-                "customUserAgent": customUserAgent,
                 "hideErrorUrl": hideErrorUrl,
                 "alwaysLoadFromNetwork": alwaysLoadFromNetwork,
-                "pullToRefresh": pullToRefresh,
                 "sessionResetButtonEnabled": sessionResetButtonEnabled,
                 "webviewBackButton": [
                     "enabled": backButtonEnabled,
@@ -432,17 +424,8 @@ final class KioskSettings: ObservableObject {
                     "clearCache": inactivityClearCache,
                     "scrollTop": inactivityScrollTop,
                 ],
-                "screenOrientation": screenOrientation.rawValue,
                 // The password is sensitive: never in the config (Android sends it apart).
                 "httpBasicAuth": ["username": basicAuthUsername],
-                "screensaver": [
-                    "enabled": screensaverEnabled,
-                    "inactivityEnabled": screensaverInactivityEnabled,
-                    "inactivityDelay": screensaverInactivityDelay,
-                    "brightness": screensaverBrightness,
-                    "type": screensaverType.rawValue,
-                    "url": screensaverURL,
-                ],
                 "urlRotation": [
                     "enabled": rotationEnabled,
                     "list": rotationList,
@@ -466,6 +449,24 @@ final class KioskSettings: ObservableObject {
             "display": [
                 "brightnessManagement": brightnessManagement,
                 "defaultBrightness": defaultBrightness,
+                // These six live under `display` on Android, so the cloud's editor finds them there.
+                "screenOrientation": screenOrientation.rawValue,
+                "zoom": [
+                    "level": zoomLevel,
+                    "mode": zoomMode.rawValue,
+                    "disableUserZoom": disableUserZoom,
+                ],
+                "disableOverscroll": disableOverscroll,
+                "pullToRefresh": pullToRefresh,
+                "customUserAgent": customUserAgent,
+                "screensaver": [
+                    "enabled": screensaverEnabled,
+                    "inactivityEnabled": screensaverInactivityEnabled,
+                    "inactivityDelay": screensaverInactivityDelay,
+                    "brightness": screensaverBrightness,
+                    "type": screensaverType.rawValue,
+                    "url": screensaverURL,
+                ],
             ],
             "security": [
                 "urlFilter": [
