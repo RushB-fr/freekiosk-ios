@@ -72,6 +72,11 @@ FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tablea
 
 FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKiosk.
 
+### What's new in 1.2.0
+
+- EN: New: set up a device by scanning a QR code at the first launch. Make the code on freekiosk.app/setup-qr with the page, orientation, brightness and PIN, then scan it: no typing on each device. The same button reads a FreeKiosk Cloud enrollment code. Cloud now has its own tab in the settings and a card on the welcome screen.
+- FR : Nouveau : configurez un appareil en scannant un QR code au premier lancement. Créez le code sur freekiosk.app/setup-qr avec la page, l'orientation, la luminosité et le code PIN, puis scannez-le : plus rien à saisir sur chaque appareil. Le même bouton lit aussi un code d'enrôlement FreeKiosk Cloud. Cloud a maintenant son propre onglet dans les réglages et une carte sur l'écran d'accueil.
+
 ### What's new in 1.1.0
 
 1.0.2 was never released: its notes are part of these.
@@ -88,11 +93,11 @@ FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKios
   l'anglais. Les pages du kiosque peuvent maintenant utiliser la position de l'appareil, pour une
   carte ou le magasin le plus proche : iOS demande l'autorisation une fois. Vous pouvez maintenant réinitialiser tous les réglages depuis l'onglet Sécurité.
 
-### Review notes for 1.1.0
+### Review notes (since 1.1.0)
 
 The reviewer needs a FreeKiosk Cloud account to test the Cloud link. A demo organization exists on
 cloud.freekiosk.app for that; its login and enrollment codes are in the team password manager, never
-here. Notes to paste (EN): enrollment is optional and starts from Settings > Security > Cloud
+here. Notes to paste (EN): enrollment is optional and starts from Settings > Cloud
 Management; enrolling erases the local settings, as on Android, and the device then asks for a new
 PIN; codes are single-use, two are provided; on first sign-in the dashboard asks to accept its terms.
 
