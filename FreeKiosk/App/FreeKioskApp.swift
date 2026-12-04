@@ -75,11 +75,18 @@ enum AdminRoute: Identifiable {
     case welcome
     case unlock
     case settings
+    /// The settings on the Cloud tab (from the welcome screen).
+    case cloudSettings
 
     /// One identity for every step: going from the PIN to the settings swaps the content of the
     /// same full-screen cover. A new identity would dismiss and present again, and on iPad the
     /// second presentation is dropped while the first one is still animating out.
     var id: String { "admin" }
+
+    var isCloud: Bool {
+        if case .cloudSettings = self { return true }
+        return false
+    }
 }
 
 struct RootView: View {
@@ -156,16 +163,17 @@ struct RootView: View {
                     pinStore.endAuthorization()
                     self.route = nil
                 },
-                openSettings: { self.route = .settings }
+                openSettings: { self.route = .settings },
+                enrollInCloud: { self.route = .cloudSettings }
             )
         case .unlock:
             PinView(mode: .unlock, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
                     onSuccess: { self.route = .settings }, onCancel: { self.route = nil })
-        case .settings:
+        case .settings, .cloudSettings:
             SettingsView(pinStore: pinStore, factoryReset: factoryReset, close: {
                 pinStore.endAuthorization()
                 self.route = nil
-            })
+            }, startTab: route.isCloud ? .cloud : .general)
         }
     }
 

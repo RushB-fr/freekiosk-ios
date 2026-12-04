@@ -2611,6 +2611,58 @@
         }
       }
     },
+    "Cloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nube"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chmura"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuvem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端"
+          }
+        }
+      }
+    },
     "Cloud Management": {
       "localizations": {
         "de": {
@@ -4847,6 +4899,58 @@
         }
       }
     },
+    "Enroll This Device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät registrieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inscribir este dispositivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enrôler cet appareil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra questo dispositivo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit apparaat aanmelden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zarejestruj to urządzenie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cadastrar este dispositivo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注册此设备"
+          }
+        }
+      }
+    },
     "Enroll this device in a FreeKiosk Cloud instance to manage it remotely.": {
       "localizations": {
         "de": {
@@ -5831,6 +5935,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "FreeKiosk"
+          }
+        }
+      }
+    },
+    "FreeKiosk Cloud lets you change settings and send commands to all your devices from one dashboard. It is optional: nothing is sent anywhere until you enroll.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit FreeKiosk Cloud ändern Sie Einstellungen und senden Befehle an alle Ihre Geräte über ein einziges Dashboard. Es ist optional: Bis zur Registrierung wird nichts irgendwohin gesendet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk Cloud permite cambiar ajustes y enviar comandos a todos sus dispositivos desde un solo panel. Es opcional: no se envía nada a ninguna parte hasta que inscriba el dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk Cloud permet de modifier les réglages et d'envoyer des commandes à tous vos appareils depuis un seul tableau de bord. C'est optionnel : rien n'est envoyé nulle part tant que vous n'enrôlez pas l'appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk Cloud permette di modificare le impostazioni e inviare comandi a tutti i dispositivi da un'unica dashboard. È facoltativo: non viene inviato nulla finché non registri il dispositivo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met FreeKiosk Cloud wijzigt u instellingen en stuurt u opdrachten naar al uw apparaten vanaf één dashboard. Het is optioneel: er wordt niets verzonden totdat u het apparaat aanmeldt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FreeKiosk Cloud pozwala zmieniać ustawienia i wysyłać polecenia do wszystkich urządzeń z jednego panelu. Jest opcjonalny: nic nie jest nigdzie wysyłane, dopóki nie zarejestrujesz urządzenia."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O FreeKiosk Cloud permite alterar configurações e enviar comandos a todos os seus dispositivos em um só painel. É opcional: nada é enviado a lugar nenhum até você cadastrar o dispositivo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 FreeKiosk Cloud，您可以在一个控制台中更改所有设备的设置并向其发送指令。该功能为可选项：在您注册设备之前，不会向任何地方发送任何数据。"
           }
         }
       }
@@ -7915,6 +8071,58 @@
         }
       }
     },
+    "Learn More": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr erfahren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más información"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En savoir plus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopri di più"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer informatie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dowiedz się więcej"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saiba mais"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "了解更多"
+          }
+        }
+      }
+    },
     "Leave Cloud Management": {
       "localizations": {
         "de": {
@@ -8483,6 +8691,58 @@
           "stringUnit": {
             "state": "translated",
             "value": "将屏幕锁定为一个方向，或跟随设备。"
+          }
+        }
+      }
+    },
+    "Manage Several Devices": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehrere Geräte verwalten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestionar varios dispositivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gérer plusieurs appareils"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestire più dispositivi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meerdere apparaten beheren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zarządzanie wieloma urządzeniami"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerenciar vários dispositivos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理多台设备"
           }
         }
       }
@@ -14571,6 +14831,58 @@
         }
       }
     },
+    "This device will be enrolled in %@ and configured from there.\n\nContinue?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät wird bei %@ registriert und von dort aus konfiguriert.\n\nFortfahren?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este dispositivo se inscribirá en %@ y se configurará desde allí.\n\n¿Continuar?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet appareil sera enrôlé sur %@ et configuré depuis cette adresse.\n\nContinuer ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo dispositivo verrà registrato su %@ e configurato da lì.\n\nContinuare?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit apparaat wordt aangemeld bij %@ en vanaf daar geconfigureerd.\n\nDoorgaan?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To urządzenie zostanie zarejestrowane w %@ i skonfigurowane stamtąd.\n\nKontynuować?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este dispositivo será cadastrado em %@ e configurado a partir de lá.\n\nContinuar?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备将注册到 %@，并由其进行配置。\n\n是否继续？"
+          }
+        }
+      }
+    },
     "This type of URL is not allowed. Use http:// or https://": {
       "localizations": {
         "de": {
@@ -17378,58 +17690,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS 只允许现场人员将设备锁定在某个 App 中：前往“设置”>“辅助功能”>“引导式访问”，然后在 FreeKiosk 中连按三次侧边按钮或主屏幕按钮。"
-          }
-        }
-      }
-    },
-    "Scan a setup QR code": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einrichtungs-QR-Code scannen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escanear un código QR de configuración"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scanner un QR code de configuration"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scansiona un codice QR di configurazione"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan een QR-code voor de configuratie"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeskanuj kod QR konfiguracji"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escanear um QR code de configuração"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描设置二维码"
           }
         }
       }

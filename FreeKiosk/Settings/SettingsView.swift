@@ -5,7 +5,7 @@ import UIKit
 /// cards, and a Save button. The Android-only Advanced tab is not shown.
 struct SettingsView: View {
     enum Tab: String, CaseIterable, Identifiable {
-        case general, display, dashboard, security
+        case general, display, dashboard, security, cloud
         var id: Self { self }
         var title: LocalizedStringKey {
             switch self {
@@ -13,6 +13,7 @@ struct SettingsView: View {
             case .display: "Display"
             case .dashboard: "Dashboard"
             case .security: "Security"
+            case .cloud: "Cloud"
             }
         }
         var icon: String {
@@ -21,6 +22,7 @@ struct SettingsView: View {
             case .display: "display"
             case .dashboard: "square.grid.2x2.fill"
             case .security: "lock.shield.fill"
+            case .cloud: "cloud.fill"
             }
         }
     }
@@ -30,6 +32,8 @@ struct SettingsView: View {
     @ObservedObject var pinStore: PinStore
     let factoryReset: () -> Void
     let close: () -> Void
+    /// The tab shown first (the welcome screen sends the operator straight to Cloud).
+    var startTab: Tab = .general
 
     @State private var draft: SettingsDraft?
     @State private var tab: Tab = .general
@@ -46,9 +50,9 @@ struct SettingsView: View {
                         case .general: GeneralTab(draft: binding, showsURLError: showsURLError)
                         case .display: DisplayTab(draft: binding)
                         case .dashboard: DashboardTab(draft: binding)
+                        case .cloud: CloudSection()
                         case .security:
                             SecurityTab(draft: binding, guidedAccess: guidedAccess, changePIN: { changingPIN = true })
-                            CloudSection()
                             BackupSection { draft = SettingsDraft(settings) }
                             ResetSection(reset: factoryReset)
                         }
@@ -63,7 +67,10 @@ struct SettingsView: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .background(Colors.background.ignoresSafeArea())
-        .onAppear { draft = SettingsDraft(settings) }
+        .onAppear {
+            draft = SettingsDraft(settings)
+            tab = startTab
+        }
         .fullScreenCover(isPresented: $changingPIN) {
             PinView(mode: .create, pinStore: pinStore, maxAttempts: settings.pinMaxAttempts,
                     onSuccess: { changingPIN = false }, onCancel: { changingPIN = false })
@@ -93,7 +100,7 @@ struct SettingsView: View {
                                 .font(.system(size: Typography.tab.size, weight: active ? .semibold : .medium))
                                 .tracking(Typography.tab.tracking)
                                 .textCase(.uppercase)
-                                // Four tabs: long names (TABLEAU DE BORD) shrink rather than wrap.
+                                // Five tabs: long names (TABLEAU DE BORD) shrink rather than wrap.
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.6)
                         }

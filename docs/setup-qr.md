@@ -5,11 +5,15 @@ a fleet, one code for many devices. The Android app reads the same code.
 
 1. Make the code on [freekiosk.app/setup-qr](https://freekiosk.app/setup-qr/). It is generated in
    your browser: nothing you type is sent to a server.
-2. Open FreeKiosk for the first time and tap **Scan a setup QR code** (devices with a camera).
+2. Open FreeKiosk for the first time and tap **Scan QR Code** (devices with a camera).
 3. Read the summary of what the code sets, then tap **Use this setup**. Nothing is saved before.
 4. If the code has no PIN, choose one on the device.
 
 The scan is offered at the first launch only (and again after a reset of all settings).
+
+The same button also reads a [FreeKiosk Cloud](https://freekiosk.app/cloud/) enrollment code (the QR
+code of the dashboard, or `url|token`): the app asks to confirm, enrolls the device, and the Cloud
+then configures it. Enrolling erases the local settings, as it does from the settings screen.
 
 ## Format
 
