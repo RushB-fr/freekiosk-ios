@@ -99,6 +99,8 @@ Full guide: [docs/development.md](docs/development.md).
 - `v1.1.0`: [FreeKiosk Cloud](https://freekiosk.app/cloud/) link (enrollment, remote configuration
   and commands); German, Spanish, Italian, Dutch, Polish, Brazilian Portuguese and Simplified
   Chinese; location for the page; dashboard mode; reset all settings
+- `v1.2.0`: setup QR code at the first launch ([format](docs/setup-qr.md)), Cloud enrollment from the
+  first-launch screen, a Cloud tab in the settings and a Cloud card on the welcome screen
 - Next: supervised iPads that lock themselves (Autonomous Single App Mode)
 
 This is the app we ship. It solves our use case, not every kiosk use case: read the code before
