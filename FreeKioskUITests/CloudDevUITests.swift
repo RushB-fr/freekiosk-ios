@@ -20,7 +20,7 @@ final class CloudDevUITests: XCTestCase {
         app.launch()
         firstLaunch(app, page: page.url("/"))
         app.buttons["Open Settings First"].tap()
-        app.buttons["Security"].tap()
+        app.buttons["Cloud"].tap()
 
         let enroll = app.buttons["enrollDevice"]
         for _ in 0..<6 where !enroll.isHittable { app.swipeUp() }
@@ -43,7 +43,7 @@ final class CloudDevUITests: XCTestCase {
                       "settings erased: \(app.staticTexts["enrollmentError"].exists ? app.staticTexts["enrollmentError"].label : "")")
         firstLaunch(app, page: page.url("/"))
         app.buttons["Open Settings First"].tap()
-        app.buttons["Security"].tap()
+        app.buttons["Cloud"].tap()
 
         let leave = app.buttons["leaveCloud"]
         for _ in 0..<6 where !leave.isHittable { app.swipeUp() }

@@ -4,6 +4,7 @@ import SwiftUI
 /// Layout follows the Android PIN screen (`PinInput.tsx`): centred title, subtitle, input, button.
 struct SetupView: View {
     @EnvironmentObject private var settings: KioskSettings
+    @EnvironmentObject private var cloud: CloudLink
     let pinStore: PinStore
     /// Called when a setup QR code that carries a PIN was applied: the PIN step is already done.
     let onQrApplied: () -> Void
@@ -11,6 +12,9 @@ struct SetupView: View {
     @State private var qrError: String?
     @State private var scanned: SetupQr?
     @State private var saveFailed = false
+    /// A Cloud enrollment code was scanned: asked to confirm before enrolling.
+    @State private var enrollment: EnrollmentCode?
+    @State private var enrolling = false
     @State private var urlText = ""
     @State private var showsError = false
     /// Compact height (iPhone in landscape): no logo, the form needs the room.
@@ -58,10 +62,11 @@ struct SetupView: View {
                     .disabled(urlText.trimmingCharacters(in: .whitespaces).isEmpty)
                     .padding(.top, Spacing.lg)
 
-                if EnrollmentScanner.isAvailable {
-                    Button("Scan a setup QR code") {
+                if EnrollmentScanner.isAvailable || Self.testPayload != nil {
+                    Button("Scan QR Code") {
                         qrError = nil
-                        scanning = true
+                        // UI tests have no camera: they hand over the text a scan would have read.
+                        if let payload = Self.testPayload { handle(payload) } else { scanning = true }
                     }
                     .buttonStyle(.plain)
                     .textStyle(TextStyle(size: FontSizes.lg, weight: .semibold, color: Colors.primary))
@@ -79,15 +84,51 @@ struct SetupView: View {
             }
             }
         }
+        .alert("Enroll in Cloud Management", isPresented: Binding(get: { enrollment != nil }, set: { if !$0 { enrollment = nil } })) {
+            Button("Cancel", role: .cancel) {}
+            Button("Enroll") { enroll() }
+        } message: {
+            Text("This device will be enrolled in \(enrollment?.server ?? CloudLink.defaultServer) and configured from there.\n\nContinue?")
+        }
         .fullScreenCover(isPresented: $scanning) {
             SetupQrScanner(found: { raw in
                 scanning = false
-                switch SetupQr.parse(raw) {
-                case .success(let qr): scanned = qr
-                case .failure(let failure): qrError = failure.message
-                }
+                handle(raw)
             }, cancel: { scanning = false })
         }
+    }
+
+    /// The text of a scanned code: checked, then shown for confirmation. Nothing is saved yet.
+    private func handle(_ raw: String) {
+        switch SetupQr.parse(raw) {
+        case .success(let qr): scanned = qr
+        case .failure(.notQr):
+            // Not a setup code: a Cloud enrollment code works here too (token, url|token, JSON).
+            if let code = EnrollmentCode(raw), code.isPlausible { enrollment = code }
+            else { qrError = SetupQr.Failure.notQr.message }
+        case .failure(let failure): qrError = failure.message
+        }
+    }
+
+    /// Enrolling erases the local settings and the Cloud configures the device (as in the settings).
+    private func enroll() {
+        guard let code = enrollment, !enrolling else { return }
+        enrolling = true
+        qrError = nil
+        Task {
+            qrError = await cloud.enroll(server: code.server ?? CloudLink.defaultServer, token: code.token)
+            enrolling = false
+        }
+    }
+
+    /// The text a scan returns in UI tests (`-uiTestingSetupQr qr:<text>`); debug builds only.
+    /// The `qr:` prefix keeps the system from reading a JSON argument as a property list.
+    private static var testPayload: String? {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: "uiTestingSetupQr").map { String($0.dropFirst(3)) }
+        #else
+        nil
+        #endif
     }
 
     /// Saves what the code sets. The page goes last: it is what leaves this screen.

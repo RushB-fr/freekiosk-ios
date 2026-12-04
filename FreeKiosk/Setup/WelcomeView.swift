@@ -7,6 +7,9 @@ struct WelcomeView: View {
     @EnvironmentObject private var settings: KioskSettings
     let startKiosk: () -> Void
     let openSettings: () -> Void
+    /// Opens the Cloud tab of the settings.
+    let enrollInCloud: () -> Void
+    @EnvironmentObject private var cloud: CloudLink
 
     @State private var showsGuide = false
     private let device = UIDevice.current.model // "iPhone" or "iPad"
@@ -53,6 +56,23 @@ struct WelcomeView: View {
                     .padding(.top, Spacing.sm)
                     if showsGuide {
                         GuidedAccessGuide().padding(.top, Spacing.md)
+                    }
+                }
+
+                if !cloud.isEnrolled {
+                    SettingsSection(title: "Manage Several Devices", icon: "cloud.fill") {
+                        Text("FreeKiosk Cloud lets you change settings and send commands to all your devices from one dashboard. It is optional: nothing is sent anywhere until you enroll.")
+                            .textStyle(Typography.body)
+                        HStack(spacing: Spacing.lg) {
+                            Button("Enroll This Device", action: enrollInCloud)
+                                .accessibilityIdentifier("welcomeEnrollCloud")
+                            if let url = URL(string: "https://freekiosk.app/cloud/") {
+                                Link("Learn More", destination: url)
+                            }
+                        }
+                        .font(Typography.label.font)
+                        .foregroundStyle(Colors.primary)
+                        .padding(.top, Spacing.sm)
                     }
                 }
 

@@ -24,6 +24,19 @@ struct EnrollmentCode: Equatable {
     }
 }
 
+extension EnrollmentCode {
+    /// Stricter than the init, for a screen that also reads other codes (the first-launch one): a
+    /// bare token is letters and digits only, and a server is an http(s) address. Any other text
+    /// (a web address, a setup QR code) is not an enrollment code.
+    var isPlausible: Bool {
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
+        guard (4...64).contains(token.count), token.unicodeScalars.allSatisfy(allowed.contains) else { return false }
+        guard let server, !server.isEmpty else { return true }
+        let lower = server.lowercased()
+        return (lower.hasPrefix("https://") || lower.hasPrefix("http://")) && !server.contains(where: \.isWhitespace)
+    }
+}
+
 /// Full-screen camera that reads the first QR code it sees.
 struct EnrollmentScanner: View {
     let scanned: (EnrollmentCode) -> Void
