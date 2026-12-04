@@ -45,7 +45,7 @@ struct EnrollmentScanner: View {
     static var isAvailable: Bool { AVCaptureDevice.default(for: .video) != nil }
 }
 
-private struct QRCameraView: UIViewControllerRepresentable {
+struct QRCameraView: UIViewControllerRepresentable {
     let found: (String) -> Void
 
     func makeUIViewController(context: Context) -> Controller { Controller(found: found) }

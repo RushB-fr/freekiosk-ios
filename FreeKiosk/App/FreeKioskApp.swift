@@ -99,7 +99,7 @@ struct RootView: View {
                 KioskScreen(url: settings.startURL ?? URL(string: "about:blank")!, paused: route != nil,
                             openAdmin: openAdmin)
             } else {
-                SetupView()
+                SetupView(pinStore: pinStore, onQrApplied: { route = .welcome })
             }
         }
         .fullScreenCover(item: $route) { route in

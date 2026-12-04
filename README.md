@@ -63,6 +63,7 @@ iOS devices. Setup guide: [iPad kiosk mode](https://freekiosk.app/ipad-kiosk-mod
 | Device access | Camera, microphone and location for the page (video calls, code scanning, maps) |
 | Local servers | HTTP authentication, trusted self-signed certificates |
 | Backup | Export and import the settings, in the FreeKiosk for Android file format; reset all settings |
+| Setup QR code | At the first launch, scan a QR code made on [freekiosk.app/setup-qr](https://freekiosk.app/setup-qr/) to set the page, orientation, brightness and PIN in one scan ([format](docs/setup-qr.md)) |
 | FreeKiosk Cloud | Optional: enroll with a code or a QR code, then see the device in your fleet, change its settings and send commands (reload, message, screenshot, speech) |
 
 ## 📦 Install
