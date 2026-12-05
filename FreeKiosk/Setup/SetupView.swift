@@ -5,6 +5,7 @@ import SwiftUI
 struct SetupView: View {
     @EnvironmentObject private var settings: KioskSettings
     @EnvironmentObject private var cloud: CloudLink
+    @EnvironmentObject private var certificates: CertificateTrust
     let pinStore: PinStore
     /// Called when a setup QR code that carries a PIN was applied: the PIN step is already done.
     let onQrApplied: () -> Void
@@ -142,6 +143,7 @@ struct SetupView: View {
             settings.defaultBrightness = Double(brightness) / 100
             settings.brightnessManagement = true
         }
+        qr.settings.apply(to: settings, certificates: certificates)
         settings.setURL(qr.url.absoluteString)
         if qr.pin != nil { onQrApplied() }
     }
