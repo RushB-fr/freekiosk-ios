@@ -82,7 +82,7 @@ final class SetupQrUITests: XCTestCase {
     }
 
     func testACodeFromANewerVersionIsRefused() {
-        launch(code: #"{"freekiosk":2,"url":"https://example.com"}"#)
+        launch(code: #"{"freekiosk":3,"url":"https://example.com"}"#)
         scan()
         XCTAssertTrue(app.staticTexts["This QR code was made for a newer version of FreeKiosk. Update the app, then scan it again."]
             .waitForExistence(timeout: 5))
