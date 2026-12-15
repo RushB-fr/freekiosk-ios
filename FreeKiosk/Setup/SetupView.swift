@@ -9,6 +9,8 @@ struct SetupView: View {
     let pinStore: PinStore
     /// Called when a setup QR code that carries a PIN was applied: the PIN step is already done.
     let onQrApplied: () -> Void
+    /// Opens the Cloud settings at once (no URL, no PIN: the Cloud configures the device).
+    let openCloud: () -> Void
     @State private var scanning = false
     @State private var qrError: String?
     @State private var scanned: SetupQr?
@@ -63,16 +65,8 @@ struct SetupView: View {
                     .disabled(urlText.trimmingCharacters(in: .whitespaces).isEmpty)
                     .padding(.top, Spacing.lg)
 
-                if EnrollmentScanner.isAvailable || Self.testPayload != nil {
-                    Button("Scan QR Code") {
-                        qrError = nil
-                        // UI tests have no camera: they hand over the text a scan would have read.
-                        if let payload = Self.testPayload { handle(payload) } else { scanning = true }
-                    }
-                    .buttonStyle(.plain)
-                    .textStyle(TextStyle(size: FontSizes.lg, weight: .semibold, color: Colors.primary))
-                    .padding(.top, Spacing.xl)
-                }
+                cloudCard
+                    .padding(.top, Spacing.xxl)
                 if let qrError {
                     Text(verbatim: qrError)
                         .textStyle(TextStyle(size: FontSizes.md, weight: .semibold, color: Colors.error))
@@ -83,6 +77,7 @@ struct SetupView: View {
             .padding(Spacing.screenVertical)
             .frame(maxWidth: 480)
             }
+            .overlay(alignment: .topTrailing) { scanButton }
             }
         }
         .alert("Enroll in Cloud Management", isPresented: Binding(get: { enrollment != nil }, set: { if !$0 { enrollment = nil } })) {
@@ -97,6 +92,50 @@ struct SetupView: View {
                 handle(raw)
             }, cancel: { scanning = false })
         }
+    }
+
+    /// Scanning is a corner icon, as on Android: one scanner reads a setup code or a Cloud code.
+    @ViewBuilder private var scanButton: some View {
+        if EnrollmentScanner.isAvailable || Self.testPayload != nil {
+            Button {
+                qrError = nil
+                // UI tests have no camera: they hand over the text a scan would have read.
+                if let payload = Self.testPayload { handle(payload) } else { scanning = true }
+            } label: {
+                Image(systemName: "qrcode.viewfinder")
+                    .font(.system(size: 28))
+                    .foregroundStyle(Colors.primary)
+                    .frame(width: 48, height: 48)
+            }
+            .accessibilityLabel("Scan QR Code")
+            .padding(Spacing.md)
+        }
+    }
+
+    /// FreeKiosk Cloud is offered next to the standalone setup, as on Android.
+    private var cloudCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            HStack(spacing: Spacing.sm) {
+                Image(systemName: "cloud.fill").foregroundStyle(Colors.primary)
+                Text("Manage Several Devices").textStyle(Typography.label)
+            }
+            Text("FreeKiosk Cloud lets you change settings and send commands to all your devices from one dashboard. It is optional: nothing is sent anywhere until you enroll.")
+                .textStyle(Typography.body)
+            HStack(spacing: Spacing.lg) {
+                Button("Enroll This Device", action: openCloud)
+                    .accessibilityIdentifier("setupEnrollCloud")
+                if let url = URL(string: "https://freekiosk.app/cloud/") {
+                    Link("Learn More", destination: url)
+                }
+            }
+            .font(Typography.label.font)
+            .foregroundStyle(Colors.primary)
+            .padding(.top, Spacing.xs)
+        }
+        .padding(Spacing.cardPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Spacing.cardRadius).fill(Colors.primaryLight))
+        .overlay(RoundedRectangle(cornerRadius: Spacing.cardRadius).stroke(Colors.primary, lineWidth: 2))
     }
 
     /// The text of a scanned code: checked, then shown for confirmation. Nothing is saved yet.
