@@ -10,7 +10,7 @@ struct SetupQrScanner: View {
             QRCameraView(found: found)
                 .ignoresSafeArea()
             VStack(spacing: Spacing.lg) {
-                Text("Point the camera at the setup QR code made on freekiosk.app/setup-qr/")
+                Text("Point the camera at a setup QR code (made on freekiosk.app/setup-qr/) or at a FreeKiosk Cloud enrollment QR code.")
                     .textStyle(TextStyle(size: FontSizes.md, weight: .semibold, color: .white))
                     .multilineTextAlignment(.center)
                     .padding(Spacing.md)

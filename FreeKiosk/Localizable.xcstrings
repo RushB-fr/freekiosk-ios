@@ -18110,54 +18110,54 @@
         }
       }
     },
-    "Point the camera at the setup QR code made on freekiosk.app/setup-qr/": {
+    "Point the camera at a setup QR code (made on freekiosk.app/setup-qr/) or at a FreeKiosk Cloud enrollment QR code.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Richte die Kamera auf den Einrichtungs-QR-Code von freekiosk.app/setup-qr/"
+            "value": "Richte die Kamera auf einen Einrichtungs-QR-Code (von freekiosk.app/setup-qr/) oder auf einen Cloud-Registrierungs-QR-Code von FreeKiosk."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apunta la cámara al código QR de configuración creado en freekiosk.app/setup-qr/"
+            "value": "Apunta la cámara a un código QR de configuración (creado en freekiosk.app/setup-qr/) o a un código QR de inscripción de FreeKiosk Cloud."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dirigez la caméra vers le QR code de configuration créé sur freekiosk.app/setup-qr/"
+            "value": "Dirigez la caméra vers un QR code de configuration (créé sur freekiosk.app/setup-qr/) ou vers un QR code d'enrôlement FreeKiosk Cloud."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inquadra il codice QR di configurazione creato su freekiosk.app/setup-qr/"
+            "value": "Inquadra un codice QR di configurazione (creato su freekiosk.app/setup-qr/) o un codice QR di registrazione di FreeKiosk Cloud."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Richt de camera op de configuratie-QR-code van freekiosk.app/setup-qr/"
+            "value": "Richt de camera op een configuratie-QR-code (van freekiosk.app/setup-qr/) of op een aanmeldings-QR-code van FreeKiosk Cloud."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skieruj aparat na kod QR konfiguracji utworzony na freekiosk.app/setup-qr/"
+            "value": "Skieruj aparat na kod QR konfiguracji (utworzony na freekiosk.app/setup-qr/) lub na kod QR rejestracji FreeKiosk Cloud."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aponte a câmera para o QR code de configuração criado em freekiosk.app/setup-qr/"
+            "value": "Aponte a câmera para um QR code de configuração (criado em freekiosk.app/setup-qr/) ou para um QR code de cadastro do FreeKiosk Cloud."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将相机对准在 freekiosk.app/setup-qr/ 生成的设置二维码"
+            "value": "将相机对准设置二维码（在 freekiosk.app/setup-qr/ 生成）或 FreeKiosk Cloud 注册二维码。"
           }
         }
       }

@@ -115,4 +115,13 @@ final class SetupQrUITests: XCTestCase {
         app.buttons["Enroll This Device"].tap()
         XCTAssertTrue(app.buttons["enrollDevice"].waitForExistence(timeout: 5), "the Cloud tab opens")
     }
+
+    func testTheFirstScreenOffersCloudWithoutAPageOrAPIN() {
+        launch(code: "unused")
+        XCTAssertTrue(app.staticTexts["Manage Several Devices"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Scan QR Code"].exists, "the scan icon is in the corner")
+        app.buttons["Enroll This Device"].tap()
+        XCTAssertTrue(app.buttons["enrollDevice"].waitForExistence(timeout: 5), "the Cloud tab opens at once")
+        XCTAssertFalse(app.staticTexts["Choose a PIN Code"].exists)
+    }
 }
