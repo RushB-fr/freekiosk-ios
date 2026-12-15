@@ -101,6 +101,8 @@ Full guide: [docs/development.md](docs/development.md).
   Chinese; location for the page; dashboard mode; reset all settings
 - `v1.2.0`: setup QR code at the first launch ([format](docs/setup-qr.md)), Cloud enrollment from the
   first-launch screen, a Cloud tab in the settings and a Cloud card on the welcome screen
+- `v1.3.0`: FreeKiosk Cloud offered on the first screen, QR scanner as a corner icon (setup code or Cloud
+  code), setup QR code format version 2 ([format](docs/setup-qr.md))
 - Next: supervised iPads that lock themselves (Autonomous Single App Mode)
 
 This is the app we ship. It solves our use case, not every kiosk use case: read the code before
