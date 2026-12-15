@@ -72,6 +72,11 @@ FreeKiosk affiche une page web en plein écran et y garde les visiteurs : tablea
 
 FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKiosk.
 
+### What's new in 1.3.0
+
+- EN: New: FreeKiosk Cloud is now offered on the first screen, next to the page address, and the QR code scanner is an icon in the corner: it reads a setup QR code or a Cloud enrollment code. FreeKiosk also reads version 2 setup QR codes, which can set more options: page zoom, return to the start page after inactivity, the secret tap gesture, PIN attempts and certificate trust.
+- FR : Nouveau : FreeKiosk Cloud est désormais proposé dès le premier écran, à côté de l'adresse de la page, et le scanner de QR code devient une icône dans le coin : il lit un QR code de configuration ou un code d'enrôlement Cloud. FreeKiosk lit aussi les QR codes de configuration version 2, qui règlent davantage d'options : zoom de la page, retour à la page de départ après inactivité, geste secret, tentatives de PIN et confiance des certificats.
+
 ### What's new in 1.2.0
 
 - EN: New: set up a device by scanning a QR code at the first launch. Make the code on freekiosk.app/setup-qr with the page, orientation, brightness and PIN, then scan it: no typing on each device. The same button reads a FreeKiosk Cloud enrollment code. Cloud now has its own tab in the settings and a card on the welcome screen.
@@ -97,8 +102,7 @@ FreeKiosk pour iPhone et iPad fait partie du projet kiosque open source FreeKios
 
 The reviewer needs a FreeKiosk Cloud account to test the Cloud link. A demo organization exists on
 cloud.freekiosk.app for that; its login and enrollment codes are in the team password manager, never
-here. Notes to paste (EN): enrollment is optional and starts from Settings > Cloud
-Management; enrolling erases the local settings, as on Android, and the device then asks for a new
+here. Notes to paste (EN): enrollment is optional and starts from the Cloud card on the first screen or from Settings > Cloud; enrolling erases the local settings, as on Android, and the device then asks for a new
 PIN; codes are single-use, two are provided; on first sign-in the dashboard asks to accept its terms.
 
 ### Keywords (100 characters max)
